@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+
 export type Product = {
   slug: string;
   name: string;
@@ -9,6 +11,8 @@ export type Product = {
 const WAKE_UP_MS = 75_000;
 
 export async function getProduct(slug: string): Promise<Product> {
+  await connection(); // Everything below runs when someone visits, never during the build.
+
   const base = process.env.SHOP_API_URL;
   if (!base) throw new Error("SHOP_API_URL is not set");
 
