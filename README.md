@@ -1,0 +1,59 @@
+# Camera shop
+
+An invented camera shop. Nothing here is for sale and every person in it is made up.
+So far it does one thing: a page shows a product that comes from a real database through our own API.
+
+```
+browser  ->  apps/web (Next.js)  ->  apps/api (FastAPI)  ->  Postgres
+```
+
+## Run it on your computer
+
+You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral.sh/uv/) and Node 24.
+
+1. Start the database, from the main folder:
+
+   ```sh
+   docker compose up -d --wait
+   ```
+
+2. Start the API:
+
+   ```sh
+   cd apps/api
+   cp .env.example .env
+   uv run alembic upgrade head
+   uv run python -m app.seed
+   uv run uvicorn app.main:app --reload --port 8010
+   ```
+
+3. Start the website, in a second terminal:
+
+   ```sh
+   cd apps/web
+   cp .env.example .env.local
+   npm ci
+   npm run dev -- --port 3010
+   ```
+
+4. Open http://localhost:3010. You should see the Halcyon 35 film camera at $289.00.
+
+## See the database change the page
+
+From the main folder, then reload the page:
+
+```sh
+docker compose exec db psql -U shop -c "UPDATE products SET price_cents = 25000 WHERE slug = 'halcyon-35'"
+```
+
+## Checks
+
+GitHub runs all of these on every change.
+
+| Folder     | Command                                                                           |
+| ---------- | --------------------------------------------------------------------------------- |
+| `apps/api` | `uv run ruff format --check`, `uv run ruff check`, `uv run mypy`, `uv run pytest` |
+| `apps/web` | `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test`           |
+| `apps/web` | `npx playwright install chromium` once, then `npm run build` and `npm run e2e`    |
+
+The tests use their own databases (`shop_test` and `shop_e2e`), so they never touch your local data.
