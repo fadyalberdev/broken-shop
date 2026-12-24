@@ -101,7 +101,7 @@ const ar: typeof en = {
     takePhoto: "صوّر",
     photoTaken: "الصورة {count}:",
     verdicts: {
-      right: "مظبوطة بالظبط",
+      right: "مظبوطة تمام",
       bitDark: "غامقة شوية",
       tooDark: "غامقة قوي",
       bitBright: "فاتحة شوية",

@@ -50,7 +50,7 @@ PRODUCTS: list[SeedProduct] = [
         "name_en": "Noon 200",
         "name_ar": "نون 200",
         "description_en": "Warm colour film for bright days. One roll takes 36 photos.",
-        "description_ar": "فيلم ألوان دافية للأيام المشمسة. الفيلم الواحد فيه 36 صورة.",
+        "description_ar": "فيلم ألوان دافية لأيام الشمس. الفيلم الواحد فيه 36 صورة.",
         "price_cents": 1400,
     },
     {
@@ -61,7 +61,7 @@ PRODUCTS: list[SeedProduct] = [
         "description_en": "A folding wooden camera that takes one large sheet of film at a time. "
         "Slow on purpose, and very sharp.",
         "description_ar": "كاميرا خشب بتتطبق، وبتصوّر على لوح فيلم كبير واحد كل مرة. "
-        "بطيئة عن قصد، وصورها واضحة جدًا.",
+        "بطيئة، وده أحلى ما فيها، وصورها واضحة قوي.",
         "price_cents": 112000,
     },
     {

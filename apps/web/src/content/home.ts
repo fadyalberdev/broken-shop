@@ -114,7 +114,7 @@ export const cedarTitle: Both<string[]> = {
   ar: ["لوح واحد.", "صورة واحدة.", "وعلى مهلك."],
 };
 
-export const cedarSteps: Both = { en: "Parts of the camera", ar: "حتت الكاميرا" };
+export const cedarSteps: Both = { en: "Parts of the camera", ar: "أجزاء الكاميرا" };
 
 export const kit = {
   title: { en: "Everything for your first roll", ar: "كل اللي محتاجه لأول فيلم" },
