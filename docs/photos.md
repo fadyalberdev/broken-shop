@@ -11,9 +11,13 @@ Every product in this shop is invented, so its photo is too. No photo shows a re
 | `boxwood-66.jpg` | same | 2026-12-24 |
 | `postcard-instant.jpg` | same | 2026-12-24 |
 | `midnight-800.jpg` | same | 2026-12-24 |
+| `noon-200.jpg` | Google Nano Banana, through the Gemini website | 2026-12-24 |
+| `lumen-meter.jpg` | same | 2026-12-24 |
+| `meridian-135.jpg` | same | 2026-12-24 |
+| `canvas-carry.jpg` | same | 2026-12-24 |
+| `stilt-tripod.jpg` | same | 2026-12-24 |
 
-Files are in `apps/web/src/photos/`. Still to be made: `noon-200`, `lumen-meter`, `meridian-135`,
-`canvas-carry`, `stilt-tripod`. Until then the shop shows an empty frame for them.
+Files are in `apps/web/src/photos/`. A product without a photo shows an empty frame that says so.
 
 ## Permission
 

@@ -73,6 +73,12 @@ test("no English words are left on the Arabic list", async ({ page }) => {
   ).toEqual([]);
 });
 
+test("every product has a photo", async ({ page }) => {
+  await page.goto(`${SHOP}/en`);
+  await expect(productLinks(page)).toHaveCount(PRODUCT_COUNT);
+  await expect(page.locator("main li img")).toHaveCount(PRODUCT_COUNT);
+});
+
 test.describe("a browser set to Arabic", () => {
   test.use({ locale: "ar-EG" });
   test("starts in Arabic", async ({ page }) => {
