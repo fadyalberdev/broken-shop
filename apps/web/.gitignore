@@ -42,3 +42,6 @@ yarn-error.log*
 next-env.d.ts
 /test-results/
 /playwright-report/
+
+# made by scripts/pack-database.mjs
+/public/on-call/
