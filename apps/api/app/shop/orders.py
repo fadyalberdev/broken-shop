@@ -18,7 +18,7 @@ from app.shop.cart import (
     read_cart,
 )
 from app.shop.events import EventOut, log, read_events
-from app.shop.models import CartItem, Event, Order, OrderItem, Payment, Product, Sandbox
+from app.shop.models import Bug, CartItem, Event, Order, OrderItem, Payment, Product, Sandbox
 from app.shop.pretend_pay import PracticeCard, charge
 from app.shop.router import ProductOut
 
@@ -39,6 +39,8 @@ class OrderOut(BaseModel):
     """Sent back with "Pay". Pressing twice sends the same number twice, so it counts once."""
     refused: bool
     """The last attempt did not go through."""
+    charged_cents: int
+    """What really left the card. It should be the total or nothing."""
 
 
 class Pay(BaseModel):
@@ -88,6 +90,7 @@ def _show(session: Session, order: Order) -> OrderOut:
         total_cents=order.total_cents,
         next_attempt=len(payments),
         refused=bool(payments) and not payments[-1].succeeded,
+        charged_cents=sum(p.amount_cents for p in payments if p.succeeded),
     )
 
 
@@ -138,12 +141,15 @@ def show_order(order_id: int, session: SessionDep, sandbox: ReadDep) -> OrderOut
 def pay(order_id: int, wanted: Pay, session: SessionDep, sandbox: ChangeDep) -> OrderOut:
     order = _find_order(session, sandbox, order_id)
     payments = _payments(session, order)
-    already = order.paid_at is not None or any(p.attempt == wanted.attempt for p in payments)
+    attempt = wanted.attempt
+    already = order.paid_at is not None or any(p.attempt == attempt for p in payments)
+    if Bug.double_charge in sandbox.bugs:  # PLANTED BUG: every press counts as a new attempt
+        attempt, already = len(payments), False
     if already:
-        log(session, sandbox, "payment.repeated", order=order.id, attempt=wanted.attempt)
+        log(session, sandbox, "payment.repeated", order=order.id, attempt=attempt)
         session.commit()
         return _show(session, order)
-    if wanted.attempt != len(payments):
+    if attempt != len(payments) or attempt >= MAX_ATTEMPTS:
         raise HTTPException(status_code=409, detail="wrong_attempt")
 
     products = select(OrderItem.product_id).where(OrderItem.order_id == order.id)
@@ -156,7 +162,7 @@ def pay(order_id: int, wanted: Pay, session: SessionDep, sandbox: ChangeDep) -> 
     session.add(
         Payment(
             order_id=order.id,
-            attempt=wanted.attempt,
+            attempt=attempt,
             succeeded=succeeded,
             amount_cents=order.total_cents,
         )
@@ -166,10 +172,10 @@ def pay(order_id: int, wanted: Pay, session: SessionDep, sandbox: ChangeDep) -> 
         sandbox,
         "payment.succeeded" if succeeded else "payment.refused",
         order=order.id,
-        attempt=wanted.attempt,
+        attempt=attempt,
         amount_cents=order.total_cents,
     )
-    if succeeded:
+    if succeeded and order.paid_at is None:
         order.paid_at = datetime.now(UTC)
         sandbox.coupon_code = None
         session.execute(

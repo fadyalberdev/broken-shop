@@ -5,6 +5,9 @@ So far you can browse 12 products from a real database, fill a private bag, use 
 order with a practice payment. The photos were
 [made with AI](docs/photos.md).
 
+Three bugs are planted on purpose. They are off for everyone, and `/en/bugs` switches them on for your own
+visit only. In the code they are marked `PLANTED BUG`.
+
 ```
 browser  ->  apps/web (Next.js)  ->  apps/api (FastAPI)  ->  Postgres
 ```

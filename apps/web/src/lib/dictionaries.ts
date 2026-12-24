@@ -76,10 +76,39 @@ const en = {
     soldOut: "Something here just sold out. Go back to your bag and check out without it.",
     paidTitle: "Paid. Thank you!",
     number: "Order number {number}",
+    charged: "Charged to your practice card",
     paidText: "This was only practice. No money was taken, and nothing will be sent.",
     backToShop: "Back to the shop",
     goneTitle: "This checkout is closed",
     goneText: "Your bag may have changed since you opened it. Have a look and check out again.",
+  },
+  bugs: {
+    title: "Break the shop",
+    intro:
+      "Three bugs are planted here, so we can practise finding and fixing them. They are all off until you switch one on, and only you will see it.",
+    list: {
+      double_charge: {
+        name: "Double charge",
+        what: "The shop counts every press on “Pay” as a new payment.",
+        see: "Check out, press “Pay” twice quickly, then compare the total with what was charged.",
+      },
+      repeated_coupon: {
+        name: "Repeated coupon",
+        what: "Every change to the bag takes the discount off once more, so the total gets too low.",
+        see: "Put something in your bag, use KADR10, then change how many you want a few times.",
+      },
+      broken_arabic: {
+        name: "Broken Arabic checkout",
+        what: "The checkout was only built for left to right, so it goes wrong in Arabic. English still looks fine.",
+        see: "Use KADR10, check out, and open the page in Arabic. Look for four mistakes.",
+      },
+    },
+    howToSee: "See it:",
+    on: "On",
+    off: "Off",
+    closes: "Using a switch closes a checkout you have not paid yet.",
+    notice: "Planted bug on:",
+    noticeLink: "Switch it off",
   },
   exposure: {
     light: "Light",
@@ -182,10 +211,39 @@ const ar: typeof en = {
     soldOut: "في حاجة هنا الكمية بتاعتها خلصت. ارجع للسلة وكمّل من غيرها.",
     paidTitle: "اتدفع. شكرًا ليك!",
     number: "طلب رقم {number}",
+    charged: "اتسحب من الكارت التجريبي",
     paidText: "ده كان تجربة بس. مفيش فلوس اتسحبت، ومفيش حاجة هتوصلك.",
     backToShop: "ارجع للمحل",
     goneTitle: "الطلب ده اتقفل",
     goneText: "يمكن السلة اتغيرت من ساعة ما فتحته. بص عليها وكمّل للدفع تاني.",
+  },
+  bugs: {
+    title: "خرّب المحل",
+    intro:
+      "في 3 أعطال مزروعة هنا بقصد، عشان نتمرّن نكتشفها ونصلّحها. كلها مقفولة لحد ما تشغّل واحد بنفسك، ومحدش هيشوفه غيرك.",
+    list: {
+      double_charge: {
+        name: "الدفع مرتين",
+        what: "المحل بيحسب كل دوسة على «ادفع» كأنها دفعة جديدة.",
+        see: "كمّل للدفع، ودوس «ادفع» مرتين بسرعة، وقارن الإجمالي باللي اتسحب.",
+      },
+      repeated_coupon: {
+        name: "الكوبون المتكرر",
+        what: "كل ما تغيّر حاجة في السلة الخصم بيتخصم تاني، فالإجمالي بيقل زيادة عن اللزوم.",
+        see: "حط حاجة في السلة، وفعّل KADR10، وبعدين غيّر العدد كام مرة.",
+      },
+      broken_arabic: {
+        name: "صفحة الدفع بالعربي بايظة",
+        what: "الصفحة معمولة للكتابة من الشمال لليمين بس، فبتبوظ في العربي. الإنجليزي شكله سليم.",
+        see: "فعّل KADR10 وكمّل للدفع بالعربي. دوّر على 4 غلطات.",
+      },
+    },
+    howToSee: "عشان تشوفه:",
+    on: "شغّال",
+    off: "مقفول",
+    closes: "لو شغّلت أو قفلت أي عطل، الطلب اللي لسه مدفعتوش بيتقفل.",
+    notice: "في عطل مزروع شغّال:",
+    noticeLink: "اقفله",
   },
   exposure: {
     light: "النور",

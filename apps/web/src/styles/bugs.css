@@ -1,0 +1,147 @@
+.bug-list {
+  display: grid;
+  gap: 12px;
+  margin-block: 28px 20px;
+}
+
+.bug-card {
+  background: white;
+  padding: 20px;
+}
+
+.bug-card[data-on="true"] {
+  background: var(--color-sun);
+}
+
+.bug-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.bug-card h2 {
+  font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.4rem);
+}
+
+.bug-card p {
+  max-width: 62ch;
+}
+
+.bug-card p + p:not(:empty) {
+  margin-top: 6px;
+}
+
+.bug-card b {
+  font-weight: 500;
+}
+
+.bug-card button {
+  display: inline-flex;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.bug-card i {
+  display: flex;
+  width: 54px;
+  height: 30px;
+  border-radius: 15px;
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  padding: 5px;
+}
+
+.bug-card i::before {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  content: "";
+}
+
+.bug-card [aria-checked="true"] i {
+  justify-content: flex-end;
+  background: var(--color-ink);
+}
+
+.bug-card [aria-checked="true"] i::before {
+  background: var(--color-sun);
+}
+
+.bug-notice {
+  background: #b03a2e;
+  color: white;
+}
+
+.bug-notice p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 20px;
+  padding-block: 6px;
+}
+
+.bug-notice b {
+  font-weight: 500;
+}
+
+.bug-notice a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+@media (min-width: 900px) {
+  .bug-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bug-card {
+    padding: 28px;
+  }
+
+  .bug-card > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/*
+ * PLANTED BUG: a checkout by somebody who only ever looked at the English page. It says "left" and
+ * "right" instead of "start" and "end", and the labels are as wide as the English words.
+ */
+.broken-arabic {
+  text-align: left;
+}
+
+.broken-arabic .back-link svg:dir(rtl) {
+  scale: none;
+}
+
+.broken-arabic .bag-total dt {
+  overflow: hidden;
+  max-width: 5.2rem;
+  white-space: nowrap;
+}
+
+.broken-arabic .pay-form label {
+  gap: 0;
+}
+
+.broken-arabic .pay-form input {
+  margin-right: 12px;
+}
+
+.broken-arabic .pay-form label span {
+  overflow: hidden;
+  max-width: 11rem;
+  white-space: nowrap;
+}

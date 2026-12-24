@@ -52,9 +52,20 @@ export function PurchaseLine({
   );
 }
 
-export function Amounts({ purchase, language }: { purchase: Purchase; language: Language }) {
+export function Amounts({
+  purchase,
+  language,
+  brokenArabic,
+}: {
+  purchase: Purchase;
+  language: Language;
+  brokenArabic?: boolean;
+}) {
   const words = dictionaries[language].bag;
   const { coupon } = purchase;
+  let discount = formatPrice(-purchase.discountCents, language);
+  // PLANTED BUG: without these hidden marks the minus sign jumps to the other side in Arabic.
+  if (brokenArabic) discount = discount.replace(/[\u2066\u2069]/g, "");
   const [beforeCode, afterCode] = words.couponLine
     .replace("{percent}", String(coupon?.percentOff))
     .split("{code}");
@@ -72,7 +83,7 @@ export function Amounts({ purchase, language }: { purchase: Purchase; language: 
               <bdi>{coupon.code}</bdi>
               {afterCode}
             </dt>
-            <dd>{formatPrice(-purchase.discountCents, language)}</dd>
+            <dd>{discount}</dd>
           </div>
         </>
       )}

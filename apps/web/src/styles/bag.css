@@ -327,6 +327,20 @@ button[aria-busy="true"] {
   font-weight: 500;
 }
 
+.charged {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 2px solid var(--color-ink);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.charged b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .order-next {
   margin-top: 14px;
 }

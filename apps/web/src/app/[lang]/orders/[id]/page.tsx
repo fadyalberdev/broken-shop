@@ -8,7 +8,7 @@ import { WakingUp } from "@/components/waking-up";
 import { currentLanguage } from "@/lib/current-language";
 import { dictionaries } from "@/lib/dictionaries";
 import { formatPrice } from "@/lib/money";
-import { getOrder } from "@/lib/shop-api";
+import { getBag, getOrder } from "@/lib/shop-api";
 
 type Props = PageProps<"/[lang]/orders/[id]">;
 
@@ -21,7 +21,8 @@ async function OrderDetails({ params }: Pick<Props, "params">) {
   const { id } = await params;
   const language = await currentLanguage();
   const words = dictionaries[language];
-  const order = await getOrder(id, language);
+  const [order, bag] = await Promise.all([getOrder(id, language), getBag(language)]);
+  const brokenArabic = language === "ar" && !!bag?.bugs.includes("broken_arabic");
 
   if (!order) {
     return (
@@ -36,7 +37,7 @@ async function OrderDetails({ params }: Pick<Props, "params">) {
   }
 
   return (
-    <div className="bag-page">
+    <div className={`bag-page ${brokenArabic ? "broken-arabic" : ""}`}>
       <div className="wrap shop-title">
         {!order.paid && (
           <Link href={`/${language}/bag`} className="back-link">
@@ -67,7 +68,13 @@ async function OrderDetails({ params }: Pick<Props, "params">) {
           ))}
         </ul>
         <section className="bag-total" aria-label={words.bag.total}>
-          <Amounts purchase={order} language={language} />
+          <Amounts purchase={order} language={language} brokenArabic={brokenArabic} />
+          {order.paid && (
+            <p className="charged">
+              {words.order.charged}
+              <b>{formatPrice(order.chargedCents, language)}</b>
+            </p>
+          )}
           {order.paid ? (
             <Link href={`/${language}/shop`} className="button button-ink order-next">
               {words.order.backToShop}
@@ -77,6 +84,7 @@ async function OrderDetails({ params }: Pick<Props, "params">) {
               order={order.id}
               attempt={order.nextAttempt}
               refused={order.refused}
+              doubleCharge={!!bag?.bugs.includes("double_charge")}
               payLabel={words.order.pay.replace(
                 "{amount}",
                 formatPrice(order.totalCents, language),

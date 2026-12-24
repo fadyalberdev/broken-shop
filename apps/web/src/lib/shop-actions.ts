@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
+import type { Bug } from "./bugs";
 import { isLanguage, type Language } from "./languages";
 import { currentSandbox, rememberSandbox } from "./sandbox";
 import { callShop, getOrder } from "./shop-api";
@@ -42,26 +43,37 @@ async function change(request: Change): Promise<Problem> {
   }
 }
 
-/** The first thing a visitor adds also opens their private bag. */
-export async function addToBag(slugs: string[]): Promise<AddResult> {
-  const request = { method: "POST", path: "/cart/items", body: { slugs } };
+/** Like `change`, but a visitor who has no private bag yet gets one first. */
+async function changeOrOpen(request: Change): Promise<Problem> {
   try {
     const sandbox = await currentSandbox();
     let error = sandbox ? await send(sandbox, request) : "no_sandbox";
     if (error === "no_sandbox") {
       const response = await callShop("/sandboxes", { method: "POST" });
-      if (!response.ok) return { problem: "failed" };
+      if (!response.ok) return "failed";
       const { id } = await response.json();
       await rememberSandbox(id);
       error = await send(id, request);
     }
-    return { problem: explain(error) };
+    return explain(error);
   } catch (error) {
     console.error(error);
-    return { problem: "failed" };
+    return "failed";
   } finally {
     refresh();
   }
+}
+
+export async function addToBag(slugs: string[]): Promise<AddResult> {
+  return {
+    problem: await changeOrOpen({ method: "POST", path: "/cart/items", body: { slugs } }),
+  };
+}
+
+/** Plants a bug in this visitor's own shop, or takes it out again. */
+export async function switchBug(bug: Bug, on: boolean): Promise<Problem> {
+  const path = `/bugs/${encodeURIComponent(bug)}`;
+  return changeOrOpen({ method: "PUT", path, body: { on } });
 }
 
 const itemPath = (slug: string) => `/cart/items/${encodeURIComponent(slug)}`;

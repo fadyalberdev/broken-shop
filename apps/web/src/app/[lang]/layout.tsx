@@ -39,6 +39,23 @@ async function BagCount({ language }: { language: Language }) {
   return <b aria-live="polite">{bag?.count ?? 0}</b>;
 }
 
+/** Nobody should ever wonder whether a bug is real. */
+async function BugNotice({ language }: { language: Language }) {
+  const bag = await getBag(language).catch(() => null);
+  if (!bag?.bugs.length) return null;
+  const words = dictionaries[language].bugs;
+  return (
+    <aside className="bug-notice" aria-label={words.title}>
+      <p className="wrap">
+        <span>
+          {words.notice} <b>{bag.bugs.map((bug) => words.list[bug].name).join(" + ")}</b>
+        </span>
+        <Link href={`/${language}/bugs`}>{words.noticeLink}</Link>
+      </p>
+    </aside>
+  );
+}
+
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const language = await currentLanguage();
   const words = dictionaries[language];
@@ -53,6 +70,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <a href="#content" className="skip-link">
           {words.skipToContent}
         </a>
+        <Suspense>
+          <BugNotice language={language} />
+        </Suspense>
         <header className="site-header wrap">
           <Link href={home}>
             <Wordmark name={words.shopName} />
@@ -93,6 +113,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
               </li>
               <li>
                 <Link href={`${home}#kit`}>{words.firstRollKit}</Link>
+              </li>
+              <li>
+                <Link href={`${home}/bugs`}>{words.bugs.title}</Link>
               </li>
             </ul>
           </div>
