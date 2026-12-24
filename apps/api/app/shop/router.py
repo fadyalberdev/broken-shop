@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
@@ -12,9 +14,17 @@ class ProductOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     slug: str
-    name: str
-    description: str
+    category: str
+    name_en: str
+    name_ar: str
+    description_en: str
+    description_ar: str
     price_cents: int
+
+
+@router.get("/products", response_model=list[ProductOut])
+def list_products(session: SessionDep) -> Sequence[Product]:
+    return session.scalars(select(Product).order_by(Product.position, Product.id)).all()
 
 
 @router.get("/products/{slug}", response_model=ProductOut)

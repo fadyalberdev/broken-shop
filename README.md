@@ -1,7 +1,8 @@
-# Camera shop
+# Kadr
 
-An invented camera shop. Nothing here is for sale and every person in it is made up.
-So far it does one thing: a page shows a product that comes from a real database through our own API.
+An invented camera shop in English and Arabic. Nothing here is for sale and every person in it is made up.
+So far you can browse 12 products that come from a real database through our own API. The photos were
+[made with AI](docs/photos.md).
 
 ```
 browser  ->  apps/web (Next.js)  ->  apps/api (FastAPI)  ->  Postgres
@@ -36,7 +37,7 @@ You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral
    npm run dev -- --port 3010
    ```
 
-4. Open http://localhost:3010. You should see the Halcyon 35 film camera at $289.00.
+4. Open http://localhost:3010. It opens in English or Arabic, whichever your browser asks for. The first product should cost $289.00.
 
 ## See the database change the page
 
