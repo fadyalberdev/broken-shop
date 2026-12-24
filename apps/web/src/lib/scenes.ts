@@ -16,7 +16,7 @@ type Scene = {
 /** One lane in Cairo at four times of day, always from the same spot. */
 export const scenes = {
   dawn: { photo: dawn, name: { en: "Dawn", ar: "الفجر" }, light: 8 },
-  noon: { photo: noon, name: { en: "Noon", ar: "الظهر" }, light: 16 },
-  gold: { photo: gold, name: { en: "Golden hour", ar: "قبل الغروب" }, light: 13 },
-  night: { photo: night, name: { en: "Night", ar: "الليل" }, light: 5 },
+  noon: { photo: noon, name: { en: "Noon", ar: "الضهر" }, light: 16 },
+  gold: { photo: gold, name: { en: "Golden hour", ar: "قبل المغرب" }, light: 13 },
+  night: { photo: night, name: { en: "Night", ar: "بالليل" }, light: 5 },
 } satisfies Record<string, Scene>;

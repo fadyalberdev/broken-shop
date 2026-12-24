@@ -16,11 +16,11 @@ columns, so the page has a rhythm. The change happens at `@media (min-width: 900
 
 ## Components
 
-A component is a piece of page you can use again. `CameraParts` puts numbered pins on a photo. The home
-page uses it for the wooden camera, and the product pages use it for others.
+A component is a piece of page you can use again. `CameraParts` puts numbered pins on a photo. Two
+product pages use it, each with its own photo and parts.
 
 Most components run on the server and send finished HTML. Files that start with `"use client"` also
-run in the browser, because they react to a press: `LightPicker`, `ExposureTool`, `ShopShelf`.
+run in the browser, because they react to a press: `DayStory`, `ExposureTool`, `ShopShelf`.
 
 ## State: what the page remembers
 
@@ -30,6 +30,25 @@ The sum itself is in `lib/exposure.ts`, without any page around it, so it is eas
 
 `ShopShelf` keeps the chosen category in the address (`?category=film`) and not in memory. That is why
 a link to only the films can be shared, and why the home page can open the shop on one shelf.
+
+## Scenes that are played by scrolling
+
+The home page goes through the lens of a camera into a lane, and then from dawn to night.
+
+1. `.day` is a section six screens tall. Inside it, one screen has `position: sticky`, so it stays in
+   place while the section scrolls past.
+2. `pinnedProgress` turns the scroll position into a number from 0 to 1.
+3. `DayStory` turns that number into positions: how large the photo is, how wide the lens is open,
+   where the sun stands. `lib/day.ts` holds the timetable and is tested without any page.
+
+Three rules keep it healthy:
+
+- **The scroll is the only truth.** The "Night" button does not switch anything. It scrolls to the
+  night, and the scene follows. Two sources would sooner or later disagree.
+- **React is not asked sixty times a second.** Moving things are written straight to the elements.
+  React only hears when the chosen light changes.
+- **Some people get sick from movement.** With "reduce motion" switched on, the lane fades in and
+  nothing flies towards them.
 
 ## One slow part must not stop the page
 
@@ -75,6 +94,12 @@ flowchart TD
   it is a plain function, so it is easy to test.
 - The language is part of the address. A shared link opens in the same language for everyone.
 
+## Which Arabic?
+
+The first version was in formal Arabic. It was correct, and it sounded like a manual. A shop in Cairo
+talks like Cairo, so every line was rewritten in Egyptian: "مش عارف محتاج إيه؟" and not "لست متأكدًا
+مما تحتاجه؟". Camera words are the ones photographers use: شاتر، فوكس، ترايبود.
+
 ## Never half translated
 
 - `dictionaries.ts` has every label twice. If a label is missing in Arabic, the code does not compile.
@@ -95,4 +120,5 @@ home page. A fast click lost the product. Now there is no link until the right o
 
 1. Why is `margin-left` a bug waiting to happen here?
 2. Where would you add a third language, and what would the compiler tell you?
-3. Why does a price stay the same when the seed runs again?
+3. What would go wrong if the "Night" button changed the light without scrolling?
+4. Why does a price stay the same when the seed runs again?

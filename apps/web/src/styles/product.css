@@ -51,7 +51,7 @@
 }
 
 .product-info h1 {
-  font-size: clamp(3.4rem, 2.6rem + 3.4vw, 5.1rem);
+  font-size: clamp(3.6rem, 2.2rem + 5vw, 7rem);
 }
 
 .product-info > p {
@@ -458,7 +458,8 @@
 }
 
 .companions {
-  background: var(--color-sun);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .companions .shelf {
@@ -473,12 +474,31 @@
   }
 
   .gallery {
-    height: 640px;
+    height: min(76vh, 760px);
+    min-height: 560px;
     aspect-ratio: auto;
   }
 
+  /* The side and the bottom of the photo turn into the paper, so there is no seam. */
   .gallery::after {
-    display: none;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--paper));
+    inset: 0 0 0 auto;
+  }
+
+  .gallery:dir(rtl)::after {
+    background: linear-gradient(-90deg, transparent, var(--paper));
+    inset: 0 auto 0 0;
+  }
+
+  .gallery::before {
+    position: absolute;
+    z-index: 1;
+    height: 16%;
+    background: linear-gradient(transparent, var(--paper));
+    content: "";
+    inset: auto 0 0;
   }
 
   .thumbnails {
@@ -487,7 +507,8 @@
   }
 
   .product-info {
-    padding: 4.4rem 3.5rem;
+    align-self: center;
+    padding: 3rem 3.5rem;
   }
 
   .split {
