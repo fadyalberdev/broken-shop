@@ -1,28 +1,160 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* A light table: cool, even and quiet, so all the colour comes from the photos. */
+@theme {
+  --color-paper: #f1f3f3;
+  --color-paper-deep: #e2e6e6;
+  --color-ink: #15191a;
+  --color-ink-soft: #566062;
+  --color-pencil: #d3321d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-alexandria), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 350;
+  line-height: 1.6;
+}
+
+:lang(ar) {
+  line-height: 1.75;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+.headline {
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.product-title {
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Arabic letters join, so any spacing between them breaks words. The marks need more height. */
+.headline:lang(ar),
+.product-title:lang(ar) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.5rem;
+  background: var(--color-ink);
+  padding-inline: 1.25rem;
+  color: var(--color-paper);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.button:hover {
+  background: #333a3c;
+}
+
+/* Four corner marks. Each gradient draws one arm of a corner. */
+.viewfinder::before {
+  --arm: linear-gradient(currentColor, currentColor);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    var(--arm) 0 0 / 8px 1.5px,
+    var(--arm) 0 0 / 1.5px 8px,
+    var(--arm) 100% 0 / 8px 1.5px,
+    var(--arm) 100% 0 / 1.5px 8px,
+    var(--arm) 0 100% / 8px 1.5px,
+    var(--arm) 0 100% / 1.5px 8px,
+    var(--arm) 100% 100% / 8px 1.5px,
+    var(--arm) 100% 100% / 1.5px 8px;
+  background-repeat: no-repeat;
+}
+
+/* The product grid, laid out like a contact sheet with one frame enlarged. */
+.contact-sheet {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+}
+
+.frame {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: 2px;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+}
+
+.photo img {
+  border-radius: 2px;
+}
+
+.pencil-mark {
+  color: var(--color-pencil);
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.frame:hover .pencil-mark,
+.frame:focus-visible .pencil-mark {
+  opacity: 1;
+}
+
+@media (min-width: 40rem) {
+  .contact-sheet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-sheet > :first-child,
+  .contact-sheet > :last-child:nth-child(even) {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact-sheet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-sheet > :first-child {
+    grid-row: span 2;
+  }
+
+  .contact-sheet > :last-child:nth-child(even) {
+    grid-column: auto;
+  }
+
+  .contact-sheet > :first-child .photo {
+    flex: 1;
+    aspect-ratio: auto;
+  }
 }
 
 .appear-late {
@@ -32,5 +164,11 @@ body {
 @keyframes appear {
   from {
     visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
