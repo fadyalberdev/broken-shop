@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { cache } from "react";
 
+import type { Bug } from "./bugs";
 import type { Category } from "./categories";
 import type { Language } from "./languages";
 import { currentSandbox } from "./sandbox";
@@ -91,8 +92,14 @@ type ApiPurchase = {
   discount_cents: number;
   total_cents: number;
 };
-type ApiBag = ApiPurchase & { count: number };
-type ApiOrder = ApiPurchase & { id: number; paid: boolean; next_attempt: number; refused: boolean };
+type ApiBag = ApiPurchase & { count: number; bugs: Bug[] };
+type ApiOrder = ApiPurchase & {
+  id: number;
+  paid: boolean;
+  next_attempt: number;
+  refused: boolean;
+  charged_cents: number;
+};
 
 export type Line = { product: Product; quantity: number; lineCents: number };
 /** Things and what they cost together: a bag, or an order made from it. */
@@ -103,13 +110,18 @@ export type Purchase = {
   discountCents: number;
   totalCents: number;
 };
-export type Bag = Purchase & { count: number };
+export type Bag = Purchase & {
+  count: number;
+  /** The planted bugs this visitor has switched on. */
+  bugs: Bug[];
+};
 export type Order = Purchase & {
   id: number;
   paid: boolean;
   /** Goes along with "Pay", so that pressing twice counts once. */
   nextAttempt: number;
   refused: boolean;
+  chargedCents: number;
 };
 
 function readPurchase(purchase: ApiPurchase, language: Language): Purchase {
@@ -134,7 +146,7 @@ export const getBag = cache(async (language: Language): Promise<Bag | null> => {
   const response = await ask("/cart", sandbox);
   if (!response.ok) return null;
   const bag: ApiBag = await response.json();
-  return { ...readPurchase(bag, language), count: bag.count };
+  return { ...readPurchase(bag, language), count: bag.count, bugs: bag.bugs };
 });
 
 /** Null when there is no such order, or when it belongs to another visitor. */
@@ -150,5 +162,6 @@ export const getOrder = cache(async (id: string, language: Language): Promise<Or
     paid: order.paid,
     nextAttempt: order.next_attempt,
     refused: order.refused,
+    chargedCents: order.charged_cents,
   };
 });

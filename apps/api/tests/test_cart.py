@@ -28,6 +28,7 @@ def test_a_new_cart_is_empty_and_costs_nothing(arrive: Callable[[], Visitor]) ->
         "coupon": None,
         "discount_cents": 0,
         "total_cents": 0,
+        "bugs": [],
     }
 
 

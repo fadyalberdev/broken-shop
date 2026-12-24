@@ -1,4 +1,5 @@
 from datetime import datetime
+from enum import StrEnum
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -13,12 +14,21 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
 
 MAX_QUANTITY = 9
+
+
+class Bug(StrEnum):
+    """Mistakes planted on purpose. Each is off until a visitor switches it on for themselves."""
+
+    double_charge = "double_charge"
+    repeated_coupon = "repeated_coupon"
+    broken_arabic = "broken_arabic"
+    """Only the website shows this one: nothing in the API changes."""
 
 
 class Product(Base):
@@ -64,6 +74,10 @@ class Sandbox(Base):
     )
     coupon_code: Mapped[str | None] = mapped_column(ForeignKey("coupons.code"))
     """One place for one coupon, so it cannot be there twice."""
+    coupon_times: Mapped[int] = mapped_column(server_default=text("1"))
+    """How often the discount is taken off. Always 1, unless `repeated_coupon` is on."""
+    bugs: Mapped[list[str]] = mapped_column(ARRAY(String(30)), server_default=text("'{}'"))
+    """The planted bugs this one visitor has switched on. Nobody else is affected."""
 
 
 class CartItem(Base):

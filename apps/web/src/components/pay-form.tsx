@@ -10,6 +10,7 @@ type Props = {
   attempt: number;
   refused: boolean;
   payLabel: string;
+  doubleCharge: boolean;
   words: Words;
 };
 
@@ -19,6 +20,7 @@ export function PayForm({
   attempt,
   refused,
   payLabel,
+  doubleCharge,
   words: { bag, order: words },
 }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -29,11 +31,13 @@ export function PayForm({
     if (answer?.paid) title?.focus();
     return answer;
   }, null);
+  // PLANTED BUG: with `doubleCharge` the page neither shows that it is busy nor stops a second press.
+  const busy = pending && !doubleCharge;
   return (
     <form
       ref={formRef}
       action={action}
-      onSubmit={(event) => pending && event.preventDefault()}
+      onSubmit={(event) => busy && event.preventDefault()}
       className="pay-form"
     >
       <p className="practice-note">{words.practice}</p>
@@ -54,7 +58,7 @@ export function PayForm({
           ? { ...bag.problems, sold_out: words.soldOut }[result.problem]
           : refused && !pending && words.refused}
       </p>
-      <button type="submit" className="button button-ink" aria-busy={pending}>
+      <button type="submit" className="button button-ink" aria-busy={busy}>
         {payLabel}
       </button>
     </form>

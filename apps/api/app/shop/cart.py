@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.db import SessionDep
 from app.shop.events import log
-from app.shop.models import MAX_QUANTITY, CartItem, Coupon, Order, Product, Sandbox
+from app.shop.models import MAX_QUANTITY, Bug, CartItem, Coupon, Order, Product, Sandbox
 from app.shop.router import ProductOut
 
 router = APIRouter(prefix="/shop", tags=["cart"])
@@ -43,6 +43,7 @@ class CartOut(BaseModel):
     coupon: CouponOut | None
     discount_cents: int
     total_cents: int
+    bugs: list[Bug]
 
 
 class AddItems(BaseModel):
@@ -87,7 +88,7 @@ def close_unpaid_order(session: Session, sandbox: Sandbox) -> None:
     session.execute(delete(Order).where(Order.sandbox_id == sandbox.id, Order.paid_at.is_(None)))
 
 
-def _save(session: Session, sandbox: Sandbox, kind: str, **data: Any) -> CartOut:
+def save_bag(session: Session, sandbox: Sandbox, kind: str, **data: Any) -> CartOut:
     """An unpaid order is a copy of the bag. When the bag changes, the old copy may not be paid."""
     close_unpaid_order(session, sandbox)
     log(session, sandbox, kind, **data)
@@ -95,8 +96,15 @@ def _save(session: Session, sandbox: Sandbox, kind: str, **data: Any) -> CartOut
     return read_cart(session, sandbox)
 
 
+def _save_edit(session: Session, sandbox: Sandbox, kind: str, **data: Any) -> CartOut:
+    """For changes to what is in the bag."""
+    if Bug.repeated_coupon in sandbox.bugs:  # PLANTED BUG: the discount is taken off once more
+        sandbox.coupon_times += 1
+    return save_bag(session, sandbox, kind, **data)
+
+
 def read_cart(session: Session, sandbox: Sandbox) -> CartOut:
-    """Totals are worked out fresh each time and never stored, so a discount cannot pile up."""
+    """Totals are worked out fresh each time and never stored."""
     rows = session.execute(
         select(Product, CartItem.quantity)
         .join(CartItem, CartItem.product_id == Product.id)
@@ -113,7 +121,10 @@ def read_cart(session: Session, sandbox: Sandbox) -> CartOut:
     ]
     coupon = session.get(Coupon, sandbox.coupon_code) if sandbox.coupon_code else None
     subtotal = sum(item.line_cents for item in items)
-    discount = subtotal * coupon.percent_off // 100 if coupon else 0  # part of a cent is dropped
+    discount = 0
+    if coupon:
+        for _ in range(sandbox.coupon_times):  # part of a cent is dropped
+            discount += (subtotal - discount) * coupon.percent_off // 100
     return CartOut(
         items=items,
         count=sum(item.quantity for item in items if not item.product.sold_out),
@@ -121,6 +132,7 @@ def read_cart(session: Session, sandbox: Sandbox) -> CartOut:
         coupon=CouponOut(code=coupon.code, percent_off=coupon.percent_off) if coupon else None,
         discount_cents=discount,
         total_cents=subtotal - discount,
+        bugs=[bug for bug in Bug if bug in sandbox.bugs],
     )
 
 
@@ -167,7 +179,7 @@ def add_items(wanted: AddItems, session: SessionDep, sandbox: ChangeDep) -> Cart
             raise HTTPException(status_code=409, detail="too_many")
         else:
             item.quantity += 1
-    return _save(session, sandbox, "cart.added", products=sorted(wanted.slugs))
+    return _save_edit(session, sandbox, "cart.added", products=sorted(wanted.slugs))
 
 
 def _item(session: Session, sandbox: Sandbox, slug: str) -> CartItem | None:
@@ -187,7 +199,7 @@ def set_quantity(
     if item is None:
         raise HTTPException(status_code=404, detail="not_in_cart")
     item.quantity = wanted.quantity
-    return _save(session, sandbox, "cart.quantity_set", product=slug, quantity=wanted.quantity)
+    return _save_edit(session, sandbox, "cart.quantity_set", product=slug, quantity=wanted.quantity)
 
 
 @router.delete("/cart/items/{slug}")
@@ -197,7 +209,7 @@ def remove_item(slug: str, session: SessionDep, sandbox: ChangeDep) -> CartOut:
     if item is None:
         return read_cart(session, sandbox)
     session.delete(item)
-    return _save(session, sandbox, "cart.removed", product=slug)
+    return _save_edit(session, sandbox, "cart.removed", product=slug)
 
 
 @router.put("/cart/coupon")
@@ -206,10 +218,11 @@ def apply_coupon(wanted: ApplyCoupon, session: SessionDep, sandbox: ChangeDep) -
     if coupon is None:
         raise HTTPException(status_code=404, detail="unknown_coupon")
     sandbox.coupon_code = coupon.code
-    return _save(session, sandbox, "coupon.applied", code=coupon.code)
+    sandbox.coupon_times = 1
+    return save_bag(session, sandbox, "coupon.applied", code=coupon.code)
 
 
 @router.delete("/cart/coupon")
 def remove_coupon(session: SessionDep, sandbox: ChangeDep) -> CartOut:
     sandbox.coupon_code = None
-    return _save(session, sandbox, "coupon.removed")
+    return save_bag(session, sandbox, "coupon.removed")
