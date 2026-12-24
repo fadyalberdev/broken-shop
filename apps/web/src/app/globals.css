@@ -2,6 +2,7 @@
 @import "../styles/home.css" layer(components);
 @import "../styles/shop.css" layer(components);
 @import "../styles/product.css" layer(components);
+@import "../styles/bag.css" layer(components);
 
 /* Cairo sun tells the story, colour paper shows the products. */
 @theme {

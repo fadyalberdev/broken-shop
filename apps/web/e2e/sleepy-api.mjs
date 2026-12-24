@@ -9,6 +9,7 @@ const product = {
   description_en: "Arrived late.",
   description_ar: "وصلت متأخرة.",
   price_cents: 100,
+  sold_out: false,
 };
 
 createServer((request, response) => {

@@ -7,7 +7,8 @@ import { LanguageSwitch } from "@/components/language-switch";
 import { Wordmark } from "@/components/wordmark";
 import { currentLanguage } from "@/lib/current-language";
 import { dictionaries } from "@/lib/dictionaries";
-import { directionOf, LANGUAGES } from "@/lib/languages";
+import { directionOf, LANGUAGES, type Language } from "@/lib/languages";
+import { getBag } from "@/lib/shop-api";
 
 import "../globals.css";
 
@@ -30,6 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
     description: words.description,
     robots: { index: false }, // private until launch (ticket 29)
   };
+}
+
+/** Without an answer from the server the link still works, only without a number. */
+async function BagCount({ language }: { language: Language }) {
+  const bag = await getBag(language).catch(() => null);
+  return <b aria-live="polite">{bag?.count ?? 0}</b>;
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
@@ -63,6 +70,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <Suspense>
             <LanguageSwitch language={language} />
           </Suspense>
+          <Link href={`${home}/bag`} className="bag-link">
+            {words.bag.link}
+            <Suspense>
+              <BagCount language={language} />
+            </Suspense>
+          </Link>
         </header>
         <main id="content" tabIndex={-1} className="flex-1 outline-none">
           {children}

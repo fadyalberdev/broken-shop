@@ -1,19 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
-import { Client } from "pg";
 
-import { DATABASE_URL } from "../playwright.config";
+import { runSql } from "./database";
 
 const SHOP = "http://localhost:3011";
 const PRODUCT_COUNT = 12;
 
 async function setPrice(cents: number) {
-  const db = new Client({ connectionString: DATABASE_URL });
-  await db.connect();
-  await db.query("UPDATE products SET price_cents = $1 WHERE slug = 'halcyon-35'", [cents]);
-  await db.end();
+  await runSql("UPDATE products SET price_cents = $1 WHERE slug = 'halcyon-35'", [cents]);
 }
 
-const productLinks = (page: Page) => page.locator("main .card");
+const productLinks = (page: Page) => page.locator("main .card-link");
 
 test("the page shows the price that is in the database", async ({ page }) => {
   await setPrice(28900);
@@ -70,7 +66,7 @@ test("no English words are left on the Arabic pages", async ({ page }) => {
   const products = await productLinks(page).evaluateAll((links) =>
     links.map((link) => link.getAttribute("href")!),
   );
-  for (const path of ["/ar", "/ar/shop", ...products]) {
+  for (const path of ["/ar", "/ar/shop", "/ar/bag", ...products]) {
     await page.goto(SHOP + path, { waitUntil: "networkidle" });
     // textContent also sees closed answers. Scripts are not text for people.
     const text = await page

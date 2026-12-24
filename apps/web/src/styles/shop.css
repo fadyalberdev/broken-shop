@@ -43,12 +43,20 @@
 
 /* --paper and --ink come from the product, see lib/photos.ts. */
 .card {
+  position: relative;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.card-link {
   display: flex;
   height: 100%;
   flex-direction: column;
-  overflow: hidden;
-  background: var(--paper);
-  color: var(--ink);
+}
+
+.sold-out {
+  font-weight: 500;
 }
 
 .card-photo {
@@ -81,7 +89,8 @@
 .card-text {
   display: flex;
   flex-direction: column;
-  padding: 4px 14px 16px;
+  padding-block: 4px 16px;
+  padding-inline: 14px 58px; /* room for the button in the corner */
 }
 
 .card-name {
@@ -138,7 +147,8 @@
   }
 
   .card-text {
-    padding: 8px 20px 20px;
+    padding-block: 8px 20px;
+    padding-inline: 20px 58px;
   }
 
   .card-name {

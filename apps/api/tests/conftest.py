@@ -30,7 +30,7 @@ def tables() -> None:
 @pytest.fixture
 def session() -> Iterator[Session]:
     with Session(get_engine()) as session:
-        session.execute(text("TRUNCATE products RESTART IDENTITY"))
+        session.execute(text("TRUNCATE products, coupons, sandboxes, cart_items RESTART IDENTITY"))
         session.commit()
         yield session
 

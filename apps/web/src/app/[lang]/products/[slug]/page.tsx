@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense, type CSSProperties } from "react";
 
+import { AddToBag } from "@/components/add-to-bag";
 import { CameraParts } from "@/components/camera-parts";
 import { ExposureTool } from "@/components/exposure-tool";
 import { Gallery } from "@/components/gallery";
@@ -200,6 +201,17 @@ async function ProductDetails({ params }: Pick<Props, "params">) {
           <h1 className="display">{product.name}</h1>
           <p className="product-price">{formatPrice(product.priceCents, language)}</p>
           <p>{product.description}</p>
+          {product.soldOut ? (
+            <p className="sold-out">{words.bag.soldOut}</p>
+          ) : (
+            <AddToBag
+              slugs={[slug]}
+              language={language}
+              words={words.bag}
+              label={words.bag.add}
+              className="button-sun"
+            />
+          )}
           {page && (
             <>
               <ul>
