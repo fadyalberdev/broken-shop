@@ -84,24 +84,48 @@ export const getProduct = cache(
   },
 );
 
-type ApiBag = {
+type ApiPurchase = {
   items: { product: ApiProduct; quantity: number; line_cents: number }[];
-  count: number;
   subtotal_cents: number;
   coupon: { code: string; percent_off: number } | null;
   discount_cents: number;
   total_cents: number;
 };
+type ApiBag = ApiPurchase & { count: number };
+type ApiOrder = ApiPurchase & { id: number; paid: boolean; next_attempt: number; refused: boolean };
 
-export type BagLine = { product: Product; quantity: number; lineCents: number };
-export type Bag = {
-  lines: BagLine[];
-  count: number;
+export type Line = { product: Product; quantity: number; lineCents: number };
+/** Things and what they cost together: a bag, or an order made from it. */
+export type Purchase = {
+  lines: Line[];
   subtotalCents: number;
   coupon: { code: string; percentOff: number } | null;
   discountCents: number;
   totalCents: number;
 };
+export type Bag = Purchase & { count: number };
+export type Order = Purchase & {
+  id: number;
+  paid: boolean;
+  /** Goes along with "Pay", so that pressing twice counts once. */
+  nextAttempt: number;
+  refused: boolean;
+};
+
+function readPurchase(purchase: ApiPurchase, language: Language): Purchase {
+  const { items, coupon } = purchase;
+  return {
+    lines: items.map(({ product, quantity, line_cents }) => ({
+      product: inLanguage(product, language),
+      quantity,
+      lineCents: line_cents,
+    })),
+    subtotalCents: purchase.subtotal_cents,
+    coupon: coupon && { code: coupon.code, percentOff: coupon.percent_off },
+    discountCents: purchase.discount_cents,
+    totalCents: purchase.total_cents,
+  };
+}
 
 /** Null when the visitor has no bag yet, or when it was too old and has been thrown away. */
 export const getBag = cache(async (language: Language): Promise<Bag | null> => {
@@ -110,16 +134,21 @@ export const getBag = cache(async (language: Language): Promise<Bag | null> => {
   const response = await ask("/cart", sandbox);
   if (!response.ok) return null;
   const bag: ApiBag = await response.json();
+  return { ...readPurchase(bag, language), count: bag.count };
+});
+
+/** Null when there is no such order, or when it belongs to another visitor. */
+export const getOrder = cache(async (id: string, language: Language): Promise<Order | null> => {
+  const sandbox = await currentSandbox();
+  if (!sandbox || !/^\d{1,9}$/.test(id)) return null;
+  const response = await ask(`/orders/${id}`, sandbox);
+  if (!response.ok) return null;
+  const order: ApiOrder = await response.json();
   return {
-    lines: bag.items.map(({ product, quantity, line_cents }) => ({
-      product: inLanguage(product, language),
-      quantity,
-      lineCents: line_cents,
-    })),
-    count: bag.count,
-    subtotalCents: bag.subtotal_cents,
-    coupon: bag.coupon && { code: bag.coupon.code, percentOff: bag.coupon.percent_off },
-    discountCents: bag.discount_cents,
-    totalCents: bag.total_cents,
+    ...readPurchase(order, language),
+    id: order.id,
+    paid: order.paid,
+    nextAttempt: order.next_attempt,
+    refused: order.refused,
   };
 });

@@ -236,10 +236,93 @@ button[aria-busy="true"] {
   text-align: end;
 }
 
-.bag-note {
-  margin-top: 18px;
+.check-out,
+.pay-form {
   border-top: 2px solid var(--color-ink);
-  padding-top: 14px;
+  margin-top: 18px;
+  padding-top: 18px;
+}
+
+.check-out .button,
+.pay-form .button,
+.order-next {
+  width: 100%;
+}
+
+.check-out p:not(:empty) {
+  margin-top: 8px;
+}
+
+.practice-note {
+  font-weight: 500;
+}
+
+.pay-form legend {
+  margin-block: 16px 8px;
+}
+
+.pay-form label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 4px;
+  background: white;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.pay-form label:has(:checked) {
+  box-shadow: inset 0 0 0 3px var(--color-ink);
+}
+
+.pay-form input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 3px;
+  accent-color: var(--color-ink);
+}
+
+.pay-form b {
+  display: block;
+  font-weight: 500;
+}
+
+.pay-status:not(:empty) {
+  border-radius: 4px;
+  background: #b03a2e;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  color: white;
+}
+
+.back-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.back-link path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+/* "Back" points to where the text started: left in English, right in Arabic. */
+.back-link svg:dir(rtl) {
+  scale: -1 1;
+}
+
+.order-number {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.order-next {
+  margin-top: 14px;
 }
 
 @media (min-width: 900px) {

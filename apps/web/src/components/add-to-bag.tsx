@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, type FormEvent } from "react";
 
-import { addToBag } from "@/lib/bag-actions";
+import { addToBag } from "@/lib/shop-actions";
 import type { Words } from "@/lib/dictionaries";
 import type { Language } from "@/lib/languages";
 

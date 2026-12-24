@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense, type CSSProperties } from "react";
+import { Suspense } from "react";
 
 import { BagLine } from "@/components/bag-line";
+import { CheckOutButton } from "@/components/check-out-button";
 import { CouponForm } from "@/components/coupon-form";
-import { ProductPhoto } from "@/components/product-photo";
+import { Amounts, PurchaseLine } from "@/components/purchase";
 import { WakingUp } from "@/components/waking-up";
-import { removeCoupon } from "@/lib/bag-actions";
+import { removeCoupon } from "@/lib/shop-actions";
 import { currentLanguage } from "@/lib/current-language";
 import { dictionaries } from "@/lib/dictionaries";
 import type { Language } from "@/lib/languages";
-import { formatPrice } from "@/lib/money";
-import { EMPTY_SHELF, shots } from "@/lib/photos";
 import { getBag, type Bag } from "@/lib/shop-api";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,8 +21,8 @@ function Lines({ bag, language }: { bag: Bag; language: Language }) {
   const words = dictionaries[language];
   return (
     <ul className="bag-lines">
-      {bag.lines.map(({ product, quantity, lineCents }) => {
-        const { paper, ink } = shots[product.slug] ?? EMPTY_SHELF;
+      {bag.lines.map((line) => {
+        const { product, quantity } = line;
         return (
           <BagLine
             key={product.slug}
@@ -33,26 +32,7 @@ function Lines({ bag, language }: { bag: Bag; language: Language }) {
             soldOut={product.soldOut}
             words={words.bag}
           >
-            <Link
-              href={`/${language}/products/${product.slug}`}
-              className="bag-product"
-              style={{ "--paper": paper, "--ink": ink } as CSSProperties}
-            >
-              <span className="bag-photo">
-                <ProductPhoto
-                  slug={product.slug}
-                  alt=""
-                  sizes="(min-width: 900px) 240px, 170px"
-                  missing={words.photoComing}
-                />
-              </span>
-              <span className="bag-text">
-                <span className="display card-name">{product.name}</span>
-                <span>
-                  {product.soldOut ? words.bag.soldOutLine : formatPrice(lineCents, language)}
-                </span>
-              </span>
-            </Link>
+            <PurchaseLine line={line} language={language} />
           </BagLine>
         );
       })}
@@ -62,35 +42,10 @@ function Lines({ bag, language }: { bag: Bag; language: Language }) {
 
 function Totals({ bag, language }: { bag: Bag; language: Language }) {
   const words = dictionaries[language].bag;
-  const { coupon } = bag;
-  const [beforeCode, afterCode] = words.couponLine
-    .replace("{percent}", String(coupon?.percentOff))
-    .split("{code}");
   return (
     <section className="bag-total" aria-label={words.total}>
-      <dl aria-live="polite">
-        {coupon && (
-          <>
-            <div>
-              <dt>{words.beforeCoupon}</dt>
-              <dd>{formatPrice(bag.subtotalCents, language)}</dd>
-            </div>
-            <div>
-              <dt>
-                {beforeCode}
-                <bdi>{coupon.code}</bdi>
-                {afterCode}
-              </dt>
-              <dd>{formatPrice(-bag.discountCents, language)}</dd>
-            </div>
-          </>
-        )}
-        <div className="bag-sum">
-          <dt>{words.total}</dt>
-          <dd className="display">{formatPrice(bag.totalCents, language)}</dd>
-        </div>
-      </dl>
-      {coupon ? (
+      <Amounts purchase={bag} language={language} />
+      {bag.coupon ? (
         <form action={removeCoupon}>
           <button type="submit" className="text-button">
             {words.removeCoupon}
@@ -99,7 +54,7 @@ function Totals({ bag, language }: { bag: Bag; language: Language }) {
       ) : (
         <CouponForm words={words} />
       )}
-      <p className="bag-note">{words.noCheckout}</p>
+      {bag.count > 0 && <CheckOutButton language={language} words={words} />}
     </section>
   );
 }
