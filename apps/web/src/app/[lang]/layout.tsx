@@ -72,7 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           </Suspense>
           <Link href={`${home}/bag`} className="bag-link">
             {words.bag.link}
-            <Suspense>
+            <Suspense fallback={<b className="invisible">0</b>}>
               <BagCount language={language} />
             </Suspense>
           </Link>

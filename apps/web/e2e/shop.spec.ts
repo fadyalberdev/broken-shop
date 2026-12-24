@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { runSql } from "./database";
+import { expectNothingSticksOut } from "./sideways";
 
 const SHOP = "http://localhost:3011";
 const PRODUCT_COUNT = 12;
@@ -201,13 +202,7 @@ for (const [language, title] of [
       await page.goto(`${SHOP}/${language}${path}`);
       await expect(page.locator("main h1")).toBeVisible();
       if (path === "/shop") await expect(productLinks(page)).toHaveCount(PRODUCT_COUNT);
-      for (const width of [320, 390, 768, 1024, 1440, 1920]) {
-        await page.setViewportSize({ width, height: 800 });
-        const extra = await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        );
-        expect(extra, `${path || "home"} at ${width}px`).toBe(0);
-      }
+      await expectNothingSticksOut(page);
     }
   });
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, type FormEvent } from "react";
 
 import { addToBag } from "@/lib/bag-actions";
 import type { Words } from "@/lib/dictionaries";
@@ -11,7 +11,12 @@ type Props = { slugs: string[]; language: Language; words: Words["bag"] };
 
 /** A real form, so it also works in the moment before the page's scripts have loaded. */
 function useAddToBag(slugs: string[]) {
-  return useActionState(() => addToBag(slugs), null);
+  const [result, action, pending] = useActionState(() => addToBag(slugs), null);
+  // While a slow server is still busy with the first tap, a second one is only impatience.
+  const onSubmit = (event: FormEvent) => {
+    if (pending) event.preventDefault();
+  };
+  return { result, pending, form: { action, onSubmit } };
 }
 
 export function AddToBag({
@@ -21,9 +26,9 @@ export function AddToBag({
   label,
   className,
 }: Props & { label: string; className: string }) {
-  const [result, add, pending] = useAddToBag(slugs);
+  const { result, pending, form } = useAddToBag(slugs);
   return (
-    <form action={add} className="add-to-bag">
+    <form {...form} className="add-to-bag">
       <button type="submit" className={`button ${className}`} aria-busy={pending}>
         {label}
       </button>
@@ -43,10 +48,10 @@ export function AddToBag({
 
 /** The small button on a product card. */
 export function QuickAdd({ slugs, words, name }: Omit<Props, "language"> & { name: string }) {
-  const [result, add, pending] = useAddToBag(slugs);
+  const { result, pending, form } = useAddToBag(slugs);
   const added = result && !result.problem;
   return (
-    <form action={add} className="quick-add">
+    <form {...form} className="quick-add">
       <button
         type="submit"
         aria-label={words.addNamed.replace("{name}", name)}

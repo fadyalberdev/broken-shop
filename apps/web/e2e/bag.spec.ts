@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { runSql } from "./database";
+import { expectNothingSticksOut } from "./sideways";
 
 const SHOP = "http://localhost:3011";
 
@@ -88,6 +89,14 @@ test("the bag is the same in Arabic", async ({ page }) => {
   await expect(total(page)).toHaveText("$12.60");
 });
 
+test("an impatient second tap does not add a second one", async ({ page }) => {
+  await page.goto(`${SHOP}/en/products/noon-200`);
+  await page.locator(".product .add-to-bag button").dblclick();
+  await expect(page.locator(".product .add-to-bag a")).toBeVisible();
+  await page.goto(`${SHOP}/en/bag`);
+  await expect(bagCount(page)).toHaveText("1");
+});
+
 test("the whole first roll kit goes in with one button", async ({ page }) => {
   await page.goto(`${SHOP}/en`);
   await page.getByRole("button", { name: "Add all three" }).click();
@@ -137,18 +146,8 @@ for (const language of ["en", "ar"]) {
     await page.locator("#coupon").fill("KADR10");
     await page.locator("#coupon").press("Enter");
     await expect(page.locator(".bag-total dl > div")).toHaveCount(3);
-    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
-      await page.setViewportSize({ width, height: 800 });
-      // The page hides what sticks out, so measure the boxes themselves and not the scroll width.
-      const outside = await page.locator(".bag-grid, .bag-grid *").evaluateAll(
-        (all) =>
-          all.filter((one) => {
-            const { left, right } = one.getBoundingClientRect();
-            return left < 0 || right > document.documentElement.clientWidth;
-          }).length,
-      );
-      expect(outside, `${width}px`).toBe(0);
-    }
+    await expect(bagCount(page)).toHaveText(/^\d\d$/);
+    await expectNothingSticksOut(page);
   });
 }
 

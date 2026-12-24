@@ -32,6 +32,7 @@ sequenceDiagram
 - A bag lives for 7 days. After that it no longer opens, and it is deleted the next time someone
   opens a new one. No separate cleaning program is needed.
 - At most 60 new sandboxes a minute, for everyone together. A flood cannot fill the free database.
+  The price of this simple rule: during a flood, a new visitor may have to wait a minute too.
 
 ## The tables
 
@@ -55,7 +56,7 @@ Two choices make it impossible, not only unlikely:
 1. A sandbox has **one place** for a coupon. Using the code again writes the same word in the same place.
 2. The total is **never stored**. It is worked out from the items each time somebody looks.
 
-A shop that stores the total, and takes 10% off *that* after every change, has the bug we will plant on
+A shop that stores the total, and takes 10% off _that_ after every change, has the bug we will plant on
 purpose in ticket 05.
 
 ## Money in whole cents
@@ -80,7 +81,7 @@ once and expects eight.
 
 On a small phone a long total pushed the yellow box off the screen. Our "nothing sticks out" test stayed
 green, because the page cuts off whatever sticks out, so there was nothing to scroll to. The test now
-measures the boxes themselves. A green test only proves what it really looks at.
+switches the cutting off before it measures. A green test only proves what it really looks at.
 
 ## Quiz ideas
 
