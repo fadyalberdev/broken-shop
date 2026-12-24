@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Alexandria } from "next/font/google";
+import { Lalezar, Readex_Pro } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -11,8 +11,13 @@ import { directionOf, LANGUAGES } from "@/lib/languages";
 
 import "../globals.css";
 
-// One family drawn for both scripts, so Latin words inside Arabic text do not look borrowed.
-const alexandria = Alexandria({ variable: "--font-alexandria", subsets: ["latin", "arabic"] });
+// Both families are drawn for both scripts, so Latin words inside Arabic text do not look borrowed.
+const lalezar = Lalezar({
+  variable: "--font-lalezar",
+  weight: "400",
+  subsets: ["latin", "arabic"],
+});
+const readex = Readex_Pro({ variable: "--font-readex", subsets: ["latin", "arabic"] });
 
 export function generateStaticParams() {
   return LANGUAGES.map((lang) => ({ lang }));
@@ -22,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const words = dictionaries[await currentLanguage()];
   return {
     title: { default: words.shopName, template: `%s | ${words.shopName}` },
-    description: words.intro,
+    description: words.description,
     robots: { index: false }, // private until launch (ticket 29)
   };
 }
@@ -30,30 +35,54 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const language = await currentLanguage();
   const words = dictionaries[language];
+  const home = `/${language}`;
   return (
-    <html lang={language} dir={directionOf(language)} className={alexandria.variable}>
-      <body className="mx-auto flex min-h-dvh max-w-[1440px] flex-col px-4 antialiased sm:px-8">
-        <a
-          href="#content"
-          className="sr-only rounded-lg bg-ink px-4 py-3 text-paper focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-20"
-        >
+    <html
+      lang={language}
+      dir={directionOf(language)}
+      className={`${lalezar.variable} ${readex.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col antialiased">
+        <a href="#content" className="skip-link">
           {words.skipToContent}
         </a>
-        <header className="flex items-center justify-between py-5">
-          <Link href={`/${language}`} className="rounded-sm">
+        <header className="site-header wrap">
+          <Link href={home}>
             <Wordmark name={words.shopName} />
           </Link>
+          <nav aria-label={words.menu}>
+            <Link href={`${home}/shop`}>{words.shop}</Link>
+            <Link href={`${home}#light`} className="wide-only">
+              {words.findYourLight}
+            </Link>
+            <Link href={`${home}#kit`} className="wide-only">
+              {words.firstRollKit}
+            </Link>
+          </nav>
           {/* No link until the page is known: an early click would lose the product. */}
-          <Suspense fallback={<span className="h-11" />}>
+          <Suspense>
             <LanguageSwitch language={language} />
           </Suspense>
         </header>
         <main id="content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <footer className="mt-24 border-t border-ink/10 py-8 text-sm text-ink-soft">
-          <p>{words.footer}</p>
-          <p className="mt-1">{words.photoCredit}</p>
+        <footer className="site-footer">
+          <div className="wrap">
+            <Wordmark name={words.shopName} large />
+            <p>{words.footer}</p>
+            <ul>
+              <li>
+                <Link href={`${home}/shop`}>{words.shop}</Link>
+              </li>
+              <li>
+                <Link href={`${home}#light`}>{words.findYourLight}</Link>
+              </li>
+              <li>
+                <Link href={`${home}#kit`}>{words.firstRollKit}</Link>
+              </li>
+            </ul>
+          </div>
         </footer>
       </body>
     </html>

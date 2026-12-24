@@ -14,12 +14,7 @@ export function LanguageSwitch({ language }: { language: Language }) {
   const other = OTHER[language];
   const path = usePathname().replace(/^\/[^/]+/, "");
   return (
-    <a
-      href={`/${other.code}${path}`}
-      hrefLang={other.code}
-      lang={other.code}
-      className="-me-3 flex h-11 items-center rounded-lg px-3 text-[15px] transition-colors hover:bg-ink/5"
-    >
+    <a href={`/${other.code}${path}`} hrefLang={other.code} lang={other.code}>
       {other.name}
     </a>
   );

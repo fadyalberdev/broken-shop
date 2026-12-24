@@ -1,164 +1,262 @@
 @import "tailwindcss";
+@import "../styles/home.css" layer(components);
+@import "../styles/shop.css" layer(components);
+@import "../styles/product.css" layer(components);
 
-/* A light table: cool, even and quiet, so all the colour comes from the photos. */
+/* Cairo sun tells the story, colour paper shows the products. */
 @theme {
-  --color-paper: #f1f3f3;
-  --color-paper-deep: #e2e6e6;
-  --color-ink: #15191a;
-  --color-ink-soft: #566062;
-  --color-pencil: #d3321d;
-}
-
-@theme inline {
-  --font-sans: var(--font-alexandria), sans-serif;
+  --color-stone: #f3ead9;
+  --color-ink: #0a1433;
+  --color-night: #0e1d4a;
+  --color-sun: #f3c240;
 }
 
 :root {
   color-scheme: light;
 }
 
-body {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-size: 1rem;
-  font-weight: 350;
-  line-height: 1.6;
-}
-
-:lang(ar) {
-  line-height: 1.75;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 4px;
-}
-
-.headline {
-  max-width: 16ch;
-  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.product-title {
-  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-/* Arabic letters join, so any spacing between them breaks words. The marks need more height. */
-.headline:lang(ar),
-.product-title:lang(ar) {
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-
-.button {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  border-radius: 0.5rem;
-  background: var(--color-ink);
-  padding-inline: 1.25rem;
-  color: var(--color-paper);
-  font-size: 0.9375rem;
-  cursor: pointer;
-  transition: background-color 150ms;
-}
-
-.button:hover {
-  background: #333a3c;
-}
-
-/* Four corner marks. Each gradient draws one arm of a corner. */
-.viewfinder::before {
-  --arm: linear-gradient(currentColor, currentColor);
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    var(--arm) 0 0 / 8px 1.5px,
-    var(--arm) 0 0 / 1.5px 8px,
-    var(--arm) 100% 0 / 8px 1.5px,
-    var(--arm) 100% 0 / 1.5px 8px,
-    var(--arm) 0 100% / 8px 1.5px,
-    var(--arm) 0 100% / 1.5px 8px,
-    var(--arm) 100% 100% / 8px 1.5px,
-    var(--arm) 100% 100% / 1.5px 8px;
-  background-repeat: no-repeat;
-}
-
-/* The product grid, laid out like a contact sheet with one frame enlarged. */
-.contact-sheet {
-  display: grid;
-  gap: 2.5rem 1.5rem;
-}
-
-.frame {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  border-radius: 2px;
-}
-
-.photo {
-  position: relative;
-  display: block;
-  aspect-ratio: 3 / 2;
-}
-
-.photo img {
-  border-radius: 2px;
-}
-
-.pencil-mark {
-  color: var(--color-pencil);
-  opacity: 0;
-  transition: opacity 150ms;
-}
-
-.frame:hover .pencil-mark,
-.frame:focus-visible .pencil-mark {
-  opacity: 1;
-}
-
-@media (min-width: 40rem) {
-  .contact-sheet {
-    grid-template-columns: repeat(2, 1fr);
+@layer base {
+  body {
+    background: var(--color-stone);
+    color: var(--color-ink);
+    font-family: var(--font-readex), sans-serif;
+    line-height: 1.6;
   }
 
-  .contact-sheet > :first-child,
-  .contact-sheet > :last-child:nth-child(even) {
-    grid-column: span 2;
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  bdi {
+    white-space: nowrap;
   }
 }
 
-@media (min-width: 64rem) {
-  .contact-sheet {
-    grid-template-columns: repeat(3, 1fr);
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 77.5rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  .contact-sheet > :first-child {
-    grid-row: span 2;
+  .section {
+    padding-block: 3.75rem;
   }
 
-  .contact-sheet > :last-child:nth-child(even) {
-    grid-column: auto;
+  .display {
+    font-family: var(--font-lalezar), sans-serif;
+    font-weight: 400;
+    line-height: 1.02;
+    text-wrap: balance;
   }
 
-  .contact-sheet > :first-child .photo {
+  /* Arabic letters carry marks above and below, so the lines need more room. */
+  .display:lang(ar) {
+    line-height: 1.22;
+  }
+
+  .heading {
+    font-size: clamp(2.6rem, 1.9rem + 3.2vw, 4.75rem);
+  }
+
+  .lead {
+    max-width: 46ch;
+    margin-top: 0.625rem;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding-inline: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    transition: translate 0.15s;
+  }
+
+  .button:active {
+    translate: 0 2px;
+  }
+
+  .button-sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  .button-ink {
+    background: var(--color-ink);
+    color: white;
+  }
+
+  .button-line {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+
+  /* Four corner marks. Each gradient draws one arm of a corner. */
+  .corners {
+    --arm: linear-gradient(currentColor, currentColor);
+    --long: 18px;
+    --thick: 3px;
+    background:
+      var(--arm) 0 0 / var(--long) var(--thick),
+      var(--arm) 0 0 / var(--thick) var(--long),
+      var(--arm) 100% 0 / var(--long) var(--thick),
+      var(--arm) 100% 0 / var(--thick) var(--long),
+      var(--arm) 0 100% / var(--long) var(--thick),
+      var(--arm) 0 100% / var(--thick) var(--long),
+      var(--arm) 100% 100% / var(--long) var(--thick),
+      var(--arm) 100% 100% / var(--thick) var(--long);
+    background-repeat: no-repeat;
+  }
+
+  .wordmark {
+    --long: 10px;
+    display: inline-block;
+    padding: 0.625rem 0.75rem 0.4rem;
+    font-size: 1.75rem;
+    line-height: 1 !important;
+  }
+
+  .wordmark-large {
+    --long: 26px;
+    --thick: 6px;
+    padding: 1.1rem 1.6rem 0.5rem;
+    font-size: clamp(5.25rem, 3rem + 9vw, 10.5rem);
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 1rem;
+    inset-inline-start: 1rem;
+    z-index: 20;
+    background: var(--color-ink);
+    padding: 0.75rem 1rem;
+    color: white;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .site-header {
+    display: flex;
+    min-height: 4.25rem;
+    align-items: center;
+    gap: 1.25rem;
+    font-weight: 500;
+  }
+
+  .site-header nav {
+    display: flex;
     flex: 1;
-    aspect-ratio: auto;
+    justify-content: flex-end;
+    gap: 1.875rem;
   }
-}
 
-.appear-late {
-  animation: appear 0s linear 3s both;
+  .site-header nav a,
+  .site-header > a {
+    display: flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-header a:hover:not(:has(.wordmark)),
+  .site-footer a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .wide-only {
+    display: none !important;
+  }
+
+  .site-footer {
+    background: var(--color-ink);
+    padding-block: 3.25rem 2.5rem;
+    color: white;
+  }
+
+  .site-footer p {
+    max-width: 46ch;
+    margin-top: 1.5rem;
+  }
+
+  .site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.6rem;
+    margin-top: 1.1rem;
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 500;
+  }
+
+  .notice {
+    min-height: 60vh;
+    padding-block: 4rem;
+  }
+
+  .notice .button {
+    margin-top: 2rem;
+  }
+
+  .appear-late {
+    animation: appear 0s linear 3s both;
+  }
+
+  @media (min-width: 900px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+
+    .section {
+      padding-block: 6.25rem;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+    }
+
+    .site-header {
+      min-height: 5.25rem;
+    }
+
+    .site-header nav {
+      justify-content: flex-start;
+      margin-inline-start: 1.5rem;
+    }
+
+    .wordmark:not(.wordmark-large) {
+      font-size: 2.1rem;
+    }
+
+    .wide-only {
+      display: flex !important;
+    }
+
+    .site-footer {
+      padding-block: 5.6rem 3.75rem;
+    }
+  }
 }
 
 @keyframes appear {
@@ -170,5 +268,16 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+
+  .hero-camera,
+  .blink {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
