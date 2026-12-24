@@ -16,6 +16,7 @@ Every product in this shop is invented, so its photo is too. No photo shows a re
 | `meridian-135.jpg` | same | 2026-12-24 |
 | `canvas-carry.jpg` | same | 2026-12-24 |
 | `stilt-tripod.jpg` | same | 2026-12-24 |
+| `cedar-45-large.jpg` | same, a sharper copy of `cedar-45.jpg` for the close-ups | 2026-12-24 |
 | `halcyon-35-top.jpg`, `halcyon-35-back.jpg` | same, with `halcyon-35.jpg` as the example | 2026-12-24 |
 | `scenes/hero-tall.jpg`, `scenes/hero-wide.jpg` | same, with `halcyon-35.jpg` as the example | 2026-12-24 |
 | `scenes/lane-dawn.jpg`, `lane-noon.jpg`, `lane-gold.jpg`, `lane-night.jpg` | same | 2026-12-24 |

@@ -50,31 +50,31 @@ const names = {
   film: both("Film", "الفيلم"),
   photos: both("Photos", "الصور"),
   lens: both("Lens", "العدسة"),
-  shutter: both("Shutter", "الغالق"),
-  focus: both("Focus", "التركيز"),
+  shutter: both("Shutter", "الشاتر"),
+  focus: both("Focus", "الفوكس"),
   battery: both("Battery", "البطارية"),
-  fits: both("Fits", "تناسب"),
+  fits: both("Fits", "تنفع مع"),
   opening: both("Opening", "الفتحة"),
   closest: both("Closest", "أقرب مسافة"),
-  bestFor: both("Best for", "الأنسب لـ"),
+  bestFor: both("Best for", "أحسن حاجة لـ"),
   speed: both("Speed", "الحساسية"),
-  look: both("Look", "الطابع"),
+  look: both("Look", "الشكل"),
   weight: both("Weight", "الوزن"),
   material: both("Material", "الخامة"),
 };
 
-const lensCap = both("Lens cap", "غطاء العدسة");
-const strap = both("Neck strap", "حزام للرقبة");
-const noBattery = both("None", "لا تحتاج");
+const lensCap = both("Lens cap", "غطا العدسة");
+const strap = both("Neck strap", "حزام رقبة");
+const noBattery = both("None", "مش محتاجة");
 const handShutter = both(
   "1/30 to 1/500, and as long as you hold it",
-  `من ${ltr("1/30")} إلى ${ltr("1/500")}، أو ما دمت ضاغطًا`,
+  `من ${ltr("1/30")} إلى ${ltr("1/500")}، أو طول ما انت دايس`,
 );
 const canIBuyIt = {
-  question: both("Can I really buy it?", "هل يمكنني الشراء فعلًا؟"),
+  question: both("Can I really buy it?", "ينفع أشتري بجد؟"),
   answer: both(
     "No. Kadr is an invented shop. Nothing is charged and nothing is sent.",
-    "لا. كادر متجر من وحي الخيال. لن يُخصم أي مبلغ ولن يُرسل شيء.",
+    "لأ. كادر محل خيالي. مش هنسحب منك فلوس ومش هنبعت حاجة.",
   ),
 };
 
@@ -85,25 +85,25 @@ const exposure = (en: string, ar: string): TryIt => ({
   title: both(en, ar),
   text: both(
     "Two controls decide every photo. Move them until the needle sits in the middle.",
-    "شيئان يحددان كل صورة. حرّكهما حتى يقف المؤشر في المنتصف.",
+    "حاجتين بيتحكموا في كل صورة. حرّكهم لحد ما المؤشر يقف في النص.",
   ),
 });
 
 const lensViews: View[] = [
   {
-    name: both("40mm", "40 مم"),
-    text: both("The whole lane, as you walk into it.", "الحارة كلها، كما تراها وأنت تدخلها."),
+    name: both("40mm", "40 مللي"),
+    text: both("The whole lane, as you walk into it.", "الحارة كلها، زي ما بتشوفها وانت داخل."),
   },
   {
-    name: both("50mm", "50 مم"),
-    text: both("About what your eye rests on.", "تقريبًا ما تستقر عليه عينك."),
+    name: both("50mm", "50 مللي"),
+    text: both("About what your eye rests on.", "تقريبًا اللي عينك بتركّز عليه."),
     zoom: 1.25,
   },
   {
-    name: both("135mm", "135 مم"),
+    name: both("135mm", "135 مللي"),
     text: both(
       "The far end of the lane, without taking a step.",
-      "آخر الحارة، من دون أن تخطو خطوة.",
+      "آخر الحارة، من غير ما تتحرك خطوة.",
     ),
     zoom: 3.375,
   },
@@ -113,10 +113,10 @@ export const cedarParts: Part[] = [
   {
     x: 31,
     y: 31,
-    name: both("Ground glass", "زجاج التركيز"),
+    name: both("Ground glass", "إزاز الفوكس"),
     text: both(
       "The picture appears here upside down, as big as the film. Many people focus it with a magnifier.",
-      "تظهر الصورة هنا مقلوبة وبحجم الفيلم نفسه. كثيرون يضبطون وضوحها بعدسة مكبّرة.",
+      "الصورة بتظهر هنا مقلوبة وبنفس حجم الفيلم. ناس كتير بتظبط الفوكس بعدسة مكبّرة.",
     ),
   },
   {
@@ -125,7 +125,7 @@ export const cedarParts: Part[] = [
     name: both("Bellows", "المنفاخ"),
     text: both(
       "Slide the front forward and near things become sharp. Slide it back for the horizon.",
-      "حرّك الواجهة للأمام فيتضح القريب، وأعدها للخلف فيتضح الأفق.",
+      "زُق الوش لقدام والقريب يوضح، ورجّعه لورا والبعيد يوضح.",
     ),
   },
   {
@@ -134,16 +134,16 @@ export const cedarParts: Part[] = [
     name: both("Lens", "العدسة"),
     text: both(
       "It has its own shutter. You cock it, wait for the moment, and press the cable.",
-      "لها غالق خاص بها. تجهّزه وتنتظر اللحظة ثم تضغط الكابل.",
+      "ليها شاتر لوحدها. تعمّره، تستنى اللحظة، وتدوس على الكابل.",
     ),
   },
   {
     x: 52,
     y: 84,
-    name: both("Wooden bed", "القاعدة الخشبية"),
+    name: both("Wooden bed", "القاعدة الخشب"),
     text: both(
       "The whole camera folds down into it and closes like a box.",
-      "تنطوي الكاميرا كلها داخلها وتُغلق مثل صندوق.",
+      "الكاميرا كلها بتتطبق جواها وتقفل زي العلبة.",
     ),
   },
 ];
@@ -151,98 +151,98 @@ export const cedarParts: Part[] = [
 export const productPages: Partial<Record<string, ProductPage>> = {
   "halcyon-35": {
     facts: [
-      both("Needs no battery, ever", "لا تحتاج إلى بطارية أبدًا"),
-      both("Fits in a coat pocket", "تدخل في جيب المعطف"),
-      both("Quiet enough for a library", "هادئة حتى في المكتبة"),
+      both("Needs no battery, ever", "مش محتاجة بطارية خالص"),
+      both("Fits in a coat pocket", "تدخل في جيب الجاكيت"),
+      both("Quiet enough for a library", "صوتها هادي حتى لو في مكتبة"),
     ],
     morePhotos: [
-      { photo: halcyonTop, alt: both("From above", "من الأعلى") },
-      { photo: halcyonBack, alt: both("With the back open", "والظهر مفتوح") },
-      { photo: window, alt: both("On a window sill", "على حافة النافذة"), low: true },
+      { photo: halcyonTop, alt: both("From above", "من فوق") },
+      { photo: halcyonBack, alt: both("With the back open", "والضهر مفتوح") },
+      { photo: window, alt: both("On a window sill", "على الشباك"), low: true },
     ],
-    tryIt: exposure("Try it before you hold it", "جرّبها قبل أن تمسكها"),
+    tryIt: exposure("Try it before you hold it", "جرّبها قبل ما تمسكها"),
     parts: {
-      title: { en: ["Five parts.", "No menus."], ar: ["خمسة أجزاء.", "بلا قوائم."] },
+      title: { en: ["Five parts.", "No menus."], ar: ["خمس حتت.", "ومن غير قوايم."] },
       photo: halcyonTop,
-      alt: both("Halcyon 35 seen from above", "هالسيون 35 من الأعلى"),
+      alt: both("Halcyon 35 seen from above", "هالسيون 35 من فوق"),
       list: [
         {
           x: 50,
           y: 41,
-          name: both("Focus ring", "حلقة التركيز"),
+          name: both("Focus ring", "حلقة الفوكس"),
           text: both(
             "Turn it until the two pictures in the viewfinder become one.",
-            "أدرها حتى تصبح الصورتان في محدد المنظر صورة واحدة.",
+            "لفّها لحد ما الصورتين اللي شايفهم في الكاميرا يبقوا صورة واحدة.",
           ),
         },
         {
           x: 63,
           y: 60,
-          name: both("Shutter speed", "سرعة الغالق"),
+          name: both("Shutter speed", "سرعة الشاتر"),
           text: both(
             "How long the film sees light: from 1/30 of a second to 1/500.",
-            `المدة التي يرى فيها الفيلم الضوء: من ${ltr("1/30")} إلى ${ltr("1/500")} من الثانية.`,
+            `الفيلم بيشوف النور قد إيه: من ${ltr("1/30")} إلى ${ltr("1/500")} من الثانية.`,
           ),
         },
         {
           x: 70.5,
           y: 54.5,
-          name: both("Shutter button", "زر الغالق"),
+          name: both("Shutter button", "زرار التصوير"),
           text: both(
             "Press slowly. You will hear one quiet click.",
-            "اضغط ببطء، وستسمع نقرة واحدة هادئة.",
+            "دوس بالراحة، وهتسمع تكّة واحدة هادية.",
           ),
         },
         {
           x: 75,
           y: 68.5,
-          name: both("Film advance", "ذراع تقديم الفيلم"),
+          name: both("Film advance", "دراع الفيلم"),
           text: both(
             "One push of the thumb brings the next frame.",
-            "دفعة واحدة بالإبهام تجهّز الصورة التالية.",
+            "زقّة واحدة بصباعك والصورة اللي بعدها جاهزة.",
           ),
         },
         {
           x: 24,
           y: 60,
-          name: both("Rewind", "إرجاع الفيلم"),
+          name: both("Rewind", "ترجيع الفيلم"),
           text: both(
             "After photo 36, wind the film back into its can here.",
-            "بعد الصورة 36، أعد لفّ الفيلم إلى علبته من هنا.",
+            "بعد الصورة 36، لِف الفيلم من هنا ورجّعه علبته.",
           ),
         },
       ],
     },
     steps: {
-      title: both("Loading a roll takes a minute", "تركيب الفيلم في دقيقة"),
+      title: both("Loading a roll takes a minute", "ركّب الفيلم في دقيقة"),
       photo: halcyonBack,
       alt: both(
         "Halcyon 35 with its back open and a roll of film beside it",
-        "هالسيون 35 وظهرها مفتوح وبجانبها فيلم",
+        "هالسيون 35 وضهرها مفتوح وجنبها فيلم",
       ),
       list: [
         both(
           "Open the back and drop the film in on the left.",
-          "افتح الظهر وضع الفيلم في الجهة اليسرى.",
+          "افتح الضهر وحط الفيلم على الشمال.",
         ),
         both(
           "Pull the end across and tuck it into the spool on the right.",
-          "اسحب طرف الفيلم وأدخله في البكرة اليمنى.",
+          "اسحب طرف الفيلم ودخّله في البكرة اللي على اليمين.",
         ),
         both(
           "Close the back, wind twice, and you are at photo one.",
-          "أغلق الظهر ولفّ مرتين، وها أنت عند الصورة الأولى.",
+          "اقفل الضهر ولِف مرتين، وكده انت على أول صورة.",
         ),
       ],
     },
     details: [
-      { name: names.film, value: both("Any 35mm roll", "أي فيلم 35 مم") },
+      { name: names.film, value: both("Any 35mm roll", "أي فيلم 35 مللي") },
       {
         name: names.lens,
-        value: both("40mm, f/2.8 to f/16", `40 مم، من ${ltr("f/2.8")} إلى ${ltr("f/16")}`),
+        value: both("40mm, f/2.8 to f/16", `40 مللي، من ${ltr("f/2.8")} إلى ${ltr("f/16")}`),
       },
       { name: names.shutter, value: handShutter },
-      { name: names.focus, value: both("By hand, from 80 cm", "يدوي، من 80 سم") },
+      { name: names.focus, value: both("By hand, from 80 cm", "بإيدك، من 80 سم") },
       { name: names.battery, value: noBattery },
     ],
     inTheBox: [
@@ -251,22 +251,22 @@ export const productPages: Partial<Record<string, ProductPage>> = {
       strap,
       both(
         "A small card with settings for sun, shade and night",
-        "بطاقة صغيرة بإعدادات الشمس والظل والليل",
+        "كارت صغير فيه ظبط الشمس والضل والليل",
       ),
     ],
     questions: [
       {
-        question: both("Which film fits?", "أي فيلم يناسبها؟"),
+        question: both("Which film fits?", "أركّب فيها فيلم إيه؟"),
         answer: both(
           "Any 35mm roll. If you shoot in daylight, start with Noon 200.",
-          "أي فيلم 35 مم. إن كنت تصوّر في النهار فابدأ بنون 200.",
+          "أي فيلم 35 مللي. لو هتصوّر بالنهار، ابدأ بنون 200.",
         ),
       },
       {
-        question: both("Does it measure the light for me?", "هل تقيس الضوء بدلًا مني؟"),
+        question: both("Does it measure the light for me?", "هي بتقيس النور لوحدها؟"),
         answer: both(
           "No. Use the card in the box, or the Lumen meter if you want to be exact.",
-          "لا. استخدم البطاقة الموجودة في العلبة، أو مقياس لومن إن أردت الدقة.",
+          "لأ. استخدم الكارت اللي في العلبة، أو مقياس لومن لو عايزها بالظبط.",
         ),
       },
       canIBuyIt,
@@ -275,36 +275,36 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "meridian-slr": {
     facts: [
-      both("What you see is what the film gets", "ما تراه هو ما يصل إلى الفيلم"),
-      both("Change the lens, keep the camera", "غيّر العدسة وأبقِ الكاميرا"),
-      both("Works without a battery", "تعمل بلا بطارية"),
+      both("What you see is what the film gets", "اللي شايفه هو اللي هيطلع"),
+      both("Change the lens, keep the camera", "غيّر العدسة والكاميرا هي هي"),
+      both("Works without a battery", "شغالة من غير بطارية"),
     ],
-    tryIt: exposure("Set it for this lane", "اضبطها لهذه الحارة"),
+    tryIt: exposure("Set it for this lane", "اظبطها على الحارة دي"),
     details: [
-      { name: names.film, value: both("Any 35mm roll", "أي فيلم 35 مم") },
+      { name: names.film, value: both("Any 35mm roll", "أي فيلم 35 مللي") },
       { name: names.lens, value: both("Every Meridian lens", "كل عدسات ميريديان") },
       { name: names.shutter, value: handShutter },
-      { name: names.focus, value: both("By hand, through the lens", "يدوي، من خلال العدسة") },
+      { name: names.focus, value: both("By hand, through the lens", "بإيدك، وانت باصص من العدسة") },
       { name: names.battery, value: noBattery },
     ],
     inTheBox: [
       both("Meridian SLR body", "جسم كاميرا ميريديان"),
-      both("Body cap", "غطاء الجسم"),
+      both("Body cap", "غطا الجسم"),
       strap,
     ],
     questions: [
       {
-        question: both("Does it come with a lens?", "هل تأتي مع عدسة؟"),
+        question: both("Does it come with a lens?", "بتيجي بعدسة؟"),
         answer: both(
           "No. Start with the Meridian 50mm. It is small, bright and not expensive.",
-          "لا. ابدأ بعدسة ميريديان 50 مم، فهي صغيرة ومضيئة وسعرها معقول.",
+          "لأ. ابدأ بعدسة ميريديان 50 مللي. صغيرة، وبتدخّل نور كتير، وسعرها معقول.",
         ),
       },
       {
-        question: both("Why does the view go dark when I press?", "لماذا يظلم المنظر عندما أضغط؟"),
+        question: both("Why does the view go dark when I press?", "ليه الدنيا بتضلّم لما بدوس؟"),
         answer: both(
           "A mirror inside lifts out of the way so the light can reach the film. It comes straight back.",
-          "ترتفع مرآة في الداخل ليصل الضوء إلى الفيلم، ثم تعود فورًا.",
+          "فيه مراية جوه بتترفع عشان النور يوصل للفيلم، وبترجع على طول.",
         ),
       },
       canIBuyIt,
@@ -314,24 +314,24 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   "noon-200": {
     facts: [
       both("36 photos on every roll", "36 صورة في كل فيلم"),
-      both("Made for sun", "مصنوع للشمس"),
-      both("Fits any 35mm camera", "يناسب أي كاميرا 35 مم"),
+      both("Made for sun", "معمول للشمس"),
+      both("Fits any 35mm camera", "يركب في أي كاميرا 35 مللي"),
     ],
     tryIt: {
       kind: "views",
-      title: both("Three photos on Noon 200", "ثلاث صور على نون 200"),
+      title: both("Three photos on Noon 200", "تلات صور على نون 200"),
       text: both(
         "Reds and yellows come out a little warmer than life.",
-        "يخرج الأحمر والأصفر أدفأ قليلًا من الواقع.",
+        "الأحمر والأصفر بيطلعوا أدفى شوية من الحقيقة.",
       ),
       photo: oranges,
-      alt: both("Oranges on a wooden cart", "برتقال على عربة خشبية"),
+      alt: both("Oranges on a wooden cart", "برتقان على عربية خشب"),
       views: [
         {
-          name: both("Noon", "الظهر"),
+          name: both("Noon", "الضهر"),
           text: both(
             "Hard sun is what this film likes best.",
-            "الشمس القوية هي أكثر ما يحبه هذا الفيلم.",
+            "الشمس الجامدة هي أكتر حاجة الفيلم ده بيحبها.",
           ),
           photo: oranges,
         },
@@ -339,43 +339,40 @@ export const productPages: Partial<Record<string, ProductPage>> = {
           name: both("Late sun", "آخر النهار"),
           text: both(
             "Low light turns wood and stone to gold.",
-            "الضوء المنخفض يحوّل الخشب والحجر إلى ذهب.",
+            "الشمس وهي نازلة بتخلّي الخشب والحجر دهب.",
           ),
           photo: tea,
         },
         {
-          name: both("Sunset", "الغروب"),
-          text: both(
-            "It still works, but open the lens wider.",
-            "ما زال يعمل، لكن وسّع فتحة العدسة.",
-          ),
+          name: both("Sunset", "المغرب"),
+          text: both("It still works, but open the lens wider.", "لسه ينفع، بس وسّع فتحة العدسة."),
           photo: gold,
         },
       ],
     },
     details: [
-      { name: names.speed, value: both("200, for daylight", "200، لضوء النهار") },
-      { name: names.look, value: both("Warm colour, fine grain", "ألوان دافئة وحبيبات ناعمة") },
+      { name: names.speed, value: both("200, for daylight", "200، لنور النهار") },
+      { name: names.look, value: both("Warm colour, fine grain", "ألوان دافية وحبيبات ناعمة") },
       { name: names.photos, value: both("36 on a roll", "36 صورة في الفيلم") },
-      { name: names.fits, value: both("Any 35mm camera", "أي كاميرا 35 مم") },
+      { name: names.fits, value: both("Any 35mm camera", "أي كاميرا 35 مللي") },
     ],
     inTheBox: [
       both("One roll of film", "فيلم واحد"),
-      both("A small can to keep it in", "علبة صغيرة لحفظه"),
+      both("A small can to keep it in", "علبة صغيرة تشيله فيها"),
     ],
     questions: [
       {
-        question: both("Can I use it indoors?", "هل أستخدمه في الداخل؟"),
+        question: both("Can I use it indoors?", "ينفع جوه البيت؟"),
         answer: both(
           "Near a window, yes. At night, take Midnight 800.",
-          "بجانب نافذة، نعم. أما في الليل فخذ ميدنايت 800.",
+          "جنب الشباك، آه. بالليل خد ميدنايت 800.",
         ),
       },
       {
-        question: both("How do I keep it?", "كيف أحفظه؟"),
+        question: both("How do I keep it?", "أشيله فين؟"),
         answer: both(
           "Somewhere cool and dry. Never on the seat of a parked car.",
-          "في مكان بارد وجاف، ولا تتركه أبدًا في سيارة تحت الشمس.",
+          "في مكان بارد وناشف. وأوعى تسيبه في عربية راكنة في الشمس.",
         ),
       },
       canIBuyIt,
@@ -384,18 +381,18 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "cedar-45": {
     facts: [
-      both("Every sheet is a decision", "كل لوح قرار"),
-      both("Folds flat, like a box", "تُطوى مثل صندوق"),
-      both("Sharp enough for a whole wall", "واضحة بما يكفي لحائط كامل"),
+      both("Every sheet is a decision", "كل لوح بقرار"),
+      both("Folds flat, like a box", "بتتطبق زي العلبة"),
+      both("Sharp enough for a whole wall", "واضحة كفاية تملا حيطة"),
     ],
-    tryIt: exposure("You get one sheet. Set it well.", "معك لوح واحد. اضبطه جيدًا."),
+    tryIt: exposure("You get one sheet. Set it well.", "معاك لوح واحد. اظبطه صح."),
     parts: {
       title: {
         en: ["Four parts.", "All of them wood or brass."],
-        ar: ["أربعة أجزاء.", "من خشب ونحاس."],
+        ar: ["أربع حتت.", "كلها خشب ونحاس."],
       },
       photo: cedar,
-      alt: both("Cedar wooden field camera with red bellows", "كاميرا سيدار الخشبية بمنفاخ أحمر"),
+      alt: both("Cedar wooden field camera with red bellows", "كاميرا سيدار الخشب بمنفاخ أحمر"),
       list: cedarParts,
     },
     details: [
@@ -404,26 +401,26 @@ export const productPages: Partial<Record<string, ProductPage>> = {
         value: both("4×5 inch sheets", `ألواح ${ltr("4×5")} بوصة`),
       },
       { name: names.photos, value: both("One at a time", "صورة واحدة في كل مرة") },
-      { name: names.focus, value: both("On the ground glass", "على زجاج التركيز") },
-      { name: names.material, value: both("Cedar wood and brass", "خشب الأرز والنحاس") },
+      { name: names.focus, value: both("On the ground glass", "على إزاز الفوكس") },
+      { name: names.material, value: both("Cedar wood and brass", "خشب أرز ونحاس") },
       { name: names.battery, value: noBattery },
     ],
     inTheBox: [
-      both("Cedar camera with its lens", "كاميرا سيدار مع عدستها"),
-      both("Two film holders", "حاملان للأفلام"),
-      both("Shutter cable", "كابل الغالق"),
-      both("A dark cloth to focus under", "قطعة قماش داكنة لضبط الوضوح تحتها"),
+      both("Cedar camera with its lens", "كاميرا سيدار بعدستها"),
+      both("Two film holders", "اتنين حامل للأفلام"),
+      both("Shutter cable", "كابل الشاتر"),
+      both("A dark cloth to focus under", "قماشة سودا تظبط الفوكس تحتها"),
     ],
     questions: [
       {
-        question: both("Can I hold it in my hands?", "هل أستطيع حملها بيدي؟"),
-        answer: both("No. It needs a tripod every time.", "لا. تحتاج إلى حامل في كل مرة."),
+        question: both("Can I hold it in my hands?", "ينفع أصوّر بيها وهي في إيدي؟"),
+        answer: both("No. It needs a tripod every time.", "لأ. لازم ترايبود كل مرة."),
       },
       {
-        question: both("Is it a good first camera?", "هل تصلح كأول كاميرا؟"),
+        question: both("Is it a good first camera?", "تنفع أول كاميرا؟"),
         answer: both(
           "Better as a second one. Learn with the Halcyon 35, then come back.",
-          "الأفضل أن تكون الثانية. تعلّم على هالسيون 35 ثم عد إليها.",
+          "أحسن تبقى التانية. اتعلّم على هالسيون 35 وبعدين ارجعلها.",
         ),
       },
       canIBuyIt,
@@ -432,38 +429,38 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "meridian-50": {
     facts: [
-      both("The one to start with", "الأنسب للبداية"),
-      both("Opens to f/1.8 for dark rooms", `تفتح حتى ${ltr("f/1.8")} للغرف المعتمة`),
-      both("Small enough to forget", "صغيرة حتى تنسى أنها معك"),
+      both("The one to start with", "أحسن بداية"),
+      both("Opens to f/1.8 for dark rooms", `بتفتح لحد ${ltr("f/1.8")} للأماكن الضلمة`),
+      both("Small enough to forget", "صغيرة لدرجة إنك تنسى إنها معاك"),
     ],
     tryIt: {
       kind: "views",
-      title: both("Same spot, three lenses", "من المكان نفسه، بثلاث عدسات"),
-      text: both("Nobody moved. Only the lens changed.", "لم يتحرك أحد. العدسة فقط هي التي تغيّرت."),
+      title: both("Same spot, three lenses", "نفس المكان، بتلات عدسات"),
+      text: both("Nobody moved. Only the lens changed.", "محدش اتحرك. العدسة بس اللي اتغيرت."),
       photo: noon,
       alt: lane,
       views: lensViews,
     },
     details: [
-      { name: names.fits, value: both("Meridian SLR", "ميريديان العاكسة") },
+      { name: names.fits, value: both("Meridian SLR", "ميريديان إس إل آر") },
       {
         name: names.opening,
         value: both("f/1.8 to f/16", `من ${ltr("f/1.8")} إلى ${ltr("f/16")}`),
       },
       { name: names.closest, value: both("45 cm", "45 سم") },
-      { name: names.bestFor, value: both("Everyday, evenings", "كل يوم، والمساء") },
+      { name: names.bestFor, value: both("Everyday, evenings", "كل يوم، وبالليل") },
     ],
     inTheBox: [
-      both("Meridian 50mm lens", "عدسة ميريديان 50 مم"),
+      both("Meridian 50mm lens", "عدسة ميريديان 50 مللي"),
       lensCap,
-      both("Rear cap", "غطاء خلفي"),
+      both("Rear cap", "غطا لورا"),
     ],
     questions: [
       {
-        question: both("What does f/1.8 mean?", `ماذا يعني ${ltr("f/1.8")}؟`),
+        question: both("What does f/1.8 mean?", `يعني إيه ${ltr("f/1.8")}؟`),
         answer: both(
           "How wide the lens opens. A small number lets in more light and makes the background soft.",
-          "مدى اتساع فتحة العدسة. الرقم الأصغر يُدخل ضوءًا أكثر ويجعل الخلفية ناعمة.",
+          "العدسة بتفتح قد إيه. كل ما الرقم يصغر، النور يزيد والخلفية تنعم.",
         ),
       },
       canIBuyIt,
@@ -472,11 +469,11 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "boxwood-66": {
     facts: [
-      both("Square photos, no turning", "صور مربعة بلا تدوير"),
-      both("Hold it at your waist", "احملها عند خصرك"),
-      both("12 photos, so you choose well", "12 صورة، فتختار جيدًا"),
+      both("Square photos, no turning", "صور مربعة، من غير ما تلفّها"),
+      both("Hold it at your waist", "امسكها عند وسطك"),
+      both("12 photos, so you choose well", "12 صورة، فبتختار صح"),
     ],
-    tryIt: exposure("Look down, then set it", "انظر إلى الأسفل ثم اضبطها"),
+    tryIt: exposure("Look down, then set it", "بص لتحت وبعدين اظبطها"),
     details: [
       { name: names.film, value: both("120 roll film", "فيلم مقاس 120") },
       {
@@ -484,28 +481,28 @@ export const productPages: Partial<Record<string, ProductPage>> = {
         value: both("12, each 6×6 cm", `12 صورة، مقاس ${ltr("6×6")} سم`),
       },
       { name: names.shutter, value: handShutter },
-      { name: names.focus, value: both("On a screen, from above", "على شاشة، من الأعلى") },
+      { name: names.focus, value: both("On a screen, from above", "على شاشة، من فوق") },
       { name: names.battery, value: noBattery },
     ],
     inTheBox: [
-      both("Boxwood camera with its lens", "كاميرا بوكسوود مع عدستها"),
+      both("Boxwood camera with its lens", "كاميرا بوكسوود بعدستها"),
       lensCap,
-      both("One empty spool", "بكرة فارغة"),
+      both("One empty spool", "بكرة فاضية"),
       strap,
     ],
     questions: [
       {
-        question: both("Does Noon 200 fit?", "هل يناسبها نون 200؟"),
+        question: both("Does Noon 200 fit?", "نون 200 يركب فيها؟"),
         answer: both(
           "No. Noon 200 is 35mm film, and this camera takes the bigger 120 rolls.",
-          "لا. نون 200 فيلم 35 مم، وهذه الكاميرا تستخدم أفلام 120 الأكبر.",
+          "لأ. نون 200 فيلم 35 مللي، والكاميرا دي بتاخد أفلام 120 الأكبر.",
         ),
       },
       {
-        question: both("Why is the picture reversed?", "لماذا تظهر الصورة معكوسة؟"),
+        question: both("Why is the picture reversed?", "ليه الصورة باينة معكوسة؟"),
         answer: both(
           "You see it in a mirror, so left and right swap. The photo itself comes out normal.",
-          "لأنك تراها في مرآة، فيتبدّل اليمين واليسار. أما الصورة نفسها فتخرج طبيعية.",
+          "عشان بتشوفها في مراية، فاليمين بيبقى شمال. الصورة نفسها بتطلع عادي.",
         ),
       },
       canIBuyIt,
@@ -514,28 +511,28 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "lumen-meter": {
     facts: [
-      both("Runs on light alone", "يعمل بالضوء وحده"),
+      both("Runs on light alone", "شغال بالنور بس"),
       both("One needle, one answer", "مؤشر واحد وإجابة واحدة"),
-      both("Works with any camera", "يعمل مع أي كاميرا"),
+      both("Works with any camera", "بيمشي مع أي كاميرا"),
     ],
-    tryIt: exposure("This is what the needle tells you", "هذا ما يقوله لك المؤشر"),
+    tryIt: exposure("This is what the needle tells you", "ده اللي المؤشر بيقولهولك"),
     details: [
-      { name: names.battery, value: both("None", "لا يحتاج") },
+      { name: names.battery, value: both("None", "مش محتاج") },
       { name: names.speed, value: both("For film from 25 to 1600", "للأفلام من 25 إلى 1600") },
-      { name: names.bestFor, value: both("Sun, shade, rooms", "الشمس والظل والغرف") },
-      { name: names.weight, value: both("As much as an egg", "وزن بيضة") },
+      { name: names.bestFor, value: both("Sun, shade, rooms", "الشمس والضل وجوه البيت") },
+      { name: names.weight, value: both("As much as an egg", "قد بيضة") },
     ],
     inTheBox: [
       both("Lumen meter", "مقياس لومن"),
-      both("Cord for your neck", "حبل للرقبة"),
-      both("Soft pouch", "كيس ناعم"),
+      both("Cord for your neck", "حبل رقبة"),
+      both("Soft pouch", "كيس قماش ناعم"),
     ],
     questions: [
       {
-        question: both("Where do I hold it?", "أين أضعه؟"),
+        question: both("Where do I hold it?", "أحطه فين؟"),
         answer: both(
           "Next to your subject, with the white dome facing the camera.",
-          "بجانب ما تصوّره، والقبة البيضاء باتجاه الكاميرا.",
+          "جنب اللي بتصوّره، والقبة البيضا باصّة للكاميرا.",
         ),
       },
       canIBuyIt,
@@ -544,52 +541,52 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "postcard-instant": {
     facts: [
-      both("One button", "زر واحد"),
-      both("The print is yours in minutes", "الصورة في يدك خلال دقائق"),
-      both("Flash inside", "الفلاش مدمج"),
+      both("One button", "زرار واحد"),
+      both("The print is yours in minutes", "الصورة في إيدك في دقايق"),
+      both("Flash inside", "الفلاش جواها"),
     ],
     tryIt: {
       kind: "views",
-      title: both("Watch it appear", "شاهد الصورة وهي تظهر"),
+      title: both("Watch it appear", "اتفرّج على الصورة وهي بتظهر"),
       text: both(
         "The print comes out almost white. Then you wait.",
-        "تخرج الصورة شبه بيضاء، ثم تنتظر.",
+        "الصورة بتطلع بيضا تقريبًا، وانت تستنى.",
       ),
       photo: tea,
-      alt: both("Tea with mint on a blue table", "شاي بالنعناع على طاولة زرقاء"),
+      alt: both("Tea with mint on a blue table", "شاي بالنعناع على ترابيزة زرقا"),
       views: [
         {
-          name: both("Now", "الآن"),
-          text: both("Keep it out of the sun.", "أبعدها عن الشمس."),
+          name: both("Now", "دلوقتي"),
+          text: both("Keep it out of the sun.", "ابعدها عن الشمس."),
           look: "undeveloped",
         },
         {
           name: both("1 minute", "بعد دقيقة"),
-          text: both("Shapes first, colour later.", "الأشكال أولًا، ثم الألوان."),
+          text: both("Shapes first, colour later.", "الأشكال الأول، وبعدين الألوان."),
           look: "halfDeveloped",
         },
         {
-          name: both("5 minutes", "بعد 5 دقائق"),
+          name: both("5 minutes", "بعد 5 دقايق"),
           text: both(
             "Done. Write the date on the white edge.",
-            "انتهت. اكتب التاريخ على الحافة البيضاء.",
+            "خلصت. اكتب التاريخ على الحرف الأبيض.",
           ),
         },
       ],
     },
     details: [
-      { name: names.film, value: both("Instant packs of 8", "علب فورية من 8 صور") },
-      { name: names.focus, value: both("Sharp from 1 metre", "واضحة من متر واحد") },
-      { name: names.shutter, value: both("Automatic", "تلقائي") },
-      { name: names.battery, value: both("Inside the film pack", "داخل علبة الفيلم") },
+      { name: names.film, value: both("Instant packs of 8", "علب فورية، 8 صور في العلبة") },
+      { name: names.focus, value: both("Sharp from 1 metre", "واضح من أول متر") },
+      { name: names.shutter, value: both("Automatic", "أوتوماتيك") },
+      { name: names.battery, value: both("Inside the film pack", "جوه علبة الفيلم") },
     ],
-    inTheBox: [both("Postcard camera", "كاميرا بوستكارد"), both("Wrist strap", "حزام للمعصم")],
+    inTheBox: [both("Postcard camera", "كاميرا بوستكارد"), both("Wrist strap", "حزام إيد")],
     questions: [
       {
-        question: both("Should I shake the print?", "هل أهزّ الصورة؟"),
+        question: both("Should I shake the print?", "أهزّ الصورة؟"),
         answer: both(
           "Please don't. Lay it face down and leave it alone.",
-          "لا داعي. ضعها على وجهها واتركها.",
+          "بلاش. حطها على وشها وسيبها.",
         ),
       },
       canIBuyIt,
@@ -598,39 +595,39 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "meridian-135": {
     facts: [
-      both("Brings the far end closer", "تقرّب البعيد"),
-      both("Makes backgrounds melt", "تجعل الخلفية تذوب"),
-      both("Good for faces", "جميلة مع الوجوه"),
+      both("Brings the far end closer", "بتقرّب البعيد"),
+      both("Makes backgrounds melt", "بتدوّب الخلفية"),
+      both("Good for faces", "حلوة في البورتريه"),
     ],
     tryIt: {
       kind: "views",
-      title: both("Same spot, three lenses", "من المكان نفسه، بثلاث عدسات"),
-      text: both("Nobody moved. Only the lens changed.", "لم يتحرك أحد. العدسة فقط هي التي تغيّرت."),
+      title: both("Same spot, three lenses", "نفس المكان، بتلات عدسات"),
+      text: both("Nobody moved. Only the lens changed.", "محدش اتحرك. العدسة بس اللي اتغيرت."),
       photo: noon,
       alt: lane,
       views: lensViews,
     },
     details: [
-      { name: names.fits, value: both("Meridian SLR", "ميريديان العاكسة") },
+      { name: names.fits, value: both("Meridian SLR", "ميريديان إس إل آر") },
       {
         name: names.opening,
         value: both("f/2.8 to f/16", `من ${ltr("f/2.8")} إلى ${ltr("f/16")}`),
       },
-      { name: names.closest, value: both("1.5 metres", "متر ونصف") },
-      { name: names.bestFor, value: both("Faces, streets, stages", "الوجوه والشوارع والمسارح") },
+      { name: names.closest, value: both("1.5 metres", "متر ونص") },
+      { name: names.bestFor, value: both("Faces, streets, stages", "الوشوش والشوارع والمسارح") },
     ],
     inTheBox: [
-      both("Meridian 135mm lens", "عدسة ميريديان 135 مم"),
+      both("Meridian 135mm lens", "عدسة ميريديان 135 مللي"),
       lensCap,
-      both("Rear cap", "غطاء خلفي"),
-      both("Hood that slides out", "واقي شمس منزلق"),
+      both("Rear cap", "غطا لورا"),
+      both("Hood that slides out", "واقي شمس بيتسحب"),
     ],
     questions: [
       {
-        question: both("Do I need a tripod?", "هل أحتاج إلى حامل؟"),
+        question: both("Do I need a tripod?", "محتاج ترايبود؟"),
         answer: both(
           "In sun, no. In low light, yes: a long lens also makes your shaking bigger.",
-          "في الشمس لا. وفي الضوء الخافت نعم، لأن العدسة الطويلة تكبّر اهتزاز يدك أيضًا.",
+          "في الشمس لأ. في النور القليل آه، عشان العدسة الطويلة بتكبّر هزّة إيدك كمان.",
         ),
       },
       canIBuyIt,
@@ -639,16 +636,16 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "canvas-carry": {
     facts: [
-      both("Keeps light rain out", "تصدّ المطر الخفيف"),
-      both("Opens with one hand", "تُفتح بيد واحدة"),
-      both("Looks like a bag, not a camera bag", "تبدو حقيبة عادية لا حقيبة كاميرا"),
+      both("Keeps light rain out", "بتستحمل المطر الخفيف"),
+      both("Opens with one hand", "بتتفتح بإيد واحدة"),
+      both("Looks like a bag, not a camera bag", "شكلها شنطة عادية، مش شنطة كاميرا"),
     ],
     tryIt: {
       kind: "views",
-      title: both("Pack for the light", "احزمها حسب الضوء"),
+      title: both("Pack for the light", "جهّزها على حسب النور"),
       text: both(
         "Same bag, three walks. Here is what we would put inside.",
-        "الحقيبة نفسها وثلاث جولات. هذا ما نضعه فيها.",
+        "نفس الشنطة وتلات مشاوير. ده اللي كنا هنحطه فيها.",
       ),
       photo: dawn,
       alt: lane,
@@ -657,23 +654,23 @@ export const productPages: Partial<Record<string, ProductPage>> = {
           name: both("Dawn", "الفجر"),
           text: both(
             "Halcyon 35, Noon 200, and the tripod under your arm.",
-            "هالسيون 35 ونون 200، والحامل تحت ذراعك.",
+            "هالسيون 35 ونون 200، والترايبود تحت دراعك.",
           ),
           photo: dawn,
         },
         {
-          name: both("Noon", "الظهر"),
+          name: both("Noon", "الضهر"),
           text: both(
             "Meridian SLR, the 50mm, two rolls of Noon 200 and water.",
-            "ميريديان العاكسة وعدسة 50 مم وفيلمان نون 200 وماء.",
+            "ميريديان إس إل آر وعدسة 50 مللي وفيلمين نون 200 وإزازة مية.",
           ),
           photo: noon,
         },
         {
-          name: both("Night", "الليل"),
+          name: both("Night", "بالليل"),
           text: both(
             "Meridian SLR, the 50mm and a roll of Midnight 800. Nothing else.",
-            "ميريديان العاكسة وعدسة 50 مم وفيلم ميدنايت 800. لا شيء غير ذلك.",
+            "ميريديان إس إل آر وعدسة 50 مللي وفيلم ميدنايت 800. وبس.",
           ),
           photo: night,
         },
@@ -682,22 +679,22 @@ export const productPages: Partial<Record<string, ProductPage>> = {
     details: [
       {
         name: names.fits,
-        value: both("One camera, two lenses, film", "كاميرا وعدستان وأفلام"),
+        value: both("One camera, two lenses, film", "كاميرا وعدستين وأفلام"),
       },
       { name: names.material, value: both("Waxed canvas, leather", "قماش مشمّع وجلد") },
-      { name: names.weight, value: both("700 grams, empty", "700 غرام وهي فارغة") },
+      { name: names.weight, value: both("700 grams, empty", "700 جرام وهي فاضية") },
     ],
     inTheBox: [
-      both("Canvas Carry bag", "حقيبة كانفاس كاري"),
-      both("Shoulder strap", "حزام للكتف"),
-      both("Two soft dividers", "فاصلان ناعمان"),
+      both("Canvas Carry bag", "شنطة كانفاس كاري"),
+      both("Shoulder strap", "حزام كتف"),
+      both("Two soft dividers", "فاصلين طريين"),
     ],
     questions: [
       {
-        question: both("Can I wash it?", "هل يمكن غسلها؟"),
+        question: both("Can I wash it?", "ينفع أغسلها؟"),
         answer: both(
           "Wipe it with a damp cloth. A washing machine takes the wax off.",
-          "امسحها بقطعة قماش رطبة. الغسالة تزيل الشمع.",
+          "امسحها بقماشة مبلولة شوية. الغسالة بتشيل الشمع.",
         ),
       },
       canIBuyIt,
@@ -706,58 +703,58 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "midnight-800": {
     facts: [
-      both("Sees by one lamp", "يرى بضوء مصباح واحد"),
-      both("Grain you can feel", "حبيبات تكاد تلمسها"),
+      both("Sees by one lamp", "بيشوف بلمبة واحدة"),
+      both("Grain you can feel", "حبيبات تحس إنك هتلمسها"),
       both("36 photos on every roll", "36 صورة في كل فيلم"),
     ],
     tryIt: {
       kind: "views",
-      title: both("The street, without colour", "الشارع بلا ألوان"),
+      title: both("The street, without colour", "الشارع من غير ألوان"),
       text: both(
         "Take the colour away and the light does all the talking.",
-        "اترك الألوان، فيتكلم الضوء وحده.",
+        "شيل الألوان، والنور يتكلم لوحده.",
       ),
       photo: night,
-      alt: both("A street in old Cairo at night", "شارع في القاهرة القديمة ليلًا"),
+      alt: both("A street in old Cairo at night", "شارع في القاهرة القديمة بالليل"),
       views: [
         {
           name: both("Your eyes", "عينك"),
-          text: both("Blue door, amber lamp.", "باب أزرق ومصباح كهرماني."),
+          text: both("Blue door, amber lamp.", "باب أزرق ولمبة صفرا."),
         },
         {
           name: both("The film", "الفيلم"),
-          text: both("Only light and shadow are left.", "لا يبقى إلا الضوء والظل."),
+          text: both("Only light and shadow are left.", "مفيش غير النور والضل."),
           look: "blackAndWhite",
         },
         {
           name: both("After rain", "بعد المطر"),
           text: both(
             "Wet stone doubles every lamp. Look for the cat.",
-            "الحجر المبلل يضاعف كل مصباح. ابحث عن القطة.",
+            "الحجر المبلول بيخلّي اللمبة اتنين. دوّر على القطة.",
           ),
           photo: street,
         },
       ],
     },
     details: [
-      { name: names.speed, value: both("800, for low light", "800، للضوء الخافت") },
+      { name: names.speed, value: both("800, for low light", "800، للنور القليل") },
       {
         name: names.look,
         value: both("Black and white, strong grain", "أبيض وأسود بحبيبات قوية"),
       },
       { name: names.photos, value: both("36 on a roll", "36 صورة في الفيلم") },
-      { name: names.fits, value: both("Any 35mm camera", "أي كاميرا 35 مم") },
+      { name: names.fits, value: both("Any 35mm camera", "أي كاميرا 35 مللي") },
     ],
     inTheBox: [
       both("One roll of film", "فيلم واحد"),
-      both("A small can to keep it in", "علبة صغيرة لحفظه"),
+      both("A small can to keep it in", "علبة صغيرة تشيله فيها"),
     ],
     questions: [
       {
-        question: both("Can I use it in the sun?", "هل أستخدمه في الشمس؟"),
+        question: both("Can I use it in the sun?", "ينفع في الشمس؟"),
         answer: both(
           "You can, but close the lens all the way. Noon 200 is happier there.",
-          "يمكنك ذلك، لكن أغلق العدسة إلى أقصى حد. نون 200 أنسب هناك.",
+          "ينفع، بس ضيّق العدسة على الآخر. نون 200 هيبقى مرتاح أكتر هناك.",
         ),
       },
       canIBuyIt,
@@ -766,34 +763,34 @@ export const productPages: Partial<Record<string, ProductPage>> = {
   },
   "stilt-tripod": {
     facts: [
-      both("As long as your forearm when folded", "بطول ساعدك عند طيّه"),
-      both("Up to your chest when open", "يصل إلى صدرك عند فتحه"),
-      both("Turns in every direction", "يدور في كل اتجاه"),
+      both("As long as your forearm when folded", "قد دراعك وهو مقفول"),
+      both("Up to your chest when open", "يوصل لصدرك وهو مفتوح"),
+      both("Turns in every direction", "بيلف في كل اتجاه"),
     ],
     tryIt: {
       kind: "views",
       title: both("A quarter of a second", "ربع ثانية"),
       text: both(
         "At dawn the shutter stays open that long. Your hands cannot.",
-        "عند الفجر يبقى الغالق مفتوحًا كل هذه المدة، ويدك لا تثبت.",
+        "في الفجر الشاتر بيفضل مفتوح كل ده، وإيدك مش هتثبت.",
       ),
       photo: dawn,
       alt: lane,
       views: [
         {
-          name: both("In your hands", "في يدك"),
-          text: both("Even your heartbeat shows.", "حتى نبضك يظهر في الصورة."),
+          name: both("In your hands", "في إيدك"),
+          text: both("Even your heartbeat shows.", "حتى دقة قلبك هتبان."),
           look: "shaken",
         },
         {
-          name: both("On the tripod", "على الحامل"),
+          name: both("On the tripod", "على الترايبود"),
           text: both("Every stone is where you left it.", "كل حجر في مكانه."),
         },
       ],
     },
     details: [
-      { name: names.fits, value: both("Every camera here", "كل الكاميرات هنا") },
-      { name: names.weight, value: both("1.1 kilograms", "1.1 كيلوغرام") },
+      { name: names.fits, value: both("Every camera here", "كل الكاميرات اللي هنا") },
+      { name: names.weight, value: both("1.1 kilograms", "1.1 كيلو") },
       { name: names.material, value: both("Aluminium", "ألومنيوم") },
       {
         name: names.bestFor,
@@ -801,16 +798,16 @@ export const productPages: Partial<Record<string, ProductPage>> = {
       },
     ],
     inTheBox: [
-      both("Stilt tripod", "حامل ستيلت"),
-      both("Quick plate", "قاعدة تثبيت سريعة"),
-      both("Carry sleeve", "غلاف للحمل"),
+      both("Stilt tripod", "ترايبود ستيلت"),
+      both("Quick plate", "قاعدة تركيب سريعة"),
+      both("Carry sleeve", "جراب للشيل"),
     ],
     questions: [
       {
-        question: both("Will it hold the Cedar?", "هل يحمل كاميرا سيدار؟"),
+        question: both("Will it hold the Cedar?", "يستحمل كاميرا سيدار؟"),
         answer: both(
           "Yes. Keep the legs wide and hang your bag from the middle.",
-          "نعم. باعد بين الأرجل وعلّق حقيبتك في المنتصف.",
+          "آه. افتح رجليه على الآخر وعلّق شنطتك في النص.",
         ),
       },
       canIBuyIt,

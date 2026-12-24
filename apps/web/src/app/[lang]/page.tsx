@@ -1,10 +1,21 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 
-import { CameraParts } from "@/components/camera-parts";
-import { LightPicker } from "@/components/light-picker";
+import { CameraTour } from "@/components/camera-tour";
+import { DayStory } from "@/components/day-story";
+import { FilmStrip } from "@/components/film-strip";
 import { ProductLabel, TotalPrice } from "@/components/product-label";
-import { cedarTitle, film, hero, kit, light, lights, shelves } from "@/content/home";
+import {
+  cedarSteps,
+  cedarTitle,
+  film,
+  hero,
+  kit,
+  light,
+  lights,
+  rolls,
+  shelves,
+} from "@/content/home";
 import { cedarParts } from "@/content/products";
 import type { Category } from "@/lib/categories";
 import { currentLanguage } from "@/lib/current-language";
@@ -12,29 +23,40 @@ import { dictionaries } from "@/lib/dictionaries";
 import type { Language } from "@/lib/languages";
 import { shots } from "@/lib/photos";
 import { scenes } from "@/lib/scenes";
+import cedarLarge from "@/photos/cedar-45-large.jpg";
 import heroTall from "@/photos/scenes/hero-tall.jpg";
 import heroWide from "@/photos/scenes/hero-wide.jpg";
 
 type Props = { language: Language };
 
-/** A tall photo for phones and a wide one for computers. The browser loads only one. */
-function Hero({ language }: Props) {
-  const common = { alt: hero.photo[language], sizes: "100vw" };
+/** A tall photo for tall screens and a wide one for wide screens. The browser loads only one. */
+function WindowSill({ language }: Props) {
+  const common = { alt: hero.photo[language], sizes: "max(100vw, 150vh)" };
   const wide = getImageProps({ ...common, src: heroWide }).props;
-  const tall = getImageProps({ ...common, src: heroTall, preload: false, loading: "eager" }).props;
+  const tall = getImageProps({
+    ...common,
+    src: heroTall,
+    sizes: "max(100vw, 57vh)",
+    loading: "eager",
+  }).props;
   return (
-    <section className="hero">
-      <div className="hero-photo">
-        <picture>
-          <source media="(min-width: 900px)" srcSet={wide.srcSet} sizes="100vw" />
-          <img {...tall} alt={common.alt} fetchPriority="high" />
-        </picture>
-        <Link href={`/${language}/products/halcyon-35`} className="hero-camera corners">
-          <span>
-            <ProductLabel slug="halcyon-35" />
-          </span>
-        </Link>
-      </div>
+    <>
+      <picture>
+        <source media="(min-aspect-ratio: 1/1)" srcSet={wide.srcSet} sizes={wide.sizes} />
+        <img {...tall} alt={common.alt} fetchPriority="high" />
+      </picture>
+      <Link href={`/${language}/products/halcyon-35`} className="hero-camera corners">
+        <span>
+          <ProductLabel slug="halcyon-35" />
+        </span>
+      </Link>
+    </>
+  );
+}
+
+function HeroText({ language }: Props) {
+  return (
+    <div className="hero-text">
       <h1 className="display">{hero.title[language]}</h1>
       <div className="hero-actions">
         <Link href={`/${language}/shop`} className="button button-sun">
@@ -44,17 +66,18 @@ function Hero({ language }: Props) {
           {dictionaries[language].findYourLight}
         </a>
       </div>
-    </section>
+    </div>
   );
 }
 
-function FindYourLight({ language }: Props) {
+function Day({ language }: Props) {
   return (
-    <LightPicker
+    <DayStory
+      hero={<WindowSill language={language} />}
+      heroText={<HeroText language={language} />}
       title={light.title[language]}
       intro={light.intro[language]}
       timeOfDay={light.timeOfDay[language]}
-      first={lights.findIndex(({ scene }) => scene === "gold")}
       lights={lights.map((one) => ({
         name: scenes[one.scene].name[language],
         photo: scenes[one.scene].photo,
@@ -119,29 +142,24 @@ function Shelves({ language }: Props) {
 
 function Cedar({ language }: Props) {
   return (
-    <section className="cedar">
-      <h2 className="display">
-        {cedarTitle[language].map((line) => (
-          <span key={line}>{line} </span>
-        ))}
-      </h2>
-      <CameraParts
-        photo={shots["cedar-45"]!.photo}
-        alt=""
-        sizes="(min-width: 900px) 1200px, 140vw"
-        parts={cedarParts.map(({ x, y, name, text }) => ({
-          x,
-          y,
-          name: name[language],
-          text: text[language],
-        }))}
-      />
-      <Link href={`/${language}/products/cedar-45`} className="button button-ink">
-        <span>
-          <ProductLabel slug="cedar-45" />
-        </span>
-      </Link>
-    </section>
+    <CameraTour
+      title={cedarTitle[language]}
+      photo={cedarLarge}
+      label={cedarSteps[language]}
+      parts={cedarParts.map(({ x, y, name, text }) => ({
+        x,
+        y,
+        name: name[language],
+        text: text[language],
+      }))}
+      action={
+        <Link href={`/${language}/products/cedar-45`} className="button button-sun">
+          <span>
+            <ProductLabel slug="cedar-45" />
+          </span>
+        </Link>
+      }
+    />
   );
 }
 
@@ -173,23 +191,22 @@ function FirstRollKit({ language }: Props) {
   );
 }
 
-function FilmStrip({ language }: Props) {
+function Film({ language }: Props) {
   return (
     <section className="section film">
       <div className="wrap">
         <h2 className="display heading">{film.title[language]}</h2>
         <p className="lead">{film.intro[language]}</p>
       </div>
-      <div className="strip" tabIndex={0} role="group" aria-label={film.title[language]}>
-        {film.frames.map(({ photo, film: roll, alt }, index) => (
-          <figure key={alt.en}>
-            <Image src={photo} alt={alt[language]} sizes="340px" />
-            <figcaption>
-              {index + 1}. {roll[language]}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <FilmStrip
+        label={film.title[language]}
+        frames={film.frames.map(({ photo, on, alt }) => ({
+          photo,
+          alt: alt[language],
+          film: rolls[on][language],
+          blackAndWhite: on === "midnight",
+        }))}
+      />
     </section>
   );
 }
@@ -198,12 +215,11 @@ export default async function Home() {
   const language = await currentLanguage();
   return (
     <>
-      <Hero language={language} />
-      <FindYourLight language={language} />
+      <Day language={language} />
       <Shelves language={language} />
       <Cedar language={language} />
       <FirstRollKit language={language} />
-      <FilmStrip language={language} />
+      <Film language={language} />
     </>
   );
 }

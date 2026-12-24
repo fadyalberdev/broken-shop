@@ -29,19 +29,19 @@ PRODUCTS: list[SeedProduct] = [
         "name_ar": "هالسيون 35",
         "description_en": "A small 35mm film camera with a fixed 40mm lens. Every setting is "
         "done by hand, so you always know why a photo worked.",
-        "description_ar": "كاميرا أفلام صغيرة مقاس 35 مم بعدسة ثابتة 40 مم. تضبط كل شيء فيها "
-        "بيدك، فتعرف دائمًا لماذا نجحت الصورة.",
+        "description_ar": "كاميرا أفلام صغيرة 35 مللي بعدسة ثابتة 40 مللي. كل حاجة فيها "
+        "بتظبطها بإيدك، فدايمًا عارف الصورة طلعت حلوة ليه.",
         "price_cents": 28900,
     },
     {
         "slug": "meridian-slr",
         "category": "cameras",
         "name_en": "Meridian SLR",
-        "name_ar": "ميريديان العاكسة",
+        "name_ar": "ميريديان إس إل آر",
         "description_en": "You see the photo through the lens itself before you take it. Fits "
         "every Meridian lens.",
-        "description_ar": "ترى الصورة من خلال العدسة نفسها قبل أن تلتقطها. تناسب كل عدسات "
-        "ميريديان.",
+        "description_ar": "بتشوف الصورة من العدسة نفسها قبل ما تصوّرها. بتركب عليها كل "
+        "عدسات ميريديان.",
         "price_cents": 41900,
     },
     {
@@ -50,7 +50,7 @@ PRODUCTS: list[SeedProduct] = [
         "name_en": "Noon 200",
         "name_ar": "نون 200",
         "description_en": "Warm colour film for bright days. One roll takes 36 photos.",
-        "description_ar": "فيلم بألوان دافئة للأيام المشمسة. يكفي الفيلم الواحد 36 صورة.",
+        "description_ar": "فيلم ألوان دافية للأيام المشمسة. الفيلم الواحد فيه 36 صورة.",
         "price_cents": 1400,
     },
     {
@@ -60,19 +60,18 @@ PRODUCTS: list[SeedProduct] = [
         "name_ar": "سيدار \u20664×5\u2069",
         "description_en": "A folding wooden camera that takes one large sheet of film at a time. "
         "Slow on purpose, and very sharp.",
-        "description_ar": "كاميرا خشبية قابلة للطي تلتقط على لوح فيلم كبير واحد في كل مرة. "
-        "بطيئة عن قصد، وصورها شديدة الوضوح.",
+        "description_ar": "كاميرا خشب بتتطبق، وبتصوّر على لوح فيلم كبير واحد كل مرة. "
+        "بطيئة عن قصد، وصورها واضحة جدًا.",
         "price_cents": 112000,
     },
     {
         "slug": "meridian-50",
         "category": "lenses",
         "name_en": "Meridian 50mm",
-        "name_ar": "ميريديان 50 مم",
+        "name_ar": "ميريديان 50 مللي",
         "description_en": "The lens to start with. It sees about what your eye sees and works "
         "well in low light.",
-        "description_ar": "العدسة الأنسب للبداية. ترى تقريبًا ما تراه عينك، وتعمل جيدًا في "
-        "الإضاءة الخافتة.",
+        "description_ar": "العدسة اللي تبدأ بيها. بتشوف تقريبًا زي عينك، وكويسة في النور القليل.",
         "price_cents": 16500,
     },
     {
@@ -82,8 +81,7 @@ PRODUCTS: list[SeedProduct] = [
         "name_ar": "بوكسوود \u20666×6\u2069",
         "description_en": "Look down into the viewfinder and frame in a square. Takes 12 photos "
         "on a roll of 120 film.",
-        "description_ar": "انظر من الأعلى داخل محدد المنظر وكوّن صورتك في إطار مربع. تلتقط 12 "
-        "صورة على فيلم مقاس 120.",
+        "description_ar": "بص فيها من فوق وظبّط الكادر في مربع. بتاخد 12 صورة على فيلم 120.",
         "price_cents": 78500,
     },
     {
@@ -93,7 +91,7 @@ PRODUCTS: list[SeedProduct] = [
         "name_ar": "مقياس لومن",
         "description_en": "Hold it where your subject stands and read the needle. It needs no "
         "battery.",
-        "description_ar": "ضعه في مكان الشيء الذي تصوّره واقرأ المؤشر. لا يحتاج إلى بطارية.",
+        "description_ar": "حطه مكان اللي بتصوّره واقرا المؤشر. مش محتاج بطارية.",
         "price_cents": 9500,
     },
     {
@@ -103,28 +101,27 @@ PRODUCTS: list[SeedProduct] = [
         "name_ar": "بوستكارد الفورية",
         "description_en": "Press once and hold the printed photo a few minutes later. The flash "
         "is built in.",
-        "description_ar": "اضغط مرة واحدة وأمسك الصورة المطبوعة بعد دقائق. الفلاش مدمج فيها.",
+        "description_ar": "دوس مرة واحدة، وبعد كام دقيقة الصورة المطبوعة في إيدك. الفلاش جواها.",
         "price_cents": 14900,
     },
     {
         "slug": "meridian-135",
         "category": "lenses",
         "name_en": "Meridian 135mm",
-        "name_ar": "ميريديان 135 مم",
+        "name_ar": "ميريديان 135 مللي",
         "description_en": "Brings distant things closer and softens what is behind them. Good "
         "for portraits from across the room.",
-        "description_ar": "تقرّب البعيد وتجعل الخلفية ناعمة. مناسبة لتصوير الوجوه من الطرف "
-        "الآخر للغرفة.",
+        "description_ar": "بتقرّب البعيد وبتنعّم اللي وراه. حلوة للبورتريه من آخر الأوضة.",
         "price_cents": 23500,
     },
     {
         "slug": "canvas-carry",
         "category": "gear",
         "name_en": "Canvas Carry bag",
-        "name_ar": "حقيبة كانفاس كاري",
+        "name_ar": "شنطة كانفاس كاري",
         "description_en": "Waxed canvas that keeps light rain out. Room for one camera, two "
         "lenses and a few rolls of film.",
-        "description_ar": "قماش مشمّع يحمي من المطر الخفيف. تتسع لكاميرا واحدة وعدستين وبضعة أفلام.",
+        "description_ar": "قماش مشمّع بيستحمل المطر الخفيف. تشيل كاميرا وعدستين وكام فيلم.",
         "price_cents": 11900,
     },
     {
@@ -134,19 +131,18 @@ PRODUCTS: list[SeedProduct] = [
         "name_ar": "ميدنايت 800",
         "description_en": "Black and white film for streets after dark, with visible grain. One "
         "roll takes 36 photos.",
-        "description_ar": "فيلم أبيض وأسود لتصوير الشوارع ليلًا، بحبيبات ظاهرة. يكفي "
-        "الفيلم الواحد 36 صورة.",
+        "description_ar": "فيلم أبيض وأسود للشوارع بالليل، بحبيبات باينة. الفيلم الواحد "
+        "فيه 36 صورة.",
         "price_cents": 1600,
     },
     {
         "slug": "stilt-tripod",
         "category": "gear",
         "name_en": "Stilt tripod",
-        "name_ar": "حامل ستيلت الثلاثي",
+        "name_ar": "ترايبود ستيلت",
         "description_en": "Folds to the length of your forearm and stands up to your chest. The "
         "ball head turns in every direction.",
-        "description_ar": "يُطوى حتى يصبح بطول ساعدك، ويرتفع حتى صدرك. رأسه الكروي يدور في كل "
-        "اتجاه.",
+        "description_ar": "بيتطبق لحد ما يبقى قد دراعك، وبيتفتح لحد صدرك. راسه بتلف في كل اتجاه.",
         "price_cents": 13900,
     },
 ]

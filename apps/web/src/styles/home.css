@@ -1,72 +1,70 @@
-/* Hero: the photo is anchored to its bottom edge, so the camera is always in view. */
-.hero {
+/* The day: a tall section with one pinned screen, see components/day-story.tsx */
+.day {
+  --length: 620svh;
   position: relative;
-  height: 780px;
+  height: var(--length);
+}
+
+.day-screen,
+.tour-screen {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   overflow: hidden;
+}
+
+.day-screen {
   background: #8d6b47;
 }
 
-.hero-photo {
+/* Where "Find your light" lands: the first light, see momentOf in lib/day.ts. */
+.day-anchor {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: max(100%, 439px);
-  aspect-ratio: 1100 / 1956;
-  translate: -50%;
+  top: calc((var(--length) - 100svh) * 0.3);
 }
 
-.hero-photo img {
+/* Fills the screen from its bottom edge, so the camera is always in view. */
+.day-hero {
+  --width: max(100vw, 56.24svh);
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--width) / 2);
+  width: var(--width);
+  aspect-ratio: 1100 / 1956;
+  transform-origin: 51.5% 75.8%;
+}
+
+.day-hero img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* The glass of the lens in the photo. Its width is the width of the glass. */
+.day-lens {
+  position: absolute;
+  top: 75.8%;
+  left: 51.5%;
+  width: 6%;
+}
+
 /* The sky is on the left of the photo in both languages, so this one says "left". */
-.hero h1 {
+.hero-text h1 {
   position: absolute;
-  top: 26px;
+  top: 24px;
   left: 24px;
-  width: 66%;
-  font-size: 2.95rem;
+  width: 64%;
+  font-size: clamp(2.5rem, 12.4vw, 4rem);
 }
 
-.hero h1:lang(ar) {
-  font-size: 2.6rem;
+.hero-text h1:lang(ar) {
+  font-size: clamp(2.4rem, 11vw, 3.8rem);
 }
 
-.hero-camera {
-  --long: 22px;
-  position: absolute;
-  top: 65%;
-  left: 33.5%;
-  width: 39.5%;
-  height: 17.5%;
-  color: white;
-  animation: snap 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
-}
-
-@keyframes snap {
-  from {
-    scale: 1.35;
-    opacity: 0;
-  }
-}
-
-.hero-camera span {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  inset-inline-start: 0;
-  background: var(--color-ink);
-  padding: 5px 10px;
-  font-size: 0.94rem;
-  font-weight: 500;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
+/* The page opens with the header above the screen, so the buttons keep that much more room. */
 .hero-actions {
   position: absolute;
-  bottom: 24px;
+  bottom: 5.25rem;
   display: flex;
   gap: 10px;
   inset-inline: 20px;
@@ -82,118 +80,172 @@
   color: white;
 }
 
-/* Find your light */
-.light {
-  transition:
-    background-color 0.6s,
-    color 0.6s;
-}
-
-.light-intro {
-  padding: 3.25rem 1.25rem 1.5rem;
-}
-
-.light-intro h2 {
-  font-size: 3.25rem;
-}
-
-.light-intro p {
-  max-width: 34ch;
-  margin-top: 0.625rem;
-}
-
-.light-scene {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-}
-
-.light-scene img {
-  object-fit: cover;
-  object-position: 50% 60%;
-  transition: opacity 0.9s;
-}
-
-.light-scene .corners {
-  --long: 30px;
+/* The viewfinder around the camera, with its name and price. */
+.hero-camera {
+  --long: 22px;
   position: absolute;
-  inset: 18px;
+  top: 65%;
+  left: 33.5%;
+  width: 39.5%;
+  height: 17.5%;
+  animation: snap-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
   color: white;
 }
 
-.light-times {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  padding: 14px 12px 8px;
-}
-
-.light-times button {
-  display: flex;
-  min-height: 96px;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.875rem;
+.hero-camera span {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  background: var(--color-ink);
+  padding: 5px 10px;
+  font-size: 0.94rem;
   font-weight: 500;
   line-height: 1.3;
-  text-align: center;
+  white-space: nowrap;
+  inset-inline-start: 0;
 }
 
-.light-times i {
-  width: 34px;
+.day-lane {
+  position: absolute;
+  visibility: hidden;
+  inset: 0;
+}
+
+.day-lane img {
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+/* The rim of the lens. It is 200px wide and is scaled to the size of the opening. */
+.day-rim {
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px var(--color-ink),
+    0 0 0 7px var(--color-sun);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.day-sheet {
+  position: absolute;
+  bottom: 0;
+  padding: 18px 20px 20px;
+  inset-inline: 0;
+  transition:
+    background-color 0.5s,
+    color 0.5s;
+  visibility: hidden;
+}
+
+.day-sheet h2 {
+  font-size: 1.9rem;
+}
+
+.day-intro {
+  display: none;
+}
+
+/* The sun moves along half an ellipse, and rests above the chosen time. */
+.day-sky {
+  position: relative;
   height: 34px;
+  margin: 22px 0 10px;
+}
+
+.day-sky::before {
+  position: absolute;
+  height: 200%;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  clip-path: inset(0 0 50%);
+  content: "";
+  inset: 0 12.5% auto;
+}
+
+.day-sky i {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  margin-block-end: -15px;
+  margin-inline-start: -15px;
   border: 3px solid currentColor;
   border-radius: 50%;
+  inset-inline-start: 12.5%;
+  transition: background-color 0.5s;
 }
 
-.light-times button[aria-pressed="true"] {
+.day-times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.day-times button {
+  min-height: 44px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.day-times button[aria-pressed="true"] {
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
 
-/* The four buttons follow the path of the sun across the sky. */
-.light-times button:nth-child(1) {
-  padding-top: 24px;
-}
-
-.light-times button:nth-child(3) {
-  padding-top: 12px;
-}
-
-.light-times button:nth-child(4) {
-  padding-top: 30px;
-}
-
-.light-advice {
+/* All four pieces of advice share one place, so the sheet never changes its height. */
+.day-advice {
   display: grid;
-  gap: 18px;
-  padding: 14px 20px 56px;
+  margin-top: 8px;
 }
 
-.light-advice h3 {
-  font-size: 2.1rem;
+.day-advice > div {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
 }
 
-.light-setting {
-  margin-top: 6px;
-  font-size: 1.125rem;
+[data-shown] {
+  transition:
+    opacity 0.35s,
+    translate 0.35s,
+    visibility 0.35s;
+}
+
+[data-shown="false"] {
+  opacity: 0;
+  translate: 0 10px;
+  visibility: hidden;
+}
+
+.day-advice h3 {
+  font-size: 1.6rem;
+}
+
+.day-setting {
+  margin-block: 2px 10px;
   font-weight: 500;
 }
 
 .mini-card {
   display: grid;
-  grid-template-columns: 118px 1fr;
+  min-height: 84px;
+  grid-template-columns: 96px 1fr;
   align-items: center;
   gap: 16px;
+  margin-top: auto;
   background: white;
   color: var(--color-ink);
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .mini-card img {
-  height: 118px;
+  height: 84px;
   object-fit: cover;
 }
 
@@ -203,6 +255,123 @@
 
 .mini-card span {
   padding-inline-end: 14px;
+}
+
+/* Small screens keep the lane in view and let the pictures of products go. */
+@media (max-height: 700px) and (max-width: 899px) {
+  .day-sheet h2,
+  .mini-card img {
+    display: none;
+  }
+
+  .day-sky {
+    margin-top: 16px;
+  }
+
+  .mini-card {
+    min-height: 48px;
+    grid-template-columns: 1fr;
+    padding-inline-start: 14px;
+  }
+
+  .mini-card bdi {
+    display: inline;
+  }
+}
+
+/* On a short phone the photo is larger, which lifts the camera above the buttons. */
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) {
+  .day-hero {
+    --width: max(100vw, 75svh);
+  }
+}
+
+/* On a tablet the headline starts past the dark window frame. */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .hero-text h1,
+  .hero-text h1:lang(ar) {
+    left: 11%;
+    width: 60%;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .day-hero {
+    --width: max(100vw, 150svh);
+    aspect-ratio: 3 / 2;
+    transform-origin: 68.4% 76.2%;
+  }
+
+  .hero-camera {
+    --long: 30px;
+    top: 63.5%;
+    left: 60.5%;
+    width: 18.5%;
+    height: 20.5%;
+  }
+
+  .day-lens {
+    top: 76.2%;
+    left: 68.4%;
+    width: 3.6%;
+  }
+
+  .hero-text h1,
+  .hero-text h1:lang(ar) {
+    top: 40px;
+    left: max(5.5%, 40px);
+    width: 52%;
+    font-size: clamp(2.2rem, 6.1vw, 6.4rem);
+  }
+
+  .hero-actions {
+    bottom: 8rem;
+    inset-inline: max(5.5%, 40px) auto;
+  }
+
+  .hero-actions .button {
+    flex: none;
+    padding-inline: 30px;
+  }
+
+  .day-lane img {
+    object-position: 50% 40%;
+  }
+}
+
+@media (min-width: 900px), (min-aspect-ratio: 1/1) {
+  .day-sheet {
+    bottom: 5vh;
+    width: min(440px, 46vw);
+    max-height: 90vh;
+    padding: 28px 32px 32px;
+    inset-inline: max(2.5rem, calc(50vw - 40rem)) auto;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 760px) {
+  .day-sheet h2 {
+    font-size: 3.1rem;
+  }
+
+  .day-intro {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .day-sky {
+    height: 48px;
+    margin-top: 34px;
+  }
+
+  .day-advice h3 {
+    font-size: 2.1rem;
+  }
+
+  .day-setting {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+  }
 }
 
 /* Four shelves */
@@ -265,45 +434,166 @@
   font-size: 3.25rem;
 }
 
-/* The wooden camera */
-.cedar {
+/* The wooden camera, see components/camera-tour.tsx */
+.tour {
+  height: 480svh;
+}
+
+.tour-screen {
   --sage: #909c84;
-  position: relative;
-  overflow: hidden;
   background: var(--sage);
-  padding-block: 3.75rem;
 }
 
-.cedar h2 {
-  padding-inline: 1.25rem;
-  font-size: 3.5rem;
+.tour-picture {
+  position: absolute;
+  top: 25svh;
+  left: -18vw;
+  width: 136vw;
+  transform-origin: 0 0;
 }
 
-.cedar h2 span,
+/* The edges of the photo turn into the colour of the section. */
+.tour-picture img {
+  width: 100%;
+  mask-image:
+    linear-gradient(transparent, black 16%, black 84%, transparent),
+    linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+  mask-composite: intersect;
+}
+
+/* The point of the screen where the part being explained is placed. */
+.tour-target {
+  position: absolute;
+  top: 34svh;
+  left: 50%;
+}
+
+/* Corner marks around the part. They are inside a photo that is enlarged 2.1 times. */
+.tour-pin {
+  --arm: linear-gradient(white, white);
+  --long: 9px;
+  --thick: 1.5px;
+  position: absolute;
+  width: 21vw;
+  max-width: 130px;
+  aspect-ratio: 1;
+  animation: snap-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background:
+    var(--arm) 0 0 / var(--long) var(--thick),
+    var(--arm) 0 0 / var(--thick) var(--long),
+    var(--arm) 100% 0 / var(--long) var(--thick),
+    var(--arm) 100% 0 / var(--thick) var(--long),
+    var(--arm) 0 100% / var(--long) var(--thick),
+    var(--arm) 0 100% / var(--thick) var(--long),
+    var(--arm) 100% 100% / var(--long) var(--thick),
+    var(--arm) 100% 100% / var(--thick) var(--long);
+  background-repeat: no-repeat;
+  translate: -50% -50%;
+}
+
+@keyframes snap-in {
+  from {
+    scale: 1.6;
+    opacity: 0;
+  }
+}
+
+.tour h2 {
+  position: absolute;
+  top: 5svh;
+  font-size: clamp(2.9rem, 6.2vw, 6.6rem);
+  inset-inline-start: 1.25rem;
+}
+
+.tour h2 span,
 .parts h2 span {
   display: block;
 }
 
-.cedar .parts-photo {
-  width: 138%;
-  margin-top: -10px;
-  margin-inline-start: -19%;
-}
-
-.cedar .parts-photo::before {
+.tour-note {
   position: absolute;
-  background: linear-gradient(var(--sage), transparent 22%, transparent 80%, var(--sage));
-  content: "";
-  inset: 0;
+  bottom: 0;
+  background: var(--color-ink);
+  padding: 14px 20px 22px;
+  color: white;
+  inset-inline: 0;
 }
 
-.cedar .parts-note {
-  max-width: 35rem;
-  padding-inline: 1.25rem;
+.tour-steps {
+  display: flex;
+  gap: 6px;
+  margin-inline-start: -7px;
 }
 
-.cedar > .button {
-  margin: 1.1rem 1.25rem 0;
+.tour-steps button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.tour-steps i {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  border: 2px solid white;
+  border-radius: 50%;
+  font-size: 0.94rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1;
+  place-items: center;
+}
+
+.tour-steps button[aria-pressed="true"] i {
+  border-color: var(--color-sun);
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+.tour-words {
+  display: grid;
+  margin-block: 8px 16px;
+}
+
+.tour-words p {
+  grid-area: 1 / 1;
+}
+
+.tour-words b {
+  display: block;
+  color: var(--color-sun);
+  font-size: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .tour-picture {
+    top: calc(50svh - 31vw);
+    left: auto;
+    width: 92vw;
+    margin-inline-start: 19vw;
+  }
+
+  .tour-target {
+    top: 48svh;
+    left: auto;
+    inset-inline-start: 66%;
+  }
+
+  .tour h2 {
+    inset-inline-start: max(2.5rem, calc(50vw - 40rem));
+  }
+
+  .tour-note {
+    bottom: 5vh;
+    width: min(440px, 46vw);
+    padding: 24px 32px 32px;
+    inset-inline: max(2.5rem, calc(50vw - 40rem)) auto;
+  }
+
+  .tour-words b {
+    font-size: 2.4rem;
+  }
 }
 
 /* First roll kit */
@@ -356,13 +646,21 @@
 }
 
 .strip {
-  display: flex;
   margin-top: 26px;
   overflow-x: auto;
   background: #060d24;
-  padding-inline: 10px;
   scrollbar-color: white #060d24;
   scrollbar-width: thin;
+}
+
+.strip[data-moving] {
+  overflow-x: clip;
+}
+
+.strip-roll {
+  display: flex;
+  width: max-content;
+  padding-inline: 10px;
 }
 
 .strip figure {
@@ -372,7 +670,7 @@
     var(--color-stone) 9px 21px,
     transparent 21px 30px
   );
-  flex: 0 0 264px;
+  flex: 0 0 294px;
   background:
     var(--holes) 0 9px / 100% 13px repeat-x,
     var(--holes) 0 calc(100% - 9px) / 100% 13px repeat-x;
@@ -380,7 +678,7 @@
 }
 
 .strip img {
-  height: 252px;
+  height: 282px;
   object-fit: cover;
 }
 
@@ -391,18 +689,6 @@
 }
 
 @media (min-width: 600px) and (max-width: 899px) {
-  .hero {
-    height: 1000px;
-  }
-
-  /* Past the dark window frame. */
-  .hero h1,
-  .hero h1:lang(ar) {
-    left: 11%;
-    width: 60%;
-    font-size: 3.4rem;
-  }
-
   .shelf-link-cameras,
   .shelf-link-gear {
     min-height: 540px;
@@ -410,82 +696,6 @@
 }
 
 @media (min-width: 900px) {
-  .hero {
-    height: min(56vw, 860px);
-  }
-
-  .hero-photo {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-  }
-
-  .hero h1,
-  .hero h1:lang(ar) {
-    top: 44px;
-    left: max(5.5%, 40px);
-    width: 52%;
-    font-size: clamp(3.3rem, 6.1vw, 5.75rem);
-  }
-
-  .hero-camera {
-    --long: 30px;
-    top: 63.5%;
-    left: 60.5%;
-    width: 18.5%;
-    height: 20.5%;
-  }
-
-  .hero-actions {
-    bottom: 40px;
-    inset-inline: max(5.5%, 40px) auto;
-  }
-
-  .hero-actions .button {
-    flex: none;
-    padding-inline: 30px;
-  }
-
-  .light-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    grid-template-rows: auto 1fr;
-  }
-
-  .light-scene {
-    min-height: 820px;
-    aspect-ratio: auto;
-    grid-area: 1 / 1 / 3 / 2;
-  }
-
-  .light-intro {
-    padding: 5rem 4rem 1.25rem;
-  }
-
-  .light-intro h2 {
-    font-size: 5rem;
-  }
-
-  .light-times {
-    padding: 20px 52px 10px;
-  }
-
-  .light-advice {
-    padding: 20px 64px 70px;
-  }
-
-  .light-advice h3 {
-    font-size: 2.75rem;
-  }
-
-  .mini-card {
-    max-width: 480px;
-    grid-template-columns: 170px 1fr;
-  }
-
-  .mini-card img {
-    height: 150px;
-  }
-
   .shelves {
     grid-template-columns: 1.6fr 1fr 1fr;
     grid-template-rows: 300px 300px;
@@ -537,51 +747,6 @@
     object-position: 50% 62%;
   }
 
-  /* The words sit beside the camera, on the empty part of its paper. */
-  .cedar {
-    --edge: max(2.5rem, calc(50vw - 36.25rem));
-    padding-block: 0;
-  }
-
-  .cedar h2 {
-    position: absolute;
-    top: 5rem;
-    z-index: 3;
-    padding: 0;
-    font-size: 4.4rem;
-    inset-inline-start: var(--edge);
-  }
-
-  .cedar .parts-photo {
-    width: 86%;
-    margin-top: 0;
-    margin-inline-start: 14%;
-  }
-
-  .cedar .parts-photo::before {
-    background:
-      linear-gradient(90deg, var(--sage), transparent 22%, transparent 88%, var(--sage)),
-      linear-gradient(var(--sage), transparent 16%, transparent 84%, var(--sage));
-  }
-
-  .cedar .parts-note {
-    position: absolute;
-    bottom: 9rem;
-    z-index: 3;
-    width: 300px;
-    min-height: 0;
-    padding: 0;
-    inset-inline-start: var(--edge);
-  }
-
-  .cedar > .button {
-    position: absolute;
-    bottom: 4.4rem;
-    z-index: 3;
-    margin: 0;
-    inset-inline-start: var(--edge);
-  }
-
   .kit ul {
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
@@ -607,23 +772,15 @@
     font-size: 4.5rem;
   }
 
-  .strip {
+  .strip-roll {
     padding-inline: 34px;
   }
 
   .strip figure {
-    flex-basis: 334px;
-  }
-
-  .strip figure:first-child {
-    margin-inline-start: auto;
-  }
-
-  .strip figure:last-child {
-    margin-inline-end: auto;
+    flex-basis: 474px;
   }
 
   .strip img {
-    height: 322px;
+    height: 462px;
   }
 }

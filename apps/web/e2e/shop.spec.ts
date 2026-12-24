@@ -34,7 +34,7 @@ test("a visitor can browse in Arabic, and the language stays", async ({ page }) 
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
 
-  await page.getByRole("link", { name: "ادخل المتجر" }).click();
+  await page.getByRole("link", { name: "ادخل المحل" }).click();
   await expect(page).toHaveURL(`${SHOP}/ar/shop`);
   await expect(productLinks(page)).toHaveCount(PRODUCT_COUNT);
 
@@ -43,7 +43,7 @@ test("a visitor can browse in Arabic, and the language stays", async ({ page }) 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("سيدار");
   await expect(page).toHaveTitle(/سيدار.*كادر/);
 
-  await page.getByRole("banner").getByRole("link", { name: "المتجر" }).click();
+  await page.getByRole("banner").getByRole("link", { name: "المحل" }).click();
   await expect(page).toHaveURL(`${SHOP}/ar/shop`);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 });
@@ -121,11 +121,47 @@ test("the shop shows one kind of product, and the choice can be shared", async (
 
 test("the home page tells what to carry for each light", async ({ page }) => {
   await page.goto(`${SHOP}/en`);
-  const light = page.locator("#light");
-  await expect(light.getByRole("link", { name: "Meridian 135mm" })).toBeVisible();
-  await light.getByRole("button", { name: "Night" }).click();
-  await expect(light.getByRole("link", { name: "Midnight 800" })).toBeVisible();
+  const day = page.locator(".day");
+  await expect(day.getByRole("heading", { name: "What light are you in?" })).toBeHidden();
+
+  await page.getByRole("banner").getByRole("link", { name: "Find your light" }).click();
+  await expect(day.getByRole("link", { name: "Stilt tripod" })).toBeVisible();
+  await day.getByRole("button", { name: "Night" }).click();
+  await expect(day.getByRole("link", { name: "Midnight 800" })).toBeVisible();
+  await expect(day.getByRole("link", { name: "Stilt tripod" })).toBeHidden();
 });
+
+test("the menu finds the light from another page", async ({ page }) => {
+  await page.goto(`${SHOP}/ar/products/cedar-45`);
+  await page.getByRole("banner").getByRole("link", { name: "اعرف نورك" }).click();
+  await expect(page.locator(".day").getByRole("link", { name: "ترايبود ستيلت" })).toBeVisible();
+});
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`scrolling plays the day and the camera tour (motion: ${reducedMotion})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto(`${SHOP}/en`);
+    const day = page.locator(".day");
+    const seen = new Set<string>();
+    for (let step = 0; step < 60; step++) {
+      await page.mouse.wheel(0, 200);
+      await page.waitForTimeout(50);
+      const chosen = day.locator('button[aria-pressed="true"]');
+      if (await chosen.isVisible()) seen.add(await chosen.innerText());
+    }
+    expect([...seen]).toEqual(["Dawn", "Noon", "Golden hour", "Night"]);
+
+    const tour = page.locator(".tour");
+    await tour.getByRole("button", { name: "Lens" }).click();
+    await expect(tour.getByText("It has its own shutter.")).toBeVisible();
+    await expect(tour.getByRole("button", { name: "Lens" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+}
 
 test("the price of the first roll kit follows the database", async ({ page }) => {
   await page.goto(`${SHOP}/en`);
@@ -155,7 +191,7 @@ test.describe("a browser set to Arabic", () => {
 
 for (const [language, title] of [
   ["en", "This page is not in the shop"],
-  ["ar", "هذه الصفحة ليست في المتجر"],
+  ["ar", "الصفحة دي مش عندنا"],
 ]) {
   test(`unknown pages and products get a clear answer (${language})`, async ({ page }) => {
     for (const path of ["products/nothing", "nothing/at/all"]) {
@@ -169,7 +205,7 @@ for (const [language, title] of [
       await page.goto(`${SHOP}/${language}${path}`);
       await expect(page.locator("main h1")).toBeVisible();
       if (path === "/shop") await expect(productLinks(page)).toHaveCount(PRODUCT_COUNT);
-      for (const width of [320, 390, 768, 1024, 1440]) {
+      for (const width of [320, 390, 768, 1024, 1440, 1920]) {
         await page.setViewportSize({ width, height: 800 });
         const extra = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -192,7 +228,7 @@ test("a sleeping server gets a clear message, then the products", async ({ page 
 test("a server that is down gets an error with a way to try again", async ({ page }) => {
   for (const [path, title, button] of [
     ["en/shop", "We can't reach the shop right now", "Try again"],
-    ["ar/products/halcyon-35", "لا يمكننا الوصول إلى المتجر الآن", "حاول مرة أخرى"],
+    ["ar/products/halcyon-35", "مش عارفين نفتح المحل دلوقتي", "جرّب تاني"],
   ]) {
     await page.goto(`http://localhost:3013/${path}`);
     await expect(page.getByRole("heading", { name: title })).toBeVisible();

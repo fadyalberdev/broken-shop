@@ -16,6 +16,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     background: var(--color-stone);
     color: var(--color-ink);
@@ -259,6 +264,13 @@
   }
 }
 
+@keyframes lay-down {
+  from {
+    rotate: var(--turn, 2deg);
+    translate: 0 5rem;
+  }
+}
+
 @keyframes appear {
   from {
     visibility: hidden;
@@ -271,6 +283,7 @@
   }
 
   .hero-camera,
+  .tour-pin,
   .blink {
     animation: none !important;
   }
@@ -279,5 +292,25 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Sheets of paper that are laid on the table as they scroll in. Browsers that cannot do this
+     show them in place, so nothing is ever hidden. */
+  @supports (animation-timeline: view()) {
+    .heading,
+    .shelves > *,
+    .shelf > *,
+    .kit li,
+    .details > * {
+      animation: lay-down linear backwards;
+      animation-range: entry 0% entry 75%;
+      animation-timeline: view();
+    }
+
+    .shelves > :nth-child(even),
+    .shelf > :nth-child(even),
+    .kit li:nth-child(even) {
+      --turn: -2.5deg;
+    }
   }
 }
