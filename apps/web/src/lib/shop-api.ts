@@ -7,8 +7,8 @@ export type Product = {
   price_cents: number;
 };
 
-/** The free server needs about a minute to wake up, so wait a little longer than that. */
-const WAKE_UP_MS = 75_000;
+/** A sleeping server and database need a few seconds to wake up. Past this, something is wrong. */
+const WAKE_UP_MS = 30_000;
 
 export async function getProduct(slug: string): Promise<Product> {
   await connection(); // Everything below runs when someone visits, never during the build.

@@ -57,3 +57,15 @@ GitHub runs all of these on every change.
 | `apps/web` | `npx playwright install chromium` once, then `npm run build` and `npm run e2e`    |
 
 The tests use their own databases (`shop_test` and `shop_e2e`), so they never touch your local data.
+
+## Put it online
+
+The website and the API are two Vercel projects (`broken-shop` and `broken-shop-api`), and the database is on Neon.
+Neither project is connected to GitHub, so a merge does not go online by itself. From `main`, with the checks passed:
+
+```sh
+cd apps/api && npx vercel deploy --prod   # also updates the database first
+cd ../web && npx vercel deploy --prod
+```
+
+`SHOP_DATABASE_URL` (API, secret) and `SHOP_API_URL` (website) are set in Vercel, never in this repository.

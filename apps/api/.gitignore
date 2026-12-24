@@ -1,0 +1,4 @@
+# Vercel uploads this folder on its own, so it needs its own list
+.vercel
+.env*
+!.env.example
