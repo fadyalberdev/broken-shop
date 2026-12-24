@@ -1,7 +1,7 @@
 # Kadr
 
 An invented camera shop in English and Arabic. Nothing here is for sale and every person in it is made up.
-So far you can browse 12 products that come from a real database through our own API. The photos were
+So far you can browse 12 products from a real database, fill a private bag and use a coupon. The photos were
 [made with AI](docs/photos.md).
 
 ```

@@ -100,6 +100,7 @@ def test_database_refuses_a_free_or_unknown_kind_of_product(
             description_ar="",
             price_cents=price,
             position=1,
+            sold_out=False,
         )
     )
     with pytest.raises(IntegrityError):

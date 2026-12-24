@@ -1,0 +1,273 @@
+.bag-link b {
+  display: inline-grid;
+  min-width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 13px;
+  margin-inline-start: 7px;
+  background: var(--color-ink);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.kit .add-to-bag {
+  margin-top: 14px;
+}
+
+.add-to-bag > p {
+  min-height: 1.6em;
+  margin-top: 8px;
+}
+
+.add-to-bag a,
+.text-button {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.quick-add {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 8px;
+}
+
+.quick-add button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35); /* an edge, for the darkest papers */
+  color: white;
+  transition: translate 0.15s;
+}
+
+.quick-add button:active {
+  translate: 0 2px;
+}
+
+.quick-add button[data-added="true"] {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+.quick-add path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.quick-add p:not(.sr-only) {
+  position: absolute;
+  width: max-content;
+  max-width: 9.5rem;
+  border-radius: 4px;
+  background: var(--color-ink);
+  padding: 8px 12px;
+  color: white;
+  font-size: 0.875rem;
+  inset-block-end: 52px;
+  inset-inline-end: 0;
+}
+
+[aria-busy="true"] {
+  cursor: progress;
+}
+
+button[aria-busy="true"] {
+  opacity: 0.7;
+}
+
+.bag-page {
+  min-height: 70vh;
+  padding-bottom: 5rem;
+}
+
+.bag-empty .display {
+  font-size: 2rem;
+}
+
+.bag-empty .button {
+  margin-top: 1.75rem;
+}
+
+.bag-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.bag-lines {
+  display: grid;
+  gap: 10px;
+}
+
+.bag-line {
+  background: white;
+}
+
+.bag-line > p {
+  padding-inline: 14px;
+}
+
+.bag-line > p:not(:empty) {
+  padding-bottom: 12px;
+}
+
+.bag-product {
+  display: grid;
+  min-height: 116px;
+  grid-template-columns: 116px 1fr;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bag-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.bag-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 16px;
+}
+
+.bag-line-actions {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 14px;
+}
+
+.bag-line-actions label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bag-line-actions select {
+  min-width: 64px;
+  height: 44px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  padding-inline: 12px;
+  font-weight: 500;
+}
+
+.bag-line-actions button,
+.text-button {
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.bag-line-actions button {
+  margin-inline-start: auto;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.bag-total {
+  background: var(--color-sun);
+  padding: 24px 20px;
+}
+
+.bag-total dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.bag-total dd {
+  white-space: nowrap;
+}
+
+.bag-total .bag-sum {
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+.bag-sum dd {
+  font-size: clamp(2.1rem, 1.2rem + 4.5vw, 2.9rem);
+}
+
+.bag-sum dt {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.coupon {
+  margin-top: 14px;
+}
+
+.coupon label {
+  font-weight: 500;
+}
+
+.coupon > div {
+  display: flex;
+  gap: 8px;
+  margin-block: 6px 8px;
+}
+
+.coupon input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  border-radius: 4px;
+  background: white;
+  padding-inline: 14px;
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  text-transform: uppercase;
+}
+
+.coupon input:dir(ltr):lang(ar) {
+  text-align: end;
+}
+
+.bag-note {
+  margin-top: 18px;
+  border-top: 2px solid var(--color-ink);
+  padding-top: 14px;
+}
+
+@media (min-width: 900px) {
+  .bag-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .bag-product {
+    min-height: 170px;
+    grid-template-columns: 200px 1fr;
+  }
+
+  .bag-text {
+    padding-inline: 28px;
+  }
+
+  .bag-line-actions {
+    padding-inline: 20px;
+  }
+
+  .bag-total {
+    position: sticky;
+    top: 24px;
+    padding: 32px;
+  }
+
+  .bag-sum dd {
+    font-size: 3.1rem;
+  }
+}

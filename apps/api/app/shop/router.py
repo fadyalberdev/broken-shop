@@ -20,6 +20,7 @@ class ProductOut(BaseModel):
     description_en: str
     description_ar: str
     price_cents: int
+    sold_out: bool
 
 
 @router.get("/products", response_model=list[ProductOut])

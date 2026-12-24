@@ -6,7 +6,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.db import get_engine
-from app.shop.models import Product
+from app.shop.models import Coupon, Product
 
 
 class SeedProduct(TypedDict):
@@ -17,6 +17,7 @@ class SeedProduct(TypedDict):
     description_en: str
     description_ar: str
     price_cents: int
+    sold_out: bool
 
 
 # \u2066 and \u2069 keep a size like 4×5 in left-to-right order inside Arabic text.
@@ -32,6 +33,7 @@ PRODUCTS: list[SeedProduct] = [
         "description_ar": "كاميرا أفلام صغيرة 35 مللي بعدسة ثابتة 40 مللي. كل حاجة فيها "
         "بتظبطها بإيدك، فدايمًا عارف الصورة طلعت حلوة ليه.",
         "price_cents": 28900,
+        "sold_out": False,
     },
     {
         "slug": "meridian-slr",
@@ -43,6 +45,7 @@ PRODUCTS: list[SeedProduct] = [
         "description_ar": "بتشوف الصورة من العدسة نفسها قبل ما تصوّرها. بتركب عليها كل "
         "عدسات ميريديان.",
         "price_cents": 41900,
+        "sold_out": False,
     },
     {
         "slug": "noon-200",
@@ -52,6 +55,7 @@ PRODUCTS: list[SeedProduct] = [
         "description_en": "Warm colour film for bright days. One roll takes 36 photos.",
         "description_ar": "فيلم ألوان دافية لأيام الشمس. الفيلم الواحد فيه 36 صورة.",
         "price_cents": 1400,
+        "sold_out": False,
     },
     {
         "slug": "cedar-45",
@@ -63,6 +67,7 @@ PRODUCTS: list[SeedProduct] = [
         "description_ar": "كاميرا خشب بتتطبق، وبتصوّر على لوح فيلم كبير واحد كل مرة. "
         "بطيئة، وده أحلى ما فيها، وصورها واضحة قوي.",
         "price_cents": 112000,
+        "sold_out": False,
     },
     {
         "slug": "meridian-50",
@@ -73,6 +78,7 @@ PRODUCTS: list[SeedProduct] = [
         "well in low light.",
         "description_ar": "العدسة اللي تبدأ بيها. بتشوف تقريبًا زي عينك، وكويسة في النور القليل.",
         "price_cents": 16500,
+        "sold_out": False,
     },
     {
         "slug": "boxwood-66",
@@ -83,6 +89,7 @@ PRODUCTS: list[SeedProduct] = [
         "on a roll of 120 film.",
         "description_ar": "بص فيها من فوق وظبّط الكادر في مربع. بتاخد 12 صورة على فيلم 120.",
         "price_cents": 78500,
+        "sold_out": True,
     },
     {
         "slug": "lumen-meter",
@@ -93,6 +100,7 @@ PRODUCTS: list[SeedProduct] = [
         "battery.",
         "description_ar": "حطه مكان اللي بتصوّره واقرا المؤشر. مش محتاج بطارية.",
         "price_cents": 9500,
+        "sold_out": False,
     },
     {
         "slug": "postcard-instant",
@@ -103,6 +111,7 @@ PRODUCTS: list[SeedProduct] = [
         "is built in.",
         "description_ar": "دوس مرة واحدة، وبعد كام دقيقة الصورة المطبوعة في إيدك. الفلاش جواها.",
         "price_cents": 14900,
+        "sold_out": False,
     },
     {
         "slug": "meridian-135",
@@ -113,6 +122,7 @@ PRODUCTS: list[SeedProduct] = [
         "for portraits from across the room.",
         "description_ar": "بتقرّب البعيد وبتنعّم اللي وراه. حلوة للبورتريه من آخر الأوضة.",
         "price_cents": 23500,
+        "sold_out": False,
     },
     {
         "slug": "canvas-carry",
@@ -123,6 +133,7 @@ PRODUCTS: list[SeedProduct] = [
         "lenses and a few rolls of film.",
         "description_ar": "قماش مشمّع بيستحمل المطر الخفيف. تشيل كاميرا وعدستين وكام فيلم.",
         "price_cents": 11900,
+        "sold_out": False,
     },
     {
         "slug": "midnight-800",
@@ -134,6 +145,7 @@ PRODUCTS: list[SeedProduct] = [
         "description_ar": "فيلم أبيض وأسود للشوارع بالليل، بحبيبات باينة. الفيلم الواحد "
         "فيه 36 صورة.",
         "price_cents": 1600,
+        "sold_out": False,
     },
     {
         "slug": "stilt-tripod",
@@ -144,8 +156,12 @@ PRODUCTS: list[SeedProduct] = [
         "ball head turns in every direction.",
         "description_ar": "بيتطبق لحد ما يبقى قد دراعك، وبيتفتح لحد صدرك. راسه بتلف في كل اتجاه.",
         "price_cents": 13900,
+        "sold_out": False,
     },
 ]
+
+# Free for everyone to use: the bag page tells visitors about it.
+COUPON = {"code": "KADR10", "percent_off": 10}
 
 
 def seed(session: Session) -> None:
@@ -157,6 +173,7 @@ def seed(session: Session) -> None:
         if name not in ("slug", "price_cents")  # a price changed in the database stays changed
     }
     session.execute(statement.on_conflict_do_update(index_elements=["slug"], set_=refreshed))
+    session.execute(insert(Coupon).values(COUPON).on_conflict_do_nothing())
     session.commit()
 
 

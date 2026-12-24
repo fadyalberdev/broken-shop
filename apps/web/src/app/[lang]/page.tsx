@@ -1,6 +1,7 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 
+import { AddToBag } from "@/components/add-to-bag";
 import { CameraTour } from "@/components/camera-tour";
 import { DayStory } from "@/components/day-story";
 import { FilmStrip } from "@/components/film-strip";
@@ -186,6 +187,13 @@ function FirstRollKit({ language }: Props) {
         <p className="display kit-total">
           <TotalPrice slugs={kit.items.map(({ slug }) => slug)} />
         </p>
+        <AddToBag
+          slugs={kit.items.map(({ slug }) => slug)}
+          language={language}
+          words={dictionaries[language].bag}
+          label={dictionaries[language].bag.addAll}
+          className="button-ink"
+        />
       </div>
     </section>
   );
