@@ -50,7 +50,9 @@ export function PayForm({
         ))}
       </fieldset>
       <p role="status" className="pay-status">
-        {result?.problem ? bag.problems[result.problem] : refused && !pending && words.refused}
+        {result?.problem
+          ? { ...bag.problems, sold_out: words.soldOut }[result.problem]
+          : refused && !pending && words.refused}
       </p>
       <button type="submit" className="button button-ink" aria-busy={pending}>
         {payLabel}

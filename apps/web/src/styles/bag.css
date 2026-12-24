@@ -257,8 +257,12 @@ button[aria-busy="true"] {
   font-weight: 500;
 }
 
+.pay-form fieldset {
+  margin-top: 16px;
+}
+
 .pay-form legend {
-  margin-block: 16px 8px;
+  margin-bottom: 8px;
 }
 
 .pay-form label {
@@ -297,7 +301,9 @@ button[aria-busy="true"] {
   color: white;
 }
 
+/* The title's font has a tall invisible area that would cover this link and take its presses. */
 .back-link {
+  position: relative;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
