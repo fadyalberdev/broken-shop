@@ -4,7 +4,7 @@ export function WakingUp() {
     <div role="status">
       <p>Loading the product…</p>
       <p className="appear-late mt-2 text-sm opacity-70">
-        Our free server is waking up. This can take about a minute.
+        Our free server is waking up. This can take a few seconds.
       </p>
     </div>
   );
