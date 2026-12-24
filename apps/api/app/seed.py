@@ -25,8 +25,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "halcyon-35",
         "category": "cameras",
-        "name_en": "Halcyon 35 film camera",
-        "name_ar": "كاميرا أفلام هالسيون 35",
+        "name_en": "Halcyon 35",
+        "name_ar": "هالسيون 35",
         "description_en": "A small 35mm film camera with a fixed 40mm lens. Every setting is "
         "done by hand, so you always know why a photo worked.",
         "description_ar": "كاميرا أفلام صغيرة مقاس 35 مم بعدسة ثابتة 40 مم. تضبط كل شيء فيها "
@@ -36,8 +36,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "meridian-slr",
         "category": "cameras",
-        "name_en": "Meridian SLR camera",
-        "name_ar": "كاميرا ميريديان العاكسة",
+        "name_en": "Meridian SLR",
+        "name_ar": "ميريديان العاكسة",
         "description_en": "You see the photo through the lens itself before you take it. Fits "
         "every Meridian lens.",
         "description_ar": "ترى الصورة من خلال العدسة نفسها قبل أن تلتقطها. تناسب كل عدسات "
@@ -47,8 +47,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "noon-200",
         "category": "film",
-        "name_en": "Noon 200 colour film",
-        "name_ar": "فيلم ملوّن نون 200",
+        "name_en": "Noon 200",
+        "name_ar": "نون 200",
         "description_en": "Warm colour film for bright days. One roll takes 36 photos.",
         "description_ar": "فيلم بألوان دافئة للأيام المشمسة. يكفي الفيلم الواحد 36 صورة.",
         "price_cents": 1400,
@@ -56,8 +56,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "cedar-45",
         "category": "cameras",
-        "name_en": "Cedar 4×5 field camera",
-        "name_ar": "كاميرا سيدار الخشبية \u20664×5\u2069",
+        "name_en": "Cedar 4×5",
+        "name_ar": "سيدار \u20664×5\u2069",
         "description_en": "A folding wooden camera that takes one large sheet of film at a time. "
         "Slow on purpose, and very sharp.",
         "description_ar": "كاميرا خشبية قابلة للطي تلتقط على لوح فيلم كبير واحد في كل مرة. "
@@ -67,8 +67,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "meridian-50",
         "category": "lenses",
-        "name_en": "Meridian 50mm f/1.8 lens",
-        "name_ar": "عدسة ميريديان 50 مم f/1.8",
+        "name_en": "Meridian 50mm",
+        "name_ar": "ميريديان 50 مم",
         "description_en": "The lens to start with. It sees about what your eye sees and works "
         "well in low light.",
         "description_ar": "العدسة الأنسب للبداية. ترى تقريبًا ما تراه عينك، وتعمل جيدًا في "
@@ -78,8 +78,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "boxwood-66",
         "category": "cameras",
-        "name_en": "Boxwood 6×6 camera",
-        "name_ar": "كاميرا بوكسوود \u20666×6\u2069",
+        "name_en": "Boxwood 6×6",
+        "name_ar": "بوكسوود \u20666×6\u2069",
         "description_en": "Look down into the viewfinder and frame in a square. Takes 12 photos "
         "on a roll of 120 film.",
         "description_ar": "انظر من الأعلى داخل محدد المنظر وكوّن صورتك في إطار مربع. تلتقط 12 "
@@ -89,8 +89,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "lumen-meter",
         "category": "gear",
-        "name_en": "Lumen light meter",
-        "name_ar": "مقياس الإضاءة لومن",
+        "name_en": "Lumen meter",
+        "name_ar": "مقياس لومن",
         "description_en": "Hold it where your subject stands and read the needle. It needs no "
         "battery.",
         "description_ar": "ضعه في مكان الشيء الذي تصوّره واقرأ المؤشر. لا يحتاج إلى بطارية.",
@@ -99,8 +99,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "postcard-instant",
         "category": "cameras",
-        "name_en": "Postcard instant camera",
-        "name_ar": "كاميرا بوستكارد الفورية",
+        "name_en": "Postcard instant",
+        "name_ar": "بوستكارد الفورية",
         "description_en": "Press once and hold the printed photo a few minutes later. The flash "
         "is built in.",
         "description_ar": "اضغط مرة واحدة وأمسك الصورة المطبوعة بعد دقائق. الفلاش مدمج فيها.",
@@ -109,8 +109,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "meridian-135",
         "category": "lenses",
-        "name_en": "Meridian 135mm f/2.8 lens",
-        "name_ar": "عدسة ميريديان 135 مم f/2.8",
+        "name_en": "Meridian 135mm",
+        "name_ar": "ميريديان 135 مم",
         "description_en": "Brings distant things closer and softens what is behind them. Good "
         "for portraits from across the room.",
         "description_ar": "تقرّب البعيد وتجعل الخلفية ناعمة. مناسبة لتصوير الوجوه من الطرف "
@@ -120,8 +120,8 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "canvas-carry",
         "category": "gear",
-        "name_en": "Canvas Carry camera bag",
-        "name_ar": "حقيبة كاميرا من القماش",
+        "name_en": "Canvas Carry bag",
+        "name_ar": "حقيبة كانفاس كاري",
         "description_en": "Waxed canvas that keeps light rain out. Room for one camera, two "
         "lenses and a few rolls of film.",
         "description_ar": "قماش مشمّع يحمي من المطر الخفيف. تتسع لكاميرا واحدة وعدستين وبضعة أفلام.",
@@ -130,18 +130,19 @@ PRODUCTS: list[SeedProduct] = [
     {
         "slug": "midnight-800",
         "category": "film",
-        "name_en": "Midnight 800 black and white film",
-        "name_ar": "فيلم أبيض وأسود ميدنايت 800",
-        "description_en": "Made for streets after dark, with visible grain. One roll takes 36 "
-        "photos.",
-        "description_ar": "مصنوع لتصوير الشوارع ليلًا، بحبيبات ظاهرة. يكفي الفيلم الواحد 36 صورة.",
+        "name_en": "Midnight 800",
+        "name_ar": "ميدنايت 800",
+        "description_en": "Black and white film for streets after dark, with visible grain. One "
+        "roll takes 36 photos.",
+        "description_ar": "فيلم أبيض وأسود لتصوير الشوارع ليلًا، بحبيبات ظاهرة. يكفي "
+        "الفيلم الواحد 36 صورة.",
         "price_cents": 1600,
     },
     {
         "slug": "stilt-tripod",
         "category": "gear",
-        "name_en": "Stilt travel tripod",
-        "name_ar": "حامل ستيلت ثلاثي للسفر",
+        "name_en": "Stilt tripod",
+        "name_ar": "حامل ستيلت الثلاثي",
         "description_en": "Folds to the length of your forearm and stands up to your chest. The "
         "ball head turns in every direction.",
         "description_ar": "يُطوى حتى يصبح بطول ساعدك، ويرتفع حتى صدرك. رأسه الكروي يدور في كل "

@@ -1,11 +1,12 @@
 import { connection } from "next/server";
 import { cache } from "react";
 
+import type { Category } from "./categories";
 import type { Language } from "./languages";
 
 type ApiProduct = {
   slug: string;
-  category: "cameras" | "lenses" | "film" | "gear";
+  category: Category;
   name_en: string;
   name_ar: string;
   description_en: string;
@@ -48,14 +49,14 @@ function inLanguage(product: ApiProduct, language: Language): Product {
   };
 }
 
-export async function getProducts(language: Language): Promise<Product[]> {
+/** Several parts of a page need the same answer. `cache` asks the API once per visit. */
+export const getProducts = cache(async (language: Language): Promise<Product[]> => {
   const response = await ask("/products");
   if (!response.ok) throw new Error("Shop API has no product list");
   const products: ApiProduct[] = await response.json();
   return products.map((product) => inLanguage(product, language));
-}
+});
 
-/** The page and its title both need the product. `cache` asks the API once per visit. */
 export const getProduct = cache(
   async (slug: string, language: Language): Promise<Product | null> => {
     const response = await ask(`/products/${encodeURIComponent(slug)}`);

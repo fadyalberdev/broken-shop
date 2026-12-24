@@ -16,6 +16,10 @@ Every product in this shop is invented, so its photo is too. No photo shows a re
 | `meridian-135.jpg` | same | 2026-12-24 |
 | `canvas-carry.jpg` | same | 2026-12-24 |
 | `stilt-tripod.jpg` | same | 2026-12-24 |
+| `halcyon-35-top.jpg`, `halcyon-35-back.jpg` | same, with `halcyon-35.jpg` as the example | 2026-12-24 |
+| `scenes/hero-tall.jpg`, `scenes/hero-wide.jpg` | same, with `halcyon-35.jpg` as the example | 2026-12-24 |
+| `scenes/lane-dawn.jpg`, `lane-noon.jpg`, `lane-gold.jpg`, `lane-night.jpg` | same | 2026-12-24 |
+| `scenes/shot-oranges.jpg`, `shot-tea.jpg`, `shot-street.jpg` | same | 2026-12-24 |
 
 Files are in `apps/web/src/photos/`. A product without a photo shows an empty frame that says so.
 
@@ -26,9 +30,12 @@ Files are in `apps/web/src/photos/`. A product without a photo shows an empty fr
 - [Google's AI rules](https://policies.google.com/terms/generative-ai/use-policy) do not allow passing
   AI images off as made by a person. The footer of every page says the photos were made with AI.
 
+The places are invented too. They look like old Cairo, but no photo shows a real street, and no photo
+shows a person.
+
 ## The prompt
 
-Only the object and the paper colour change, which is why the photos look like one set.
+This one made the 12 product photos. Only the object and the paper colour change, which is why the photos look like one set.
 
 > Studio product photograph of **{object}**. The object is completely unbranded: no logo, no brand
 > name, no words or letters anywhere. Whole object visible, centred, with generous empty space around

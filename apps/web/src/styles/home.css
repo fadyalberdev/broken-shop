@@ -1,0 +1,629 @@
+/* Hero: the photo is anchored to its bottom edge, so the camera is always in view. */
+.hero {
+  position: relative;
+  height: 780px;
+  overflow: hidden;
+  background: #8d6b47;
+}
+
+.hero-photo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100%, 439px);
+  aspect-ratio: 1100 / 1956;
+  translate: -50%;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The sky is on the left of the photo in both languages, so this one says "left". */
+.hero h1 {
+  position: absolute;
+  top: 26px;
+  left: 24px;
+  width: 66%;
+  font-size: 2.95rem;
+}
+
+.hero h1:lang(ar) {
+  font-size: 2.6rem;
+}
+
+.hero-camera {
+  --long: 22px;
+  position: absolute;
+  top: 65%;
+  left: 33.5%;
+  width: 39.5%;
+  height: 17.5%;
+  color: white;
+  animation: snap 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+}
+
+@keyframes snap {
+  from {
+    scale: 1.35;
+    opacity: 0;
+  }
+}
+
+.hero-camera span {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  inset-inline-start: 0;
+  background: var(--color-ink);
+  padding: 5px 10px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.hero-actions {
+  position: absolute;
+  bottom: 24px;
+  display: flex;
+  gap: 10px;
+  inset-inline: 20px;
+}
+
+.hero-actions .button {
+  flex: 1;
+  padding-inline: 10px;
+}
+
+.hero-actions .button-line {
+  background: rgb(10 20 51 / 0.72);
+  color: white;
+}
+
+/* Find your light */
+.light {
+  transition:
+    background-color 0.6s,
+    color 0.6s;
+}
+
+.light-intro {
+  padding: 3.25rem 1.25rem 1.5rem;
+}
+
+.light-intro h2 {
+  font-size: 3.25rem;
+}
+
+.light-intro p {
+  max-width: 34ch;
+  margin-top: 0.625rem;
+}
+
+.light-scene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.light-scene img {
+  object-fit: cover;
+  object-position: 50% 60%;
+  transition: opacity 0.9s;
+}
+
+.light-scene .corners {
+  --long: 30px;
+  position: absolute;
+  inset: 18px;
+  color: white;
+}
+
+.light-times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 14px 12px 8px;
+}
+
+.light-times button {
+  display: flex;
+  min-height: 96px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.light-times i {
+  width: 34px;
+  height: 34px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+
+.light-times button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* The four buttons follow the path of the sun across the sky. */
+.light-times button:nth-child(1) {
+  padding-top: 24px;
+}
+
+.light-times button:nth-child(3) {
+  padding-top: 12px;
+}
+
+.light-times button:nth-child(4) {
+  padding-top: 30px;
+}
+
+.light-advice {
+  display: grid;
+  gap: 18px;
+  padding: 14px 20px 56px;
+}
+
+.light-advice h3 {
+  font-size: 2.1rem;
+}
+
+.light-setting {
+  margin-top: 6px;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.mini-card {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.mini-card img {
+  height: 118px;
+  object-fit: cover;
+}
+
+.mini-card bdi {
+  display: block;
+}
+
+.mini-card span {
+  padding-inline-end: 14px;
+}
+
+/* Four shelves */
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.shelf-link {
+  position: relative;
+  min-height: 276px;
+  overflow: hidden;
+}
+
+.shelf-link img {
+  top: 52px !important;
+  height: calc(100% - 52px) !important;
+  mask-image: linear-gradient(transparent, black 34%);
+  object-fit: cover;
+  transition: scale 0.6s;
+}
+
+.shelf-link:hover img {
+  scale: 1.04;
+}
+
+.shelf-link span {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 16px;
+}
+
+.shelf-link b {
+  display: block;
+  font-size: 2.25rem;
+}
+
+.shelf-link small {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.shelf-link-cameras,
+.shelf-link-gear {
+  min-height: 320px;
+  grid-column: span 2;
+}
+
+.shelf-link-cameras img,
+.shelf-link-gear img {
+  top: 64px !important;
+  height: calc(100% - 64px) !important;
+  object-position: 50% 100%;
+}
+
+.shelf-link-cameras b,
+.shelf-link-gear b {
+  font-size: 3.25rem;
+}
+
+/* The wooden camera */
+.cedar {
+  --sage: #909c84;
+  position: relative;
+  overflow: hidden;
+  background: var(--sage);
+  padding-block: 3.75rem;
+}
+
+.cedar h2 {
+  padding-inline: 1.25rem;
+  font-size: 3.5rem;
+}
+
+.cedar h2 span,
+.parts h2 span {
+  display: block;
+}
+
+.cedar .parts-photo {
+  width: 138%;
+  margin-top: -10px;
+  margin-inline-start: -19%;
+}
+
+.cedar .parts-photo::before {
+  position: absolute;
+  background: linear-gradient(var(--sage), transparent 22%, transparent 80%, var(--sage));
+  content: "";
+  inset: 0;
+}
+
+.cedar .parts-note {
+  max-width: 35rem;
+  padding-inline: 1.25rem;
+}
+
+.cedar > .button {
+  margin: 1.1rem 1.25rem 0;
+}
+
+/* First roll kit */
+.kit {
+  background: var(--color-sun);
+}
+
+.kit ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.kit li a {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-stone);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.kit li img {
+  height: 112px;
+  object-fit: cover;
+}
+
+.kit li span {
+  padding-inline-end: 12px;
+}
+
+.kit li b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.kit-total {
+  min-height: 1.1em;
+  margin-top: 22px;
+  font-size: 2.9rem;
+}
+
+/* A strip of film, with its holes drawn by two repeating gradients */
+.film {
+  background: var(--color-night);
+  color: white;
+}
+
+.strip {
+  display: flex;
+  margin-top: 26px;
+  overflow-x: auto;
+  background: #060d24;
+  padding-inline: 10px;
+  scrollbar-color: white #060d24;
+  scrollbar-width: thin;
+}
+
+.strip figure {
+  --holes: repeating-linear-gradient(
+    90deg,
+    transparent 0 9px,
+    var(--color-stone) 9px 21px,
+    transparent 21px 30px
+  );
+  flex: 0 0 264px;
+  background:
+    var(--holes) 0 9px / 100% 13px repeat-x,
+    var(--holes) 0 calc(100% - 9px) / 100% 13px repeat-x;
+  padding: 30px 6px;
+}
+
+.strip img {
+  height: 252px;
+  object-fit: cover;
+}
+
+.strip figcaption {
+  padding-top: 8px;
+  color: var(--color-sun);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero {
+    height: 1000px;
+  }
+
+  /* Past the dark window frame. */
+  .hero h1,
+  .hero h1:lang(ar) {
+    left: 11%;
+    width: 60%;
+    font-size: 3.4rem;
+  }
+
+  .shelf-link-cameras,
+  .shelf-link-gear {
+    min-height: 540px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    height: min(56vw, 860px);
+  }
+
+  .hero-photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .hero h1,
+  .hero h1:lang(ar) {
+    top: 44px;
+    left: max(5.5%, 40px);
+    width: 52%;
+    font-size: clamp(3.3rem, 6.1vw, 5.75rem);
+  }
+
+  .hero-camera {
+    --long: 30px;
+    top: 63.5%;
+    left: 60.5%;
+    width: 18.5%;
+    height: 20.5%;
+  }
+
+  .hero-actions {
+    bottom: 40px;
+    inset-inline: max(5.5%, 40px) auto;
+  }
+
+  .hero-actions .button {
+    flex: none;
+    padding-inline: 30px;
+  }
+
+  .light-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .light-scene {
+    min-height: 820px;
+    aspect-ratio: auto;
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .light-intro {
+    padding: 5rem 4rem 1.25rem;
+  }
+
+  .light-intro h2 {
+    font-size: 5rem;
+  }
+
+  .light-times {
+    padding: 20px 52px 10px;
+  }
+
+  .light-advice {
+    padding: 20px 64px 70px;
+  }
+
+  .light-advice h3 {
+    font-size: 2.75rem;
+  }
+
+  .mini-card {
+    max-width: 480px;
+    grid-template-columns: 170px 1fr;
+  }
+
+  .mini-card img {
+    height: 150px;
+  }
+
+  .shelves {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  .shelf-link {
+    min-height: 0;
+  }
+
+  .shelf-link span {
+    top: 22px;
+    inset-inline-start: 26px;
+  }
+
+  .shelf-link b,
+  .shelf-link-gear b {
+    font-size: 2.9rem;
+  }
+
+  .shelf-link-cameras {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .shelf-link-cameras b {
+    font-size: 5.75rem;
+  }
+
+  .shelf-link-cameras img {
+    top: 110px !important;
+    height: calc(100% - 110px) !important;
+    object-position: 50% 50%;
+  }
+
+  .shelf-link-gear {
+    grid-column: 2 / 4;
+  }
+
+  .shelf-link-gear small {
+    max-width: 150px;
+    line-height: 1.45;
+  }
+
+  .shelf-link-gear img {
+    top: 0 !important;
+    height: 100% !important;
+    mask-image: none;
+    object-position: 50% 62%;
+  }
+
+  /* The words sit beside the camera, on the empty part of its paper. */
+  .cedar {
+    --edge: max(2.5rem, calc(50vw - 36.25rem));
+    padding-block: 0;
+  }
+
+  .cedar h2 {
+    position: absolute;
+    top: 5rem;
+    z-index: 3;
+    padding: 0;
+    font-size: 4.4rem;
+    inset-inline-start: var(--edge);
+  }
+
+  .cedar .parts-photo {
+    width: 86%;
+    margin-top: 0;
+    margin-inline-start: 14%;
+  }
+
+  .cedar .parts-photo::before {
+    background:
+      linear-gradient(90deg, var(--sage), transparent 22%, transparent 88%, var(--sage)),
+      linear-gradient(var(--sage), transparent 16%, transparent 84%, var(--sage));
+  }
+
+  .cedar .parts-note {
+    position: absolute;
+    bottom: 9rem;
+    z-index: 3;
+    width: 300px;
+    min-height: 0;
+    padding: 0;
+    inset-inline-start: var(--edge);
+  }
+
+  .cedar > .button {
+    position: absolute;
+    bottom: 4.4rem;
+    z-index: 3;
+    margin: 0;
+    inset-inline-start: var(--edge);
+  }
+
+  .kit ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .kit li a {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0;
+  }
+
+  .kit li img {
+    height: 250px;
+  }
+
+  .kit li span {
+    padding: 18px 20px 22px;
+  }
+
+  .kit-total {
+    margin-top: 34px;
+    font-size: 4.5rem;
+  }
+
+  .strip {
+    padding-inline: 34px;
+  }
+
+  .strip figure {
+    flex-basis: 334px;
+  }
+
+  .strip figure:first-child {
+    margin-inline-start: auto;
+  }
+
+  .strip figure:last-child {
+    margin-inline-end: auto;
+  }
+
+  .strip img {
+    height: 322px;
+  }
+}

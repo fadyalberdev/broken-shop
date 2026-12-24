@@ -15,10 +15,10 @@ export default function ShopError({ error, retry }: { error: unknown; retry: () 
   }, [error]);
 
   return (
-    <div role="alert" className="max-w-xl py-16">
-      <h1 className="product-title">{words.errorTitle}</h1>
-      <p className="mt-3 text-ink-soft">{words.errorText}</p>
-      <button type="button" onClick={() => retry()} className="button mt-8">
+    <div role="alert" className="wrap notice">
+      <h1 className="display heading">{words.errorTitle}</h1>
+      <p className="lead">{words.errorText}</p>
+      <button type="button" onClick={() => retry()} className="button button-ink">
         {words.tryAgain}
       </button>
     </div>

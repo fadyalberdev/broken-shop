@@ -6,17 +6,36 @@ Raw notes for the course. Everything here points at real code in this repository
 
 - The product list is a real list (`<ul>`), each product is a real link (`<a>`), and the page has one
   `<h1>`. A screen reader and a keyboard understand the page without seeing it.
-- `globals.css` holds the colours, type sizes and the grid. Look for `.contact-sheet`.
+- `globals.css` holds the colours and the parts every page shares. `src/styles/` has one file for each
+  kind of page.
 
 ## Layout: one grid, three shapes
 
-`.contact-sheet` has one column on a phone, two on a tablet and three on a computer. The first product
-takes two columns and two rows on a computer. The change happens at `@media (min-width: …)`.
+`.shelf` (in `shop.css`) has two columns on a phone and four on a computer. Some products take two
+columns, so the page has a rhythm. The change happens at `@media (min-width: 900px)`.
 
 ## Components
 
-A component is a piece of page you can use again. `ProductPhoto` is used on the list and on the
-product page. It also decides what to show when a photo does not exist, so no page has to.
+A component is a piece of page you can use again. `CameraParts` puts numbered pins on a photo. The home
+page uses it for the wooden camera, and the product pages use it for others.
+
+Most components run on the server and send finished HTML. Files that start with `"use client"` also
+run in the browser, because they react to a press: `LightPicker`, `ExposureTool`, `ShopShelf`.
+
+## State: what the page remembers
+
+`ExposureTool` remembers three numbers: the scene, the opening and the shutter. Everything else (the
+needle, the brightness, the advice) is worked out from them each time, so the parts can never disagree.
+The sum itself is in `lib/exposure.ts`, without any page around it, so it is easy to test.
+
+`ShopShelf` keeps the chosen category in the address (`?category=film`) and not in memory. That is why
+a link to only the films can be shared, and why the home page can open the shop on one shelf.
+
+## One slow part must not stop the page
+
+Names and prices come from the database, also on the home page. `ProductLabel` sits inside
+`<Suspense>`: the page opens at once and the price arrives when the server answers. If the server is
+down, the home page still opens, only without prices. A test turns the server off to prove it.
 
 ## Left-to-right and right-to-left
 
@@ -31,8 +50,10 @@ or "right":
 
 Things that do not turn around by themselves:
 
-- **Arrows.** The back arrow is flipped with `rtl:-scale-x-100`. The camera photos are not flipped.
-- **Letter spacing.** Arabic letters join, so it must be 0. See `.headline:lang(ar)`.
+- **Photos.** They are never flipped, because a mirrored camera is a wrong camera. Marks that sit on a
+  photo, like the pins, do use `left`: they belong to the photo and not to the text.
+- **Line height.** Arabic letters have marks above and below, so lines need more room. See
+  `.display:lang(ar)`.
 - **Sizes like 4×5.** The `×` has no direction of its own, so in Arabic text the browser showed `5×4`,
   a different size. Two invisible characters in `seed.py` keep the order. We found this by looking at
   the screenshot, then wrote a test for it.

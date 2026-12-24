@@ -37,7 +37,7 @@ You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral
    npm run dev -- --port 3010
    ```
 
-4. Open http://localhost:3010. It opens in English or Arabic, whichever your browser asks for. The first product should cost $289.00.
+4. Open http://localhost:3010. It opens in English or Arabic, whichever your browser asks for. The camera in the first photo should cost $289.
 
 ## See the database change the page
 
