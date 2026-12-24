@@ -2,7 +2,7 @@
 
 import { useOptimistic, useState, useTransition, type ReactNode } from "react";
 
-import { removeFromBag, setQuantity, type Problem } from "@/lib/bag-actions";
+import { removeFromBag, setQuantity, type Problem } from "@/lib/shop-actions";
 import type { Words } from "@/lib/dictionaries";
 
 const QUANTITIES = [1, 2, 3, 4, 5, 6, 7, 8, 9]; // the API and the database refuse more

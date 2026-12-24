@@ -1,5 +1,5 @@
 import os
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 
 import pytest
 
@@ -16,6 +16,8 @@ from sqlalchemy.orm import Session
 
 from app.db import get_engine
 from app.main import app
+from app.seed import seed
+from tests.visitor import Visitor
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -30,7 +32,12 @@ def tables() -> None:
 @pytest.fixture
 def session() -> Iterator[Session]:
     with Session(get_engine()) as session:
-        session.execute(text("TRUNCATE products, coupons, sandboxes, cart_items RESTART IDENTITY"))
+        session.execute(
+            text(
+                "TRUNCATE products, coupons, sandboxes, cart_items,"
+                " orders, order_items, payments, events RESTART IDENTITY"
+            )
+        )
         session.commit()
         yield session
 
@@ -38,3 +45,9 @@ def session() -> Iterator[Session]:
 @pytest.fixture
 def client() -> TestClient:
     return TestClient(app)
+
+
+@pytest.fixture
+def arrive(client: TestClient, session: Session) -> Callable[[], Visitor]:
+    seed(session)
+    return lambda: Visitor(client)

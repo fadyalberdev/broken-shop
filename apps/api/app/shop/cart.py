@@ -2,7 +2,7 @@
 
 from collections.abc import Sequence
 from datetime import timedelta
-from typing import Annotated
+from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -11,7 +11,8 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.db import SessionDep
-from app.shop.models import MAX_QUANTITY, CartItem, Coupon, Product, Sandbox
+from app.shop.events import log
+from app.shop.models import MAX_QUANTITY, CartItem, Coupon, Order, Product, Sandbox
 from app.shop.router import ProductOut
 
 router = APIRouter(prefix="/shop", tags=["cart"])
@@ -80,6 +81,18 @@ def sandbox_to_change(session: SessionDep, sandbox_id: SandboxId) -> Sandbox:
 
 ReadDep = Annotated[Sandbox, Depends(sandbox_to_read)]
 ChangeDep = Annotated[Sandbox, Depends(sandbox_to_change)]
+
+
+def close_unpaid_order(session: Session, sandbox: Sandbox) -> None:
+    session.execute(delete(Order).where(Order.sandbox_id == sandbox.id, Order.paid_at.is_(None)))
+
+
+def _save(session: Session, sandbox: Sandbox, kind: str, **data: Any) -> CartOut:
+    """An unpaid order is a copy of the bag. When the bag changes, the old copy may not be paid."""
+    close_unpaid_order(session, sandbox)
+    log(session, sandbox, kind, **data)
+    session.commit()
+    return read_cart(session, sandbox)
 
 
 def read_cart(session: Session, sandbox: Sandbox) -> CartOut:
@@ -154,8 +167,7 @@ def add_items(wanted: AddItems, session: SessionDep, sandbox: ChangeDep) -> Cart
             raise HTTPException(status_code=409, detail="too_many")
         else:
             item.quantity += 1
-    session.commit()
-    return read_cart(session, sandbox)
+    return _save(session, sandbox, "cart.added", products=sorted(wanted.slugs))
 
 
 def _item(session: Session, sandbox: Sandbox, slug: str) -> CartItem | None:
@@ -175,18 +187,17 @@ def set_quantity(
     if item is None:
         raise HTTPException(status_code=404, detail="not_in_cart")
     item.quantity = wanted.quantity
-    session.commit()
-    return read_cart(session, sandbox)
+    return _save(session, sandbox, "cart.quantity_set", product=slug, quantity=wanted.quantity)
 
 
 @router.delete("/cart/items/{slug}")
 def remove_item(slug: str, session: SessionDep, sandbox: ChangeDep) -> CartOut:
     """Removing something that is already gone is fine: the result is the same."""
     item = _item(session, sandbox, slug)
-    if item is not None:
-        session.delete(item)
-        session.commit()
-    return read_cart(session, sandbox)
+    if item is None:
+        return read_cart(session, sandbox)
+    session.delete(item)
+    return _save(session, sandbox, "cart.removed", product=slug)
 
 
 @router.put("/cart/coupon")
@@ -195,12 +206,10 @@ def apply_coupon(wanted: ApplyCoupon, session: SessionDep, sandbox: ChangeDep) -
     if coupon is None:
         raise HTTPException(status_code=404, detail="unknown_coupon")
     sandbox.coupon_code = coupon.code
-    session.commit()
-    return read_cart(session, sandbox)
+    return _save(session, sandbox, "coupon.applied", code=coupon.code)
 
 
 @router.delete("/cart/coupon")
 def remove_coupon(session: SessionDep, sandbox: ChangeDep) -> CartOut:
     sandbox.coupon_code = None
-    session.commit()
-    return read_cart(session, sandbox)
+    return _save(session, sandbox, "coupon.removed")

@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 
-import { applyCoupon } from "@/lib/bag-actions";
+import { applyCoupon } from "@/lib/shop-actions";
 import type { Words } from "@/lib/dictionaries";
 
 export function CouponForm({ words }: { words: Words["bag"] }) {

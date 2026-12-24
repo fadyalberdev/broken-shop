@@ -1,7 +1,19 @@
 from datetime import datetime
+from typing import Any
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, func
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -65,3 +77,65 @@ class CartItem(Base):
     )
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"), primary_key=True)
     quantity: Mapped[int]
+
+
+class Order(Base):
+    """What was in the bag when the visitor went to pay. Prices are copied, so they never move."""
+
+    __tablename__ = "orders"
+    __table_args__ = (
+        Index(
+            "orders_one_unpaid", "sandbox_id", unique=True, postgresql_where=text("paid_at IS NULL")
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sandbox_id: Mapped[UUID] = mapped_column(
+        ForeignKey("sandboxes.id", ondelete="CASCADE"), index=True
+    )
+    subtotal_cents: Mapped[int]
+    coupon_code: Mapped[str | None] = mapped_column(String(20))
+    percent_off: Mapped[int | None]
+    discount_cents: Mapped[int]
+    total_cents: Mapped[int]
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class OrderItem(Base):
+    __tablename__ = "order_items"
+
+    order_id: Mapped[int] = mapped_column(
+        ForeignKey("orders.id", ondelete="CASCADE"), primary_key=True
+    )
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.id"), primary_key=True)
+    quantity: Mapped[int]
+    line_cents: Mapped[int]
+
+
+class Payment(Base):
+    """One row for each attempt. The database itself refuses the same attempt twice."""
+
+    __tablename__ = "payments"
+    __table_args__ = (UniqueConstraint("order_id", "attempt", name="payments_one_per_attempt"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_id: Mapped[int] = mapped_column(ForeignKey("orders.id", ondelete="CASCADE"))
+    attempt: Mapped[int]
+    succeeded: Mapped[bool]
+    amount_cents: Mapped[int]
+
+
+class Event(Base):
+    """The activity log: what happened in one sandbox, in order."""
+
+    __tablename__ = "events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sandbox_id: Mapped[UUID] = mapped_column(
+        ForeignKey("sandboxes.id", ondelete="CASCADE"), index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.clock_timestamp()
+    )
+    kind: Mapped[str] = mapped_column(String(40))
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB)

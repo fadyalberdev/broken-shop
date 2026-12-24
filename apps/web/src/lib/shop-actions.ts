@@ -1,19 +1,23 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
 
+import { isLanguage, type Language } from "./languages";
 import { currentSandbox, rememberSandbox } from "./sandbox";
-import { callShop } from "./shop-api";
+import { callShop, getOrder } from "./shop-api";
 
 /** What went wrong, as a key for the dictionary. Null means it worked. */
 export type Problem = "sold_out" | "too_many" | "unknown_coupon" | "failed" | null;
 export type AddResult = { problem: Problem } | null;
 export type CouponResult = { problem: Problem; code: string } | null;
 
+export type PayResult = { problem: Problem; paid: boolean } | null;
+
 type Change = { method: string; path: string; body?: unknown };
 
 async function send(sandbox: string, { path, ...request }: Change): Promise<string | null> {
-  const response = await callShop(`/cart${path}`, { ...request, sandbox });
+  const response = await callShop(path, { ...request, sandbox });
   if (response.ok) return null;
   const { detail } = await response.json();
   return typeof detail === "string" ? detail : "failed";
@@ -40,7 +44,7 @@ async function change(request: Change): Promise<Problem> {
 
 /** The first thing a visitor adds also opens their private bag. */
 export async function addToBag(slugs: string[]): Promise<AddResult> {
-  const request = { method: "POST", path: "/items", body: { slugs } };
+  const request = { method: "POST", path: "/cart/items", body: { slugs } };
   try {
     const sandbox = await currentSandbox();
     let error = sandbox ? await send(sandbox, request) : "no_sandbox";
@@ -60,7 +64,7 @@ export async function addToBag(slugs: string[]): Promise<AddResult> {
   }
 }
 
-const itemPath = (slug: string) => `/items/${encodeURIComponent(slug)}`;
+const itemPath = (slug: string) => `/cart/items/${encodeURIComponent(slug)}`;
 
 export async function setQuantity(slug: string, quantity: number): Promise<Problem> {
   return change({ method: "PUT", path: itemPath(slug), body: { quantity } });
@@ -72,10 +76,39 @@ export async function removeFromBag(slug: string): Promise<Problem> {
 
 export async function applyCoupon(_: CouponResult, form: FormData): Promise<CouponResult> {
   const code = String(form.get("code") ?? "");
-  const problem = await change({ method: "PUT", path: "/coupon", body: { code } });
+  const problem = await change({ method: "PUT", path: "/cart/coupon", body: { code } });
   return { problem, code: problem ? code : "" };
 }
 
 export async function removeCoupon(): Promise<void> {
-  await change({ method: "DELETE", path: "/coupon" });
+  await change({ method: "DELETE", path: "/cart/coupon" });
+}
+
+/** Turns the bag into an order and goes to the page where it can be paid. */
+export async function checkOut(language: Language): Promise<{ problem: Problem }> {
+  let order: { id: number };
+  try {
+    const sandbox = await currentSandbox();
+    const response = sandbox && (await callShop("/orders", { method: "POST", sandbox }));
+    if (!response || !response.ok) {
+      refresh();
+      return { problem: "failed" };
+    }
+    order = await response.json();
+  } catch (error) {
+    console.error(error);
+    return { problem: "failed" };
+  }
+  redirect(`/${isLanguage(language) ? language : "en"}/orders/${order.id}`);
+}
+
+export async function pay(order: number, attempt: number, form: FormData): Promise<PayResult> {
+  const problem = await change({
+    method: "POST",
+    path: `/orders/${encodeURIComponent(order)}/pay`,
+    body: { attempt, card: form.get("card") },
+  });
+  // Read again, and not guessed: the same press may have been answered before.
+  const now = problem ? null : await getOrder(String(order), "en").catch(() => null);
+  return { problem, paid: now?.paid ?? false };
 }

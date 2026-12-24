@@ -9,37 +9,11 @@ from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.seed import seed
 from app.shop.cart import MAX_NEW_SANDBOXES_A_MINUTE, SANDBOX_LIFE
 from app.shop.models import CartItem, Product, Sandbox
+from tests.visitor import Visitor
 
 CAMERA, FILM, SOLD_OUT = "halcyon-35", "noon-200", "boxwood-66"
-
-
-class Visitor:
-    def __init__(self, client: TestClient) -> None:
-        self.client = client
-        self.id = client.post("/shop/sandboxes").json()["id"]
-
-    def ask(self, method: str, path: str = "", json: Any = None) -> Any:
-        return self.client.request(
-            method, f"/shop/cart{path}", json=json, headers={"X-Sandbox-Id": self.id}
-        )
-
-    def add(self, *slugs: str) -> Any:
-        return self.ask("POST", "/items", {"slugs": slugs})
-
-    def cart(self) -> Any:
-        return self.ask("GET").json()
-
-    def quantities(self) -> dict[str, int]:
-        return {item["product"]["slug"]: item["quantity"] for item in self.cart()["items"]}
-
-
-@pytest.fixture
-def arrive(client: TestClient, session: Session) -> Callable[[], Visitor]:
-    seed(session)
-    return lambda: Visitor(client)
 
 
 def price(session: Session, slug: str) -> int:
