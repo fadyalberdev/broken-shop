@@ -19,6 +19,15 @@
   font-size: 1.5rem;
 }
 
+/* The ring lies outside the button, so it has to stand out from what is behind the button. */
+.on-call :focus-visible {
+  outline-color: white;
+}
+
+.on-call :is(.replies, .end-card) :focus-visible {
+  outline-color: var(--color-ink);
+}
+
 .on-call .lead {
   text-wrap: pretty;
 }

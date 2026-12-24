@@ -25,10 +25,15 @@ async function hurryUntil(page: Page, check: () => Promise<void>) {
 }
 
 test("a robot player finishes a shift with clicks only", async ({ page }) => {
+  const databaseFiles: string[] = [];
+  page.on("request", (request) => {
+    if (/\.data(\.gz)?$/.test(request.url())) databaseFiles.push(request.url());
+  });
   await startShift(page);
   await press(page, "Look into it");
   for (const question of [/ order\?/, / pay\?/, /What happened/, /Is it only/])
     await press(page, question);
+  expect(databaseFiles).toEqual(["http://localhost:3011/on-call/pglite.data.gz"]); // packed only
   await expect(page.locator(".receipt")).toHaveCount(4);
   await expect(page.getByText("3 seconds apart")).toBeVisible();
   await press(page, "I know what to fix");
