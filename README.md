@@ -8,6 +8,10 @@ order with a practice payment. The photos were
 Three bugs are planted on purpose. They are off for everyone, and `/en/bugs` switches them on for your own
 visit only. In the code they are marked `PLANTED BUG`.
 
+`/en/on-call` is a two-minute game: the shop charges people twice, and you find out why, stop it, repair it and
+answer the customers. Its records are a real Postgres that runs inside the visitor's browser
+([PGlite](https://pglite.dev)). The rules are in `apps/web/src/on-call`, and `?night=4821` always plays the same night.
+
 ```
 browser  ->  apps/web (Next.js)  ->  apps/api (FastAPI)  ->  Postgres
 ```

@@ -30,7 +30,7 @@ for (const language of ["en", "ar"]) {
         expect(await covered(page), `${page.url()} at ${width}px`).toEqual([]);
       }
     };
-    for (const path of ["", "/shop", "/bugs", "/products/noon-200"]) {
+    for (const path of ["", "/shop", "/bugs", "/on-call", "/products/noon-200"]) {
       await page.goto(`${SHOP}/${language}${path}`);
       await check();
     }
