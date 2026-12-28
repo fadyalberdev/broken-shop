@@ -4,7 +4,10 @@ import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/money";
 import type { Game, Moment } from "@/on-call/game";
 import type { Incident } from "@/on-call/incident";
+import { scoreReply } from "@/on-call/reply-score";
 import { clock, words } from "@/on-call/words";
+
+import { AnswerScore } from "./answer-score";
 
 /** People who wrote at the same moment share one line. */
 function storyOf(game: Game, incident: Incident) {
@@ -44,6 +47,7 @@ function storyOf(game: Game, incident: Incident) {
 export function EndCard({
   incident,
   game,
+  reply,
   seed,
   shopLink,
   onAgain,
@@ -51,6 +55,7 @@ export function EndCard({
 }: {
   incident: Incident;
   game: Game;
+  reply: string;
   seed: number;
   shopLink: string;
   onAgain: () => void;
@@ -61,7 +66,8 @@ export function EndCard({
     window.scrollTo({ top: 0, behavior: "instant" });
     heading.current?.focus({ preventScroll: true });
   }, []);
-  const reply = incident.replies.find(({ id }) => id === game.reply)!;
+  const result = scoreReply(incident.answer, reply);
+  const { score, outOf, mistakes } = result;
   const missed = incident.missed(game);
   return (
     <div className="wrap shift-end">
@@ -75,9 +81,9 @@ export function EndCard({
         <ul className="end-facts">
           <li>{words.end.left(game.left)}</li>
           {game.lostCents > 0 && <li>{words.end.lost(formatPrice(game.lostCents, "en"))}</li>}
-          <li>{reply.verdict}</li>
+          <li>{words.end.answer(score, outOf)}</li>
         </ul>
-        <p>{reply.why}</p>
+        <p>{words.end.verdict(score, outOf, mistakes.length)}</p>
         <div className="end-buttons">
           <button type="button" className="button button-ink" onClick={onAgain}>
             {words.end.again}
@@ -89,10 +95,11 @@ export function EndCard({
         <Link href={shopLink}>{words.backToShop}</Link>
       </div>
       <div className="end-notes">
+        <AnswerScore reply={reply} result={result} />
         <section>
           <h2 className="display">{words.end.missed}</h2>
           {missed.length === 0 ? (
-            <p>{words.end.nothingMissed}</p>
+            <p>{score === outOf ? words.end.nothingMissed : words.end.onlyAnswer}</p>
           ) : (
             <ul>
               {missed.map((note) => (

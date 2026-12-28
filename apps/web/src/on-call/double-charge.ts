@@ -1,5 +1,6 @@
 import { formatPrice } from "@/lib/money";
 
+import { doubleChargeAnswer } from "./double-charge.answer";
 import type { Incident } from "./incident";
 
 const money = (cents: string | number) => formatPrice(Number(cents), "en");
@@ -262,26 +263,18 @@ export const doubleCharge: Incident = {
     {
       id: "clear",
       text: "We charged you twice for one order. That was our mistake, not yours. The second payment is on its way back and your bank should show it within a few days. We also fixed the cause.",
-      good: true,
-      verdict: "Good reply",
-      why: "It says what happened, whose mistake it was, where the money is and that it is fixed.",
     },
     {
       id: "polite",
       text: "We are so sorry for any inconvenience! Your happiness means everything to us. Our team is looking into your case and will get back to you as soon as possible. Thank you for your patience.",
-      good: false,
-      verdict: "Kind, but empty",
-      why: "It is polite, but nobody learns whether they get their money back. They will all write again.",
     },
     {
       id: "promise",
       text: "Good news, the money is back in your account already! This happens when Pay is pressed two times, so next time please press it once and wait for the page to finish loading.",
-      good: false,
-      verdict: "Not true",
-      why: "A bank needs days to show the money, so this promise breaks today. It also blames the customer for our mistake.",
     },
   ],
-  missed: ({ moments, customers, reply }) => {
+  answer: doubleChargeAnswer,
+  missed: ({ moments, customers }) => {
     const notes: string[] = [];
     const fixes = moments.filter((moment) => moment.what === "fix");
     const firstStop = fixes.find(({ stopped }) => stopped);
@@ -300,8 +293,6 @@ export const doubleCharge: Incident = {
       notes.push(
         `${late} more ${late === 1 ? "person was" : "people were"} charged twice before you stopped the cause.`,
       );
-    if (reply !== "clear")
-      notes.push("The best reply says what happened, whose mistake it was and where the money is.");
     return notes;
   },
 };

@@ -110,7 +110,7 @@ export function useShift(incident: Incident) {
     send({ type: "tick" });
   });
 
-  const running = phase === "playing" && !paused && !game?.reply;
+  const running = phase === "playing" && !paused && game?.reply === undefined;
   useEffect(() => {
     if (!running) return;
     const clock = setInterval(() => tick(), 1000);
@@ -141,7 +141,8 @@ export function useShift(incident: Incident) {
       const outcome = await ask((from) => from.fix(id, now));
       if (outcome) send({ type: "act", action: { at: now, do: "fix", id, ...outcome } });
     },
-    reply: (id: string) => send({ type: "act", action: { at: now, do: "reply", id } }),
+    reply: (text: string) => send({ type: "act", action: { at: now, do: "reply", text } }),
+    pause: () => send({ type: "pause" }),
     togglePause: () => send({ type: paused ? "resume" : "pause" }),
   };
 }

@@ -48,6 +48,12 @@ export const words = {
     title: "What do you tell them?",
     text: "The same answer goes to everyone who wrote in.",
     send: "Send this",
+    write: "Write my own",
+    ownLabel: "Your answer to everyone",
+    ownHint: "In English. Small typing mistakes are fine. The clock is stopped while you write.",
+    sendOwn: "Send my answer",
+    tooShort: "Write at least a few words first.",
+    onlyEnglish: "The game can only read English for now. Arabic is coming soon.",
   },
   end: {
     title: (time: string) => `Fixed in ${time}`,
@@ -56,8 +62,22 @@ export const words = {
         ? "Nobody gave up"
         : `${count} ${count === 1 ? "customer" : "customers"} gave up waiting`,
     lost: (money: string) => `${money} of orders lost`,
+    answer: (score: number, outOf: number) => `Answer: ${score} out of ${outOf}`,
+    verdict: (score: number, outOf: number, mistakes: number) => {
+      if (mistakes > 0) return "Something in your answer should not be there.";
+      if (score === outOf)
+        return "They know what happened, where their money is and that it is over.";
+      if (score * 2 >= outOf) return "Good, but not everything they need is there.";
+      return score > 0 ? "Most of what they need is missing." : "They still know nothing new.";
+    },
+    points: "Your answer, point by point",
+    youWrote: "You wrote:",
+    sayFor: "For example:",
+    ofPoints: (points: number, worth: number) => `${points} of ${worth} points`,
+    lostPoints: (points: number) => `${points} points lost`,
     missed: "What you could have done better",
     nothingMissed: "Nothing. That was a clean shift.",
+    onlyAnswer: "Only the answer. The rest of your shift was clean.",
     timeline: "Your shift",
     night: (seed: number) => `Night ${seed}`,
     again: "Play another night",

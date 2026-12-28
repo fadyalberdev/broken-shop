@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { Game } from "@/on-call/game";
 import type { Finding, Incident } from "@/on-call/incident";
@@ -151,32 +151,103 @@ export function FixStep({
   );
 }
 
+/** What keeps an answer from being sent. A score for it would tell the player nothing. */
+function problemWith(text: string) {
+  if (/\p{Script=Arabic}/u.test(text)) return words.reply.onlyEnglish;
+  if ((text.match(/\p{L}+/gu) ?? []).length < 3) return words.reply.tooShort;
+}
+
+function OwnAnswer({
+  draft,
+  onDraft,
+  onReply,
+}: {
+  draft: string;
+  onDraft: (text: string) => void;
+  onReply: (text: string) => void;
+}) {
+  const [problem, setProblem] = useState<string>();
+  const box = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => box.current?.focus(), []);
+  return (
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        const found = problemWith(draft);
+        setProblem(found);
+        if (found) box.current?.focus();
+        else onReply(draft.trim());
+      }}
+    >
+      <label htmlFor="own-answer">{words.reply.ownLabel}</label>
+      <p id="own-hint">{words.reply.ownHint}</p>
+      <textarea
+        ref={box}
+        id="own-answer"
+        rows={6}
+        maxLength={600}
+        value={draft}
+        aria-describedby="own-hint own-problem"
+        aria-invalid={!!problem}
+        onChange={(event) => {
+          setProblem(undefined);
+          onDraft(event.target.value);
+        }}
+      />
+      <p id="own-problem" role="alert">
+        {problem}
+      </p>
+      <button type="submit" className="button button-ink">
+        {words.reply.sendOwn}
+      </button>
+    </form>
+  );
+}
+
 export function ReplyStep({
   incident,
   order,
+  draft,
+  onDraft,
   onReply,
 }: {
   incident: Incident;
   order: string[];
-  onReply: (id: string) => void;
+  /** The player's own text, or undefined as long as they do not want to write. */
+  draft: string | undefined;
+  onDraft: (text: string) => void;
+  onReply: (text: string) => void;
 }) {
   return (
     <>
       <p className="lead">{words.reply.text}</p>
       <ul className="replies">
-        {order.map((id, index) => (
-          <li key={id}>
-            <p id={`reply-${index}`}>{incident.replies.find((reply) => reply.id === id)!.text}</p>
-            <button
-              type="button"
-              className="button button-ink"
-              aria-describedby={`reply-${index}`}
-              onClick={() => onReply(id)}
-            >
-              {words.reply.send}
+        {order.map((id, index) => {
+          const { text } = incident.replies.find((reply) => reply.id === id)!;
+          return (
+            <li key={id}>
+              <p id={`reply-${index}`}>{text}</p>
+              <button
+                type="button"
+                className="button button-ink"
+                aria-describedby={`reply-${index}`}
+                onClick={() => onReply(text)}
+              >
+                {words.reply.send}
+              </button>
+            </li>
+          );
+        })}
+        <li className="own-answer">
+          {draft === undefined ? (
+            <button type="button" className="button button-line" onClick={() => onDraft("")}>
+              {words.reply.write}
             </button>
-          </li>
-        ))}
+          ) : (
+            <OwnAnswer draft={draft} onDraft={onDraft} onReply={onReply} />
+          )}
+        </li>
       </ul>
     </>
   );
