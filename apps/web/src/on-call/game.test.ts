@@ -18,7 +18,7 @@ const rule = (at: number, owed: number): Action => ({
   stillBroken: false,
   owed,
 });
-const reply = (at: number): Action => ({ at, do: "reply", id: "clear" });
+const reply = (at: number): Action => ({ at, do: "reply", text: "Hi" });
 
 describe("the night", () => {
   it("is the same for the same seed and different for another", () => {
@@ -77,6 +77,6 @@ describe("a game", () => {
 
   it("can still be finished after everyone has left", () => {
     const actions = [rule(1000, 10), refund(1001, false), reply(1002)];
-    expect(play(night, actions, 1002).reply).toBe("clear");
+    expect(play(night, actions, 1002).reply).toBe("Hi");
   });
 });

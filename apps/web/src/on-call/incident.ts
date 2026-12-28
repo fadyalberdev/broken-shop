@@ -1,4 +1,5 @@
 import type { Game } from "./game";
+import type { AnswerRules } from "./reply-score";
 
 export type Product = { name: string; cents: number };
 
@@ -22,7 +23,7 @@ export type Check = {
 /** What a fix really does is decided by its SQL. The words never say whether it worked. */
 export type Fix = { id: string; name: string; what: string; sql: string; after: string };
 
-export type Reply = { id: string; text: string; good: boolean; verdict: string; why: string };
+export type Reply = { id: string; text: string };
 
 /**
  * Everything that makes one incident different from another. The game itself knows none of it.
@@ -45,7 +46,9 @@ export type Incident = {
   fixes: Fix[];
   broken: string;
   stopped: string;
+  /** Ready answers for a player who does not want to write. They are scored like any other. */
   replies: Reply[];
+  answer: AnswerRules;
   /** What the player could have done better, for the end card. */
   missed: (game: Game) => string[];
 };

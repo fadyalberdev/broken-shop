@@ -60,7 +60,7 @@ export function nightFrom(incident: Incident, seed: number): Night {
 export type Action = { at: number } & (
   | { do: "check"; id: string }
   | { do: "fix"; id: string; stillBroken: boolean; owed: number }
-  | { do: "reply"; id: string }
+  | { do: "reply"; text: string }
 );
 
 export type Customer = Sale & {
@@ -72,9 +72,9 @@ export type Customer = Sale & {
 
 export type Moment = { at: number } & (
   | { what: "wrote" | "left"; name: string }
-  | { what: "check" | "reply"; id: string }
+  | { what: "check"; id: string }
   | { what: "fix"; id: string; stopped: boolean; repaired: number }
-  | { what: "solved" }
+  | { what: "solved" | "reply" }
 );
 
 export type Game = {
@@ -87,6 +87,7 @@ export type Game = {
   owed: number;
   stopped: boolean;
   solvedAt?: number;
+  /** The words that went to the customers. */
   reply?: string;
   moments: Moment[];
 };
@@ -105,7 +106,7 @@ export function play(night: Night, actions: Action[], now: number): Game {
 
   const owed = () => customers.filter(({ refunded }) => !refunded).length;
 
-  for (; second <= now && !reply; second++) {
+  for (; second <= now && reply === undefined; second++) {
     for (const sale of night.sales) {
       const wroteAt = Math.max(0, sale.boughtAt);
       // Once the cause is gone, pressing twice costs nothing and there is nothing to write about.
@@ -119,7 +120,7 @@ export function play(night: Night, actions: Action[], now: number): Game {
       moments.push({ at: second, what: "left", name: customer.name });
     }
     for (const action of actions) {
-      if (action.at !== second || reply) continue;
+      if (action.at !== second || reply !== undefined) continue;
       if (action.do === "check") {
         moments.push({ at: second, what: "check", id: action.id });
       } else if (action.do === "fix") {
@@ -133,15 +134,15 @@ export function play(night: Night, actions: Action[], now: number): Game {
           moments.push({ at: second, what: "solved" });
         }
       } else if (solvedAt !== undefined) {
-        reply = action.id;
-        moments.push({ at: second, what: "reply", id: action.id });
+        reply = action.text;
+        moments.push({ at: second, what: "reply" });
       }
     }
   }
 
   const gone = customers.filter(({ leftAt }) => leftAt !== undefined);
   return {
-    now: reply ? second - 1 : now,
+    now: reply !== undefined ? second - 1 : now,
     customers,
     waiting: customers.length - gone.length,
     left: gone.length,

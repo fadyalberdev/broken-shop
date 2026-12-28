@@ -46,8 +46,72 @@ test("a robot player finishes a shift with clicks only", async ({ page }) => {
   await page.locator(".replies li", { hasText: "our mistake" }).getByRole("button").click();
   await expect(page.getByRole("heading", { name: /^Fixed in \d:\d\d$/ })).toBeVisible();
   await expect(page.getByText("Nobody gave up")).toBeVisible();
-  await expect(page.getByText("Good reply")).toBeVisible();
+  await expect(page.getByText("Answer: 10 out of 10")).toBeVisible();
   await expect(page.getByText("That was a clean shift")).toBeVisible();
+});
+
+/** Fixes everything, and opens the box for an own answer. */
+async function startWriting(page: Page) {
+  await startShift(page);
+  await press(page, "Fix");
+  await press(page, /One order, one payment/);
+  await expect(cause(page)).toContainText("Stopped");
+  await press(page, /Send the extra money back/);
+  await press(page, "Answer the customers");
+  await press(page, "Write my own");
+  const box = page.getByLabel("Your answer to everyone");
+  await expect(box).toBeFocused();
+  return box;
+}
+
+test("a player writes an answer and sees every point of it", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  const box = await startWriting(page);
+  await expect(page.getByText("The clock is stopped.")).toBeVisible();
+
+  await press(page, "Send my answer");
+  await expect(page.getByRole("alert")).toHaveText("Write at least a few words first.");
+  await box.fill("خصمنا منك مرتين بالغلط");
+  await press(page, "Send my answer");
+  await expect(page.getByRole("alert")).toContainText("only read English");
+
+  await box.fill("We’ve charged you 2 times.");
+  await press(page, "Look"); // going back to read something again must not lose the text
+  await press(page, "Answer");
+  await expect(box).toHaveValue("We’ve charged you 2 times.");
+  await box.fill("We’ve charged you 2 times. The money is already in your account!");
+  await expectNothingSticksOut(page);
+  await press(page, "Send my answer");
+
+  await expect(page.getByText("Answer: 0 out of 10")).toBeVisible();
+  const points = page.locator(".answer-score li");
+  await expect(points).toHaveCount(6);
+  await expect(points.first()).toContainText("4 points lost");
+  await expect(points.first()).toContainText("The money is already in your account");
+  await expect(points.nth(1)).toContainText("2 of 2 points");
+  await expect(points.nth(1)).toContainText("We’ve charged you 2 times");
+  await expect(points.last()).toContainText("For example:");
+  await expectNothingSticksOut(page);
+});
+
+test("the examples from the end card are worth full marks", async ({ page }) => {
+  const box = await startWriting(page);
+  await box.fill("Sorry, no idea what happened here.");
+  await press(page, "Send my answer");
+  const examples = await page.locator(".answer-score li p:last-child q").allTextContents();
+  expect(examples).toHaveLength(5);
+  await press(page, "Try this night again");
+  await expect(page.locator(".letter")).toHaveCount(3);
+  await press(page, "Fix");
+  await press(page, /One order, one payment/);
+  await expect(cause(page)).toContainText("Stopped");
+  await press(page, /Send the extra money back/);
+  await press(page, "Answer the customers");
+  await press(page, "Write my own");
+  await expect(box).toHaveValue("");
+  await box.fill(examples.join(" "));
+  await press(page, "Send my answer");
+  await expect(page.getByText("Answer: 10 out of 10")).toBeVisible();
 });
 
 test("giving the money back does not solve it while the cause is there", async ({ page }) => {

@@ -53,10 +53,12 @@ function newsFrom(game: Game) {
 export function OnCallGame({ shopLink }: { shopLink: string }) {
   const shift = useShift(incident);
   const [step, setStep] = useState<Step>("read");
+  const [draft, setDraft] = useState<string>();
   const { phase, game, night } = shift;
 
   function start(seed: number) {
     setStep("read");
+    setDraft(undefined);
     shift.start(seed);
   }
 
@@ -99,11 +101,12 @@ export function OnCallGame({ shopLink }: { shopLink: string }) {
     ["lost", formatPrice(game.lostCents, "en")],
   ] as const;
 
-  if (game.reply) {
+  if (game.reply !== undefined) {
     return (
       <EndCard
         incident={incident}
         game={game}
+        reply={game.reply}
         seed={night.seed}
         shopLink={shopLink}
         onAgain={() => start(anotherNight())}
@@ -187,7 +190,16 @@ export function OnCallGame({ shopLink }: { shopLink: string }) {
           )}
           {step === "reply" && (
             <Screen key={step} title={words.reply.title}>
-              <ReplyStep incident={incident} order={night.replies} onReply={shift.reply} />
+              <ReplyStep
+                incident={incident}
+                order={night.replies}
+                draft={draft}
+                onDraft={(text) => {
+                  setDraft(text);
+                  shift.pause(); // nobody should lose customers because they type slowly
+                }}
+                onReply={shift.reply}
+              />
             </Screen>
           )}
         </div>
