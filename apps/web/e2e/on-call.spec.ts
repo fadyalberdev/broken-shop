@@ -69,11 +69,12 @@ test("a player writes an answer and sees every point of it", async ({ page }) =>
   const box = await startWriting(page);
   await expect(page.getByText("The clock is stopped.")).toBeVisible();
 
+  const problem = page.locator("#own-problem"); // Next.js has a hidden alert of its own
   await press(page, "Send my answer");
-  await expect(page.getByRole("alert")).toHaveText("Write at least a few words first.");
+  await expect(problem).toHaveText("Write at least a few words first.");
   await box.fill("خصمنا منك مرتين بالغلط");
   await press(page, "Send my answer");
-  await expect(page.getByRole("alert")).toContainText("only read English");
+  await expect(problem).toContainText("only read English");
 
   await box.fill("We’ve charged you 2 times.");
   await press(page, "Look"); // going back to read something again must not lose the text
